@@ -77,9 +77,9 @@ test('entityKeyFor reports an id-less array entry as unresolved', () => {
 
 test('real provenance of TheInversion is its v015 add', () => {
   const p15 = readPatches().find(p => p.version === '2026.08.16.015');
-  assert.deepStrictEqual(provenance().get('card:TheInversion'), [
-    { version: '2026.08.16.015', op: 'add', field: null, source: p15.source, releasedAt: p15.releasedAt },
-  ]);
+  // Only the first row is pinned: later patches may legitimately touch the card (v016 clears its `new` flag).
+  assert.deepStrictEqual(provenance().get('card:TheInversion')[0],
+    { version: '2026.08.16.015', op: 'add', field: null, source: p15.source, releasedAt: p15.releasedAt });
 });
 
 test('real provenance has no unresolved ops', () => {
