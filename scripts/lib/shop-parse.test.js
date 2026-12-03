@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { parsePrice, parsePct, parseDateRange, classifyItem, slugify } = require('./shop-parse.js');
+const { parsePrice, parsePct, parseDateRange, classifyItem, slugify, parseAllStartDates, reconcileYears, nextPatchVersion } = require('./shop-parse.js');
 
 test('parsePrice reads USD', () => {
   assert.deepStrictEqual(parsePrice('$4.99'), { kind: 'usd', amount: 4.99 });
@@ -77,4 +77,45 @@ test('classifyItem keeps unknown rewards instead of dropping them', () => {
 test('slugify makes a stable id', () => {
   assert.strictEqual(slugify('Sep 26 Cage'), 'sep-26-cage');
   assert.strictEqual(slugify("Aug 26 B P 04"), 'aug-26-b-p-04');
+});
+
+test('parseAllStartDates maps each name to its ISO start dates', () => {
+  const lines = ['Cosmetics', 'Apple Promo Code Test', '2099-03-30', '$4.99', 'Bargain Deal', '2026-11-30', '$49.99',
+    'Bargain Deal', '2026-11-29', '$9.99', 'Thanksgiving', '2026-11-26'];
+  const m = parseAllStartDates(lines);
+  assert.deepStrictEqual(m.get('Apple Promo Code Test'), ['2099-03-30']);
+  assert.deepStrictEqual(m.get('Bargain Deal'), ['2026-11-30', '2026-11-29']);
+  assert.deepStrictEqual(m.get('Thanksgiving'), ['2026-11-26']);
+});
+
+const B = (name, from, to) => ({ id: slugify(name), name, from, to });
+
+test('reconcileYears drops bundles whose real start is a placeholder year', () => {
+  const all = new Map([['Apple Promo Code Test', ['2099-03-30']], ['Thanksgiving', ['2026-11-26']]]);
+  const r = reconcileYears([B('Apple Promo Code Test', '2027-03-30', '2027-04-03'), B('Thanksgiving', '2026-11-26', '2026-12-03')], all, '2026-12-03');
+  assert.deepStrictEqual(r.kept.map(b => b.name), ['Thanksgiving']);
+  assert.deepStrictEqual(r.dropped, [{ name: 'Apple Promo Code Test', reason: 'start 2099-03-30 is a placeholder date' }]);
+});
+
+test('reconcileYears keeps bundles that /bundles/all/ does not list', () => {
+  const r = reconcileYears([B('Webshop Conversion 01', '2026-10-18', '2026-12-31')], new Map(), '2026-12-03');
+  assert.deepStrictEqual(r.kept.map(b => b.name), ['Webshop Conversion 01']);
+  assert.deepStrictEqual(r.dropped, []);
+});
+
+test('reconcileYears matches repeated names by month and day', () => {
+  const all = new Map([['Bargain Deal', ['2026-11-30', '2026-11-29']]]);
+  const r = reconcileYears([B('Bargain Deal', '2026-11-29', '2026-12-02')], all, '2026-12-03');
+  assert.strictEqual(r.kept.length, 1);
+});
+
+test('reconcileYears throws when the inferred year disagrees with a real one', () => {
+  const all = new Map([['Old Deal', ['2025-12-01']]]);
+  assert.throws(() => reconcileYears([B('Old Deal', '2026-12-01', '2026-12-05')], all, '2026-12-03'), /Old Deal.*2026-12-01.*2025-12-01/);
+});
+
+test('nextPatchVersion increments the latest version, keeping its prefix', () => {
+  assert.deepStrictEqual(nextPatchVersion({ latestVersion: '2026.08.16.017' }),
+    { version: '2026.08.16.018', fromVersion: '2026.08.16.017' });
+  assert.throws(() => nextPatchVersion({}), /latestVersion/);
 });

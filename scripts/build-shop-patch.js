@@ -7,19 +7,21 @@
  * worse than no shop: the user cannot tell absence of data from absence of
  * bundles.
  *
- * Usage: node scripts/build-shop-patch.js [path-to-saved.html]
- *   With no argument it fetches the page live.
+ * Usage: node scripts/build-shop-patch.js [saved-bundles.html saved-all.html]
+ *   With no arguments it fetches both pages live. The patch version is the
+ *   manifest's latestVersion + 1; an existing patch file is never overwritten.
+ *   Add the printed sha256 to manifest.json per docs/PATCH_UPDATE_PLAYBOOK.md.
  */
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const https = require('https');
-const { parsePrice, parsePct, parseDateRange, classifyItem, slugify } = require('./lib/shop-parse.js');
+const { parsePrice, parsePct, parseDateRange, classifyItem, slugify, parseAllStartDates, reconcileYears, nextPatchVersion } = require('./lib/shop-parse.js');
+const { loadCurrent } = require('./patch-tools/current-state.js');
 
 const REPO = path.resolve(__dirname, '..');
-const VERSION = '2026.08.16.012';
-const FROM_VERSION = '2026.08.16.011';
 const SOURCE_URL = 'https://snap.fan/bundles/';
+const ALL_URL = 'https://snap.fan/bundles/all/';
 
 function fetchText(url) {
   return new Promise((resolve, reject) => {
@@ -124,6 +126,9 @@ function parseBundles(lines, snapshotAt, skipped) {
     const allItemsPriced = items.every(it => it.goldValue != null);
     const itemGoldSum = items.reduce((s, it) => s + (it.goldValue == null ? 0 : it.goldValue), 0);
     const breakdownComplete = goldValue != null && allItemsPriced && itemGoldSum === goldValue;
+    // A published total of 0 over an unpriced breakdown means snap.fan did not
+    // price the bundle (Season Passes), not that it is worthless.
+    if (goldValue === 0 && !breakdownComplete) goldValue = null;
 
     out.push({
       id: slugify(name),
@@ -138,11 +143,19 @@ function parseBundles(lines, snapshotAt, skipped) {
   return out;
 }
 
-(async function main() {
+module.exports = { parseBundles, toLines };
+
+if (require.main === module) (async function main() {
   const snapshotAt = new Date().toISOString().slice(0, 10);
+  const { version: VERSION, fromVersion: FROM_VERSION } = nextPatchVersion(JSON.parse(fs.readFileSync(path.join(REPO, 'manifest.json'), 'utf8')));
+  const outFile = path.join(REPO, 'patches', VERSION + '.json');
+  if (fs.existsSync(outFile)) throw new Error('patches/' + VERSION + '.json already exists — refusing to overwrite');
   const html = process.argv[2] ? fs.readFileSync(process.argv[2], 'utf8') : await fetchText(SOURCE_URL);
+  const allHtml = process.argv[3] ? fs.readFileSync(process.argv[3], 'utf8') : await fetchText(ALL_URL);
   const skipped = [];
-  const bundles = parseBundles(toLines(html), snapshotAt, skipped);
+  const parsed = parseBundles(toLines(html), snapshotAt, skipped);
+  const { kept: bundles, dropped } = reconcileYears(parsed, parseAllStartDates(toLines(allHtml)), snapshotAt);
+  if (dropped.length) console.warn('dropped (not a real scheduled bundle): ' + dropped.map(d => d.name + ' — ' + d.reason).join('; '));
 
   if (!bundles.length) throw new Error('no bundles parsed — page layout probably changed; refusing to emit an empty shop');
   if (skipped.length) console.warn('skipped (no published price): ' + skipped.length + ' — ' + skipped.join(', '));
@@ -165,21 +178,23 @@ function parseBundles(lines, snapshotAt, skipped) {
     seen.add(b.id);
   }
 
+  const hasShop = !!loadCurrent().D.SHOP;
   const patch = {
     version: VERSION,
     fromVersion: FROM_VERSION,
     schemaVersion: 1,
     releasedAt: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
     source: 'snap.fan/bundles snapshot ' + snapshotAt,
-    summary: 'เพิ่มหน้าร้านค้า — bundle ที่ขายอยู่และที่กำลังจะเข้า ' + bundles.length +
+    summary: (hasShop ? 'อัปเดตร้านค้า' : 'เพิ่มหน้าร้านค้า') + ' — bundle ที่ขายอยู่และที่กำลังจะเข้า ' + bundles.length +
              ' รายการ (ข้อมูล ณ ' + snapshotAt + ') พร้อมราคา ช่วงวันที่ ความคุ้ม และของที่ได้',
     operations: [
-      { op: 'add', path: '/SHOP', value: { snapshotAt, source: 'snap.fan/bundles', bundles } }
+      { op: hasShop ? 'replace' : 'add', path: '/SHOP', value: { snapshotAt, source: 'snap.fan/bundles', bundles } },
+      { op: 'replace', path: '/PATCH/dataVersion', value: VERSION }
     ]
   };
 
   const json = JSON.stringify(patch, null, 2);
-  fs.writeFileSync(path.join(REPO, 'patches', VERSION + '.json'), json, 'utf8');
+  fs.writeFileSync(outFile, json, 'utf8');
   console.log('wrote patches/' + VERSION + '.json');
   console.log('bundles:', bundles.length);
 

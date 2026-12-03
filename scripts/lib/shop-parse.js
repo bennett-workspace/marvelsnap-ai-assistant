@@ -73,4 +73,43 @@ function slugify(name) {
     .replace(/^-+|-+$/g, '');
 }
 
-module.exports = { parsePrice, parsePct, parseDateRange, classifyItem, slugify };
+// snap.fan/bundles/all/ lists every bundle as "<name>" then its ISO start
+// date — the only place the real year appears. The main page prints
+// "Mar 30 - Apr 3" with no year, so a never-scheduled test bundle dated
+// 2099 there looks like a real bundle next spring.
+function parseAllStartDates(lines) {
+  const starts = new Map();
+  for (let i = 1; i < lines.length; i++) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(lines[i])) continue;
+    const name = lines[i - 1];
+    if (!starts.has(name)) starts.set(name, []);
+    starts.get(name).push(lines[i]);
+  }
+  return starts;
+}
+
+// Check each bundle's inferred start year against /bundles/all/. A start
+// more than a year past the snapshot is a placeholder: drop it, and say so.
+// A real year that disagrees with the inferred one means the dates are
+// wrong, which must stop the build rather than ship.
+function reconcileYears(bundles, allStarts, snapshotISO) {
+  const maxYear = Number(snapshotISO.slice(0, 4)) + 1;
+  const kept = [], dropped = [];
+  for (const b of bundles) {
+    const real = (allStarts.get(b.name) || []).find(d => d.slice(5) === b.from.slice(5));
+    if (!real) { kept.push(b); continue; }
+    if (Number(real.slice(0, 4)) > maxYear) { dropped.push({ name: b.name, reason: 'start ' + real + ' is a placeholder date' }); continue; }
+    if (real !== b.from) throw new Error('bundle "' + b.name + '": inferred start ' + b.from + ' but /bundles/all/ says ' + real);
+    kept.push(b);
+  }
+  return { kept, dropped };
+}
+
+function nextPatchVersion(manifest) {
+  const latest = manifest && manifest.latestVersion;
+  if (!/^\d{4}\.\d{2}\.\d{2}\.\d{3}$/.test(latest || '')) throw new Error('manifest has no valid latestVersion: ' + latest);
+  const n = String(Number(latest.slice(-3)) + 1).padStart(3, '0');
+  return { version: latest.slice(0, -3) + n, fromVersion: latest };
+}
+
+module.exports = { parsePrice, parsePct, parseDateRange, classifyItem, slugify, parseAllStartDates, reconcileYears, nextPatchVersion };
