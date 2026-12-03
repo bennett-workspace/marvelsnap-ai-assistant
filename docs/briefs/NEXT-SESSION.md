@@ -34,10 +34,9 @@ through 12 Nov, the Oct–Dec seasons, the 29 Nov meta, and 15 upcoming
 cards through 26 Jan 2027. Run `node scripts/game-data/gdi.js freshness`
 to see what is due.
 
-The shop was not refreshed. snap.fan/bundles returned only 6 bundles on
-3 Dec, and some of them look like test entries (for example "Apple Promo
-Code Test", dated 2027). `scripts/build-shop-patch.js` also hard-codes
-v012 and would overwrite that patch, so fix it before any shop update.
+v018 refreshed the shop with the 3 Dec snap.fan snapshot (4 bundles).
+`scripts/build-shop-patch.js` now numbers patches from the manifest, never
+overwrites a patch, and drops placeholder-dated bundles.
 
 ## Last deck run
 

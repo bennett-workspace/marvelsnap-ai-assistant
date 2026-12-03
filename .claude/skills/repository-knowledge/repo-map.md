@@ -198,7 +198,7 @@ other skills need to know.
 | `verify-manifest.js` | Verify manifest hashes before committing a patch; `--remote` after a push |
 | `scripts/patch-tools/current-state.js` | Merged current data (`loadCurrent()`); run standalone for a summary |
 | `scripts/patch-tools/build-test-html.js` | Local end-to-end test page for new patches |
-| `scripts/build-shop-patch.js` | Scrape snap.fan bundles into the SHOP patch; fails loudly on bad rows |
+| `scripts/build-shop-patch.js` | Build the next SHOP patch from snap.fan (version = manifest + 1, never overwrites; years checked against /bundles/all/; unpriced totals are null). Tests: `scripts/build-shop-patch.test.js` |
 | `scripts/lib/shop-parse.js` | Pure parsers used by the shop patch (tests: `scripts/lib/shop-parse.test.js`, `scripts/lib/shop-status.test.js`) |
 | `scripts/deck-tools/export-inputs.js` | Write deck-skill inputs (cards, collection, meta, matchups, context) to a run dir |
 | `scripts/deck-tools/validate-decks.js` | Hard rules and deck codes for generated decks |
@@ -279,6 +279,7 @@ the block wholesale when the check reports a STALE fact.
   },
   "scripts": [
     "scripts/build-shop-patch.js",
+    "scripts/build-shop-patch.test.js",
     "scripts/deck-tools/export-inputs.js",
     "scripts/deck-tools/render-report.js",
     "scripts/deck-tools/validate-decks.js",
