@@ -27,11 +27,17 @@ the same path as before:
 3. Write a plan, then build it.
 4. Update ECOSYSTEM.md at the end.
 
-## Data patch to watch
+## Data state
 
-v015 (2026-09-29) added The Inversion. Scarlet Witch Queen of Chaos was
-still upcoming at that point: its listed date was 29 Sep, but no source
-confirmed it was live. Re-check it on the next patch update.
+v016–v017 (2026-12-03) brought the data up to date. They cover the OTAs
+through 12 Nov, the Oct–Dec seasons, the 29 Nov meta, and 15 upcoming
+cards through 26 Jan 2027. Run `node scripts/game-data/gdi.js freshness`
+to see what is due.
+
+The shop was not refreshed. snap.fan/bundles returned only 6 bundles on
+3 Dec, and some of them look like test entries (for example "Apple Promo
+Code Test", dated 2027). `scripts/build-shop-patch.js` also hard-codes
+v012 and would overwrite that patch, so fix it before any shop update.
 
 ## Last deck run
 
