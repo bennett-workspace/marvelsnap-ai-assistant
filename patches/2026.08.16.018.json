@@ -1,0 +1,137 @@
+{
+  "version": "2026.08.16.018",
+  "fromVersion": "2026.08.16.017",
+  "schemaVersion": 1,
+  "releasedAt": "2026-12-03T12:37:22Z",
+  "source": "snap.fan/bundles snapshot 2026-12-03",
+  "summary": "อัปเดตร้านค้า — bundle ที่ขายอยู่และที่กำลังจะเข้า 4 รายการ (ข้อมูล ณ 2026-12-03) พร้อมราคา ช่วงวันที่ ความคุ้ม และของที่ได้",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/SHOP",
+      "value": {
+        "snapshotAt": "2026-12-03",
+        "source": "snap.fan/bundles",
+        "bundles": [
+          {
+            "id": "thanksgiving",
+            "name": "Thanksgiving",
+            "from": "2026-11-26",
+            "to": "2026-12-03",
+            "price": {
+              "kind": "usd",
+              "amount": 14.99
+            },
+            "valuePct": 419,
+            "currencyPct": 417,
+            "goldValue": 5019,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "tokens",
+                "qty": 4000,
+                "label": "4000 Collector's Tokens",
+                "goldValue": 5000
+              },
+              {
+                "kind": "boosters",
+                "qty": 155,
+                "label": "155 Random Boosters",
+                "goldValue": 19
+              }
+            ]
+          },
+          {
+            "id": "season-pass-premium",
+            "name": "Season Pass Premium",
+            "from": "2026-12-01",
+            "to": "2027-01-05",
+            "price": {
+              "kind": "usd",
+              "amount": 9.99
+            },
+            "valuePct": 0,
+            "currencyPct": 0,
+            "goldValue": null,
+            "breakdownComplete": false,
+            "items": [
+              {
+                "kind": "other",
+                "label": "PremiumBattlePass",
+                "goldValue": null
+              }
+            ]
+          },
+          {
+            "id": "season-pass-super-premium",
+            "name": "Season Pass Super Premium",
+            "from": "2026-12-01",
+            "to": "2027-01-05",
+            "price": {
+              "kind": "usd",
+              "amount": 19.99
+            },
+            "valuePct": 0,
+            "currencyPct": 0,
+            "goldValue": null,
+            "breakdownComplete": false,
+            "items": [
+              {
+                "kind": "other",
+                "label": "MysteryBorder",
+                "goldValue": null
+              },
+              {
+                "kind": "other",
+                "label": "PremiumBattlePass",
+                "goldValue": null
+              }
+            ]
+          },
+          {
+            "id": "webshop-conversion-01",
+            "name": "Webshop Conversion 01",
+            "from": "2026-10-18",
+            "to": "2026-12-31",
+            "price": {
+              "kind": "usd",
+              "amount": 2.99
+            },
+            "valuePct": 915,
+            "currencyPct": 502,
+            "goldValue": 2188,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Kael Ngu",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "credits",
+                "qty": 1500,
+                "label": "1500 Credits",
+                "goldValue": 1200
+              },
+              {
+                "kind": "other",
+                "label": "155 Iron Man Boosters",
+                "goldValue": 38
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/dataVersion",
+      "value": "2026.08.16.018"
+    }
+  ]
+}

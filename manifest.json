@@ -1,5 +1,5 @@
 {
-  "latestVersion": "2026.08.16.017",
+  "latestVersion": "2026.08.16.018",
   "schemaVersion": 1,
   "patches": [
     {
@@ -154,6 +154,15 @@
       "releasedAt": "2026-12-03T12:01:52Z",
       "source": "marvelsnapzone.com Ranked Meta Tier List 2026-11-29 (https://marvelsnapzone.com/marvel-snap-ranked-meta-tier-list-november-29-2026/)",
       "summary": "อัปเดตเมตา 29 พ.ย. 2026 (Knights of Avalon สัปดาห์ที่ 4): 17 เด็ค (Tier 1: Good 4-Cost Cards, On Reveal Galacti) เด็คเมตาชุดเดิม (20 ก.ย.) 15 เด็คถูกเก็บเข้าคลังเด็คพร้อมวันที่"
+    },
+    {
+      "version": "2026.08.16.018",
+      "fromVersion": "2026.08.16.017",
+      "url": "patches/2026.08.16.018.json",
+      "sha256": "93f3cd746edc570aae711d9bd89af4acb19f35f95b9097f34476b582adc09f71",
+      "releasedAt": "2026-12-03T12:37:22Z",
+      "source": "snap.fan/bundles snapshot 2026-12-03",
+      "summary": "อัปเดตร้านค้า — bundle ที่ขายอยู่และที่กำลังจะเข้า 4 รายการ (ข้อมูล ณ 2026-12-03) พร้อมราคา ช่วงวันที่ ความคุ้ม และของที่ได้"
     }
   ]
 }
