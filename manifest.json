@@ -1,5 +1,5 @@
 {
-  "latestVersion": "2026.08.16.016",
+  "latestVersion": "2026.08.16.017",
   "schemaVersion": 1,
   "patches": [
     {
@@ -145,6 +145,15 @@
       "releasedAt": "2026-12-03T12:00:17Z",
       "source": "marvelsnapzone.com OTA 2026-10-01/10-15/10-29/11-12 + season articles Vampires vs. Zombies, Knights of Avalon, Doomsday: Unleashed + card pages (status + play data) + owner's game client",
       "summary": "อัปเดตใหญ่ ต.ค.–ธ.ค. 2026: OTA 4 รอบ (1 ต.ค., 15 ต.ค., 29 ต.ค., 12 พ.ย.) ปรับการ์ดในแอป ทั้งเนิร์ฟและบัฟ, เพิ่มการ์ดใหม่ 20 ใบจาก 3 ซีซั่น (Vampires vs. Zombies, Knights of Avalon, Doomsday: Unleashed) รวม Scarlet Witch Queen of Chaos, เพิ่ม Location ใหม่ 5 แห่ง และอัปเดตรายการการ์ดที่กำลังจะมาถึงปลาย ม.ค. 2027"
+    },
+    {
+      "version": "2026.08.16.017",
+      "fromVersion": "2026.08.16.016",
+      "url": "patches/2026.08.16.017.json",
+      "sha256": "e2a1fa4dd89bc5df1724ba5d2957891b4b7d8907973893050ae81d6b5e7a19bd",
+      "releasedAt": "2026-12-03T12:01:52Z",
+      "source": "marvelsnapzone.com Ranked Meta Tier List 2026-11-29 (https://marvelsnapzone.com/marvel-snap-ranked-meta-tier-list-november-29-2026/)",
+      "summary": "อัปเดตเมตา 29 พ.ย. 2026 (Knights of Avalon สัปดาห์ที่ 4): 17 เด็ค (Tier 1: Good 4-Cost Cards, On Reveal Galacti) เด็คเมตาชุดเดิม (20 ก.ย.) 15 เด็คถูกเก็บเข้าคลังเด็คพร้อมวันที่"
     }
   ]
 }

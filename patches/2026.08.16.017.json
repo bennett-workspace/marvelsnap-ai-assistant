@@ -1,0 +1,999 @@
+{
+  "version": "2026.08.16.017",
+  "fromVersion": "2026.08.16.016",
+  "schemaVersion": 1,
+  "releasedAt": "2026-12-03T12:01:52Z",
+  "source": "marvelsnapzone.com Ranked Meta Tier List 2026-11-29 (https://marvelsnapzone.com/marvel-snap-ranked-meta-tier-list-november-29-2026/)",
+  "summary": "อัปเดตเมตา 29 พ.ย. 2026 (Knights of Avalon สัปดาห์ที่ 4): 17 เด็ค (Tier 1: Good 4-Cost Cards, On Reveal Galacti) เด็คเมตาชุดเดิม (20 ก.ย.) 15 เด็คถูกเก็บเข้าคลังเด็คพร้อมวันที่",
+  "operations": [
+    {
+      "op": "remove",
+      "path": "/META/14"
+    },
+    {
+      "op": "remove",
+      "path": "/META/13"
+    },
+    {
+      "op": "remove",
+      "path": "/META/12"
+    },
+    {
+      "op": "remove",
+      "path": "/META/11"
+    },
+    {
+      "op": "remove",
+      "path": "/META/10"
+    },
+    {
+      "op": "remove",
+      "path": "/META/9"
+    },
+    {
+      "op": "remove",
+      "path": "/META/8"
+    },
+    {
+      "op": "remove",
+      "path": "/META/7"
+    },
+    {
+      "op": "remove",
+      "path": "/META/6"
+    },
+    {
+      "op": "remove",
+      "path": "/META/5"
+    },
+    {
+      "op": "remove",
+      "path": "/META/4"
+    },
+    {
+      "op": "remove",
+      "path": "/META/3"
+    },
+    {
+      "op": "remove",
+      "path": "/META/2"
+    },
+    {
+      "op": "remove",
+      "path": "/META/1"
+    },
+    {
+      "op": "remove",
+      "path": "/META/0"
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-curved-good-4costs",
+        "name": "Curved Good 4-costs (20 ก.ย.)",
+        "tier": "Tier 1",
+        "cube": 0.75,
+        "wr": 67,
+        "games": null,
+        "arch": "highpower",
+        "note": "Anti-Polar Magneto ดันการ์ดค่า 4 กลับมาอยู่ในเมตาอีกครั้ง เด็คนี้ใช้ Thanos Fractured Frontier เป็นตัวปิดเกม ผสานกับการ์ดค่า 4 ที่แข็งแกร่งอยู่แล้วในเกม",
+        "cards": [
+          "Quicksilver",
+          "Domino",
+          "Mobius M. Mobius",
+          "Jane Foster Fractured Frontier",
+          "Crystal",
+          "Jubilee",
+          "Captain Marvel",
+          "En Sabah Nur",
+          "Crossbones",
+          "Cull Obsidian",
+          "Thanos Fractured Frontier",
+          "Anti-Polar Magneto"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-small-buffed-cards",
+        "name": "Small Buffed Cards (20 ก.ย.)",
+        "tier": "Tier 1",
+        "cube": 0.7,
+        "wr": 66,
+        "games": null,
+        "arch": "onreveal",
+        "note": "ยังคงเป็นสายที่ยืดหยุ่นที่สุดของกลุ่ม Thanos Fractured Frontier แทบไม่เปลี่ยนแปลงจากสัปดาห์ก่อน",
+        "cards": [
+          "Kitty Pryde",
+          "Spider-Man Brand New Day",
+          "Clea",
+          "Nightcrawler",
+          "Jeff the Baby Dolphin!?",
+          "Angela",
+          "Bishop",
+          "Marvel Boy",
+          "Venus",
+          "Jane Foster Fractured Frontier",
+          "Shang-Chi",
+          "Thanos Fractured Frontier"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-curved-superior-highlow",
+        "name": "Curved Superior High-Low (20 ก.ย.)",
+        "tier": "Tier 1",
+        "cube": 0.55,
+        "wr": 64,
+        "games": null,
+        "arch": null,
+        "note": "เด็คใหม่ที่เกิดจาก Superior Iron Man หลังโดนบัฟใน OTA 10 ก.ย. — เน้นสายบัฟ/ลดค่าใช้จ่ายที่ได้รับผลคูณสอง",
+        "cards": [
+          "Majestic Wingbeat",
+          "Kitty Pryde",
+          "Nico Minoru",
+          "King Eitri",
+          "Surge",
+          "Shadowlands Daredevil",
+          "Valentina",
+          "Psylocke Fractured Frontier",
+          "Shou-Lao the Undying",
+          "Superior Iron Man",
+          "Thanos Fractured Frontier",
+          "Sasquatch"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-curved-high-evo",
+        "name": "Curved High Evo (20 ก.ย.)",
+        "tier": "Tier 2",
+        "cube": 0.55,
+        "wr": 62,
+        "games": null,
+        "arch": "highevo",
+        "note": "บิลด์ High Evolutionary ที่ปรับตัวตามเมตาใหม่ ยังพึ่งพา Thanos Fractured Frontier เป็นตัวปิดเกมเหมือนสายอื่น",
+        "cards": [
+          "Sunspot",
+          "Nebula",
+          "Misty Knight",
+          "Scorpion",
+          "Shocker",
+          "Cosmo",
+          "Jane Foster Fractured Frontier",
+          "Cyclops",
+          "High Evolutionary",
+          "Thanos Fractured Frontier",
+          "Abomination",
+          "Hulk"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-ongoing-affliction",
+        "name": "Ongoing Affliction (20 ก.ย.)",
+        "tier": "Tier 2",
+        "cube": 0.65,
+        "wr": 60.5,
+        "games": null,
+        "arch": "ongoing",
+        "note": "หนึ่งในไม่กี่สายที่ไม่พึ่ง Thanos Fractured Frontier ยังคงแข่งขันได้ต่อเนื่องหลายสัปดาห์",
+        "cards": [
+          "Lady Bullseye",
+          "Scorpion",
+          "Mystique",
+          "Magik",
+          "Hazmat",
+          "Hellcow Fractured Frontier",
+          "Rogue",
+          "The Ancient One",
+          "Luna Snow",
+          "Sera",
+          "Blink",
+          "Scorpion Brand New Day"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-4costs-summons",
+        "name": "4-Costs Summons (20 ก.ย.)",
+        "tier": "Tier 2",
+        "cube": 0.6,
+        "wr": 60.5,
+        "games": null,
+        "arch": "junk",
+        "note": "สายสร้างการ์ดค่า 4 ยัดสนามด้วย Giganto และ The Infinaut ได้แรงหนุนจาก Anti-Polar Magneto เช่นกัน",
+        "cards": [
+          "Domino",
+          "Caliban Horseman of Pestilence",
+          "Debrii",
+          "Dracula",
+          "Jubilee",
+          "En Sabah Nur",
+          "Ares",
+          "Dragon Lord",
+          "Anti-Polar Magneto",
+          "Giganto",
+          "The Infinaut",
+          "Fin Fang Foom"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-curved-move",
+        "name": "Curved Move (20 ก.ย.)",
+        "tier": "Tier 2",
+        "cube": 0.45,
+        "wr": 61,
+        "games": null,
+        "arch": "move",
+        "note": "สายย้ายยังฟื้นตัวไม่เต็มที่หลังโดนเนิร์ฟพลังไปก่อนหน้านี้ แต่ยังพอเล่นได้ในระดับ Tier 2",
+        "cards": [
+          "Batroc the Leaper",
+          "Spider-Man Brand New Day",
+          "Hydra Bob",
+          "Sam Wilson Captain America",
+          "Kraven",
+          "Silk",
+          "Venus",
+          "Cosmo",
+          "Hydra Stomper",
+          "Mary Jane",
+          "Jane Foster Fractured Frontier",
+          "Thanos Fractured Frontier"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-curved-10-power",
+        "name": "Curved 10 Power (20 ก.ย.)",
+        "tier": "Tier 2",
+        "cube": 0.4,
+        "wr": 60,
+        "games": null,
+        "arch": "highpower",
+        "note": "สาย 10 Power คลาสสิกที่ยังยืนระยะในเมตาได้เรื่อยๆ ด้วยไพ่ชุดเดิม",
+        "cards": [
+          "King Eitri",
+          "Martyr",
+          "Techno-Organic Virus",
+          "Surge",
+          "Luke Cage",
+          "Shadowlands Daredevil",
+          "Red Hulk Fractured Frontier",
+          "Starbrand",
+          "Ares",
+          "Thanos Fractured Frontier",
+          "Sasquatch",
+          "Skaar"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-curved-aurora",
+        "name": "Curved Aurora (20 ก.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.45,
+        "wr": 57.5,
+        "games": null,
+        "arch": "quickdraw",
+        "note": "หล่นจาก Tier 1 ลงมา Tier 3 หลัง Venus โดนเนิร์ฟพลังไป 1 แต้มใน OTA รอบนี้",
+        "cards": [
+          "Spider-Ham",
+          "Iceman",
+          "Hydra Bob",
+          "Surge",
+          "Luke Cage",
+          "Sam Wilson Captain America",
+          "Awesome Andy",
+          "Venus",
+          "Jane Foster Fractured Frontier",
+          "Wong",
+          "Thanos Fractured Frontier",
+          "Aurora"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-curved-superior-buffs",
+        "name": "Curved Superior Buffs (20 ก.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.3,
+        "wr": 58,
+        "games": null,
+        "arch": null,
+        "note": "อีกหนึ่งบิลด์ที่เกิดจาก Superior Iron Man เน้นการ์ดบัฟพลังราคาถูกผสาน Jubilee Silver Surfer",
+        "cards": [
+          "Majestic Wingbeat",
+          "Agony",
+          "America Chavez",
+          "Spider-Man Brand New Day",
+          "Surge",
+          "Jeff the Baby Dolphin!?",
+          "Mister Sinister",
+          "Maverick",
+          "Jubilee Silver Surfer",
+          "Stick",
+          "Superior Iron Man",
+          "Thanos Fractured Frontier"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-nimrod-destroy",
+        "name": "Nimrod Destroy (20 ก.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.4,
+        "wr": 57.5,
+        "games": null,
+        "arch": "destroy",
+        "note": "สายทำลายที่ใช้ Nimrod เป็นตัวปิดเกม ผสาน Phoenix Force และ Symbiote Spider-Man",
+        "cards": [
+          "Fastball Special",
+          "Kid Omega",
+          "Carnage",
+          "Magik",
+          "Venom",
+          "Adamantium Infusion",
+          "Shuri",
+          "Phoenix Force",
+          "Symbiote Spider-Man",
+          "Black Panther",
+          "Nimrod",
+          "Arnim Zola"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-curved-zombies",
+        "name": "Curved Zombies (20 ก.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.35,
+        "wr": 57,
+        "games": null,
+        "arch": null,
+        "note": "สาย Zombie ที่ปรับมาใช้ Venus และ Jane Foster Fractured Frontier เป็นแกนหลักแทนโครงเดิม",
+        "cards": [
+          "The Hunger",
+          "Kitty Pryde",
+          "Spider-Man Brand New Day",
+          "Surge",
+          "Zombie Sentry",
+          "Zombie Mister Fantastic",
+          "Venus",
+          "Jane Foster Fractured Frontier",
+          "Zombie Scarlet Witch",
+          "Absorbing Man",
+          "Zombie Giant-Man",
+          "Thanos Fractured Frontier"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-onreveal-destroy",
+        "name": "On Reveal Destroy (20 ก.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.3,
+        "wr": 56.5,
+        "games": null,
+        "arch": "destroy",
+        "note": "สายทำลายอีกแบบที่เน้น On Reveal ล้วนๆ ใช้ Death Fractured Frontier ชุบชีวิตตัวละครที่ถูกทำลาย",
+        "cards": [
+          "Nico Minoru",
+          "Fastball Special",
+          "Kid Omega",
+          "Elixir",
+          "Cable",
+          "Firehair",
+          "Sage",
+          "Venom",
+          "Jane Foster Fractured Frontier",
+          "Phoenix Force",
+          "Misery",
+          "Death Fractured Frontier"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-discard-dracula",
+        "name": "Discard Dracula (20 ก.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.3,
+        "wr": 56,
+        "games": null,
+        "arch": "discard",
+        "note": "สายทิ้งการ์ดคลาสสิกที่ปิดเกมด้วย Dracula ยังคงพอแข่งขันได้ใน Tier 3",
+        "cards": [
+          "Scorn",
+          "Blade",
+          "Morbius",
+          "Gambit",
+          "Corvus Glaive",
+          "Lady Sif",
+          "Dracula",
+          "Proxima Midnight",
+          "M.O.D.O.K.",
+          "Khonshu",
+          "Apocalypse",
+          "Weapon H"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff5-kazootriot",
+        "name": "Kazootriot (20 ก.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.35,
+        "wr": 55,
+        "games": null,
+        "arch": "ongoing",
+        "note": "สาย Ongoing ที่ใช้ Onslaught เป็นตัวปิดเกม ยังอยู่ในระดับ Tier 3 ต่อเนื่อง",
+        "cards": [
+          "Ant Man",
+          "Squirrel Girl",
+          "Misty Knight",
+          "Dazzler",
+          "Armor",
+          "Mystique",
+          "Patriot",
+          "Cosmo",
+          "Ka-Zar",
+          "Blue Marvel",
+          "Onslaught",
+          "Ultron"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-good-4-cost-cards",
+        "name": "Good 4-Cost Cards",
+        "tier": "Tier 1",
+        "cube": 0.75,
+        "wr": 64,
+        "games": null,
+        "arch": "highpower",
+        "note": "การ์ดค่า 4 ยังครองเมตาตลอดซีซั่น Zabu, Surge และ Captain Britain ช่วยลดค่าใช้จ่ายให้ลง Arthur Pendragon, Lancelot และ Anti-Polar Magneto ได้เร็วกว่าปกติ",
+        "cards": [
+          "Zabu",
+          "Surge",
+          "Captain Britain",
+          "Mordred",
+          "Jubilee",
+          "Arthur Pendragon",
+          "Wolverine Horseman of War",
+          "En Sabah Nur",
+          "Captain Marvel",
+          "Lancelot",
+          "Iron Lad",
+          "Anti-Polar Magneto"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-on-reveal-galacti",
+        "name": "On Reveal Galacti",
+        "tier": "Tier 1",
+        "cube": 0.8,
+        "wr": 63.5,
+        "games": null,
+        "arch": "onreveal",
+        "note": "สาย On Reveal ที่มี Wong และ Shuri เป็นแกน ปิดเกมด้วย Zombie Galacti ขึ้นมาสูสีกับสายการ์ดค่า 4 บนสุดของตาราง",
+        "cards": [
+          "Deafening Chord",
+          "Majestic Wingbeat",
+          "America Chavez",
+          "Echo",
+          "Adam Warlock",
+          "Surge",
+          "Magik",
+          "Superior Spider-Man",
+          "Mister Fantastic First Steps",
+          "Wong",
+          "Shuri",
+          "Zombie Galacti"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-curved-disruption",
+        "name": "Curved Disruption",
+        "tier": "Tier 2",
+        "cube": 0.5,
+        "wr": 60,
+        "games": null,
+        "arch": "",
+        "note": "เด็คกวนเกมเด็คเดียวที่ทำผลงานได้ดีในสัปดาห์นี้ ใช้ Stardust, Shadow King และ Shadowlands Daredevil รบกวนคู่ต่อสู้ แล้วปิดด้วย Thanos Fractured Frontier",
+        "cards": [
+          "Iceman",
+          "King Eitri",
+          "Maria Hill",
+          "Adam Warlock",
+          "Techno-Organic Virus",
+          "Mister Sinister",
+          "Scarlet Witch",
+          "Shadowlands Daredevil",
+          "Cable",
+          "Shadow King",
+          "Stardust",
+          "Thanos Fractured Frontier"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-man-spider-combo",
+        "name": "Man-Spider Combo",
+        "tier": "Tier 2",
+        "cube": 0.5,
+        "wr": 58,
+        "games": null,
+        "arch": "destroy",
+        "note": "สายคอมโบรอบ Man-Spider ใช้ Black Panther และ Arnim Zola ร่วมกับ Adamantium Infusion และ Fastball Special",
+        "cards": [
+          "Agony",
+          "Fastball Special",
+          "Hulkbuster",
+          "Peni Parker",
+          "Luna Snow",
+          "Adamantium Infusion",
+          "Absorbing Man",
+          "Symbiote Spider-Man",
+          "Man-Spider",
+          "Black Panther",
+          "Arnim Zola",
+          "Taskmaster"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-high-evo-controls",
+        "name": "High Evo Controls",
+        "tier": "Tier 2",
+        "cube": 0.35,
+        "wr": 58,
+        "games": null,
+        "arch": "highevo",
+        "note": "สาย High Evolutionary ที่ใช้การ์ดไร้ความสามารถ ปลดล็อกพลังของการ์ดอย่าง Hulk และ Abomination",
+        "cards": [
+          "Nebula",
+          "Misty Knight",
+          "Scorpion",
+          "Shocker",
+          "Jane Foster Fractured Frontier",
+          "Cyclops",
+          "Shang-Chi",
+          "Stardust",
+          "High Evolutionary",
+          "Enchantress",
+          "Abomination",
+          "Hulk"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-skilled-on-reveal",
+        "name": "Skilled On Reveal",
+        "tier": "Tier 2",
+        "cube": 0.35,
+        "wr": 57.5,
+        "games": null,
+        "arch": "onreveal",
+        "note": "สายสกิลของซีซั่นนี้ ใช้ Scarlet Witch Queen of Chaos และ Vampire Killmonger สร้างสกิลมาใช้คู่กับการ์ด On Reveal ปิดด้วย Superior Iron Man",
+        "cards": [
+          "Deafening Chord",
+          "Majestic Wingbeat",
+          "Nico Minoru",
+          "Nicholas Scratch",
+          "Merlin",
+          "Vampire Killmonger",
+          "Joaquin Torres Falcon II",
+          "Scarlet Witch Queen of Chaos",
+          "Werewolf By Night",
+          "Mother Askani",
+          "Shou-Lao the Undying",
+          "Superior Iron Man"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-skilled-zombie-horde",
+        "name": "Skilled Zombie Horde",
+        "tier": "Tier 2",
+        "cube": 0.4,
+        "wr": 56,
+        "games": null,
+        "arch": "created",
+        "note": "สาย Zombie Horde ที่เสริมด้วยสกิลจาก Scarlet Witch Queen of Chaos ขยาย Horde ด้วย The Hunger, Zombie Sentry และ Zombie Giant-Man",
+        "cards": [
+          "Majestic Wingbeat",
+          "The Hunger",
+          "Kitty Pryde",
+          "Nicholas Scratch",
+          "Zombie Sentry",
+          "Zombie Mister Fantastic",
+          "Angela",
+          "Venus",
+          "Scarlet Witch Queen of Chaos",
+          "Zombie Scarlet Witch",
+          "Absorbing Man",
+          "Zombie Giant-Man"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-buffed-4-costs",
+        "name": "Buffed 4-Costs",
+        "tier": "Tier 3",
+        "cube": 0.25,
+        "wr": 56.5,
+        "games": null,
+        "arch": "highpower",
+        "note": "สายการ์ดค่า 4 อีกแบบที่เน้นเสริมพลัง ใช้ Lancelot, Superior Iron Man และ Spider-Man Brand New Day",
+        "cards": [
+          "Zabu",
+          "Spider-Man Brand New Day",
+          "Surge",
+          "Jeff the Baby Dolphin!?",
+          "Captain Britain",
+          "Mister Fantastic First Steps",
+          "Jubilee Silver Surfer",
+          "Arthur Pendragon",
+          "Wolverine Horseman of War",
+          "Lancelot",
+          "Iron Lad",
+          "Superior Iron Man"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-bullseye-combo",
+        "name": "Bullseye Combo",
+        "tier": "Tier 3",
+        "cube": 0.45,
+        "wr": 52,
+        "games": null,
+        "arch": "discard",
+        "note": "สายทิ้งการ์ดที่มี Bullseye เป็นแกน ใช้การ์ดราคาถูกอย่าง Swarm, Scorn และ Morbius ปิดด้วย M.O.D.O.K.",
+        "cards": [
+          "Miek",
+          "Scorn",
+          "Swarm",
+          "Morbius",
+          "The Collector",
+          "Colleen Wing",
+          "Bullseye",
+          "Magik",
+          "Jocasta",
+          "Prodigy",
+          "Crystal",
+          "M.O.D.O.K."
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-4-costs-afflict",
+        "name": "4-costs Afflict",
+        "tier": "Tier 3",
+        "cube": 0.2,
+        "wr": 55.5,
+        "games": null,
+        "arch": "highpower",
+        "note": "สายการ์ดค่า 4 ที่เน้นลดพลังและขโมยพลังศัตรู ใช้การ์ดแวมไพร์ใหม่อย่าง Vampire Enchantress และ Vampire Deacon Frost",
+        "cards": [
+          "Silver Sable",
+          "Zombie Blade",
+          "Cassandra Nova",
+          "Dragon of the Moon",
+          "Jubilee",
+          "En Sabah Nur",
+          "Laufey",
+          "Vampire Deacon Frost",
+          "Iron Lad",
+          "Enchantress",
+          "Vampire Enchantress",
+          "Anti-Polar Magneto"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-fantomex",
+        "name": "Fantomex",
+        "tier": "Tier 3",
+        "cube": 0.25,
+        "wr": 54.5,
+        "games": null,
+        "arch": "destroy",
+        "note": "เด็ค Fantomex กลับมาอีกครั้งพร้อมแกนทำลายอย่าง Carnage, Killmonger และ Zombie Captain Marvel",
+        "cards": [
+          "The Hood",
+          "Blade",
+          "Wild Child",
+          "Bucky Barnes",
+          "Carnage",
+          "Marrow",
+          "Mobius M. Mobius",
+          "Gambit",
+          "Killmonger",
+          "Shadow King",
+          "Zombie Captain Marvel",
+          "Fantomex"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-created-disruption",
+        "name": "Created Disruption",
+        "tier": "Tier 3",
+        "cube": 0.25,
+        "wr": 54.5,
+        "games": null,
+        "arch": "created",
+        "note": "สายกวนเกมด้วยการ์ดที่สร้างขึ้น ใช้ Valentina, Hydra Bob และ Stardust ปิดด้วย Thanos Fractured Frontier",
+        "cards": [
+          "Deafening Chord",
+          "King Eitri",
+          "Hydra Bob",
+          "Iron Patriot",
+          "Shadowlands Daredevil",
+          "Valentina",
+          "Mobius M. Mobius",
+          "Scarlet Witch Queen of Chaos",
+          "Shadow King",
+          "Gambit Horseman of Death",
+          "Stardust",
+          "Thanos Fractured Frontier"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-nimrolactus",
+        "name": "Nimrolactus",
+        "tier": "Tier 3",
+        "cube": 0.3,
+        "wr": 54,
+        "games": null,
+        "arch": "destroy",
+        "note": "Nimrolactus กลับมาในตาราง ใช้ Nimrod กับ Arnim Zola และ Black Panther ปิดเกมด้วย Galactus",
+        "cards": [
+          "Fastball Special",
+          "Kid Omega",
+          "Carnage",
+          "Magik",
+          "Venom",
+          "Adamantium Infusion",
+          "Shuri",
+          "Symbiote Spider-Man",
+          "Black Panther",
+          "Nimrod",
+          "Arnim Zola",
+          "Galactus"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-extra-power",
+        "name": "Extra Power",
+        "tier": "Tier 3",
+        "cube": 0.4,
+        "wr": 51,
+        "games": null,
+        "arch": "",
+        "note": "เด็คที่เน้นสร้างพลังส่วนเกิน ใช้ Zabu, Mister Sinister, Captain Carter และ Moonstone ร่วมกับ Iron Lad",
+        "cards": [
+          "Zabu",
+          "Elektra",
+          "Adam Warlock",
+          "Doctor Octopus Fractured Frontier",
+          "Mister Sinister",
+          "Captain Carter",
+          "Maverick",
+          "Cosmo",
+          "Jubilee Silver Surfer",
+          "Stick",
+          "Moonstone",
+          "Iron Lad"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-kazootriot",
+        "name": "Kazootriot",
+        "tier": "Tier 3",
+        "cube": 0.2,
+        "wr": 53.5,
+        "games": null,
+        "arch": "ongoing",
+        "note": "สาย Ongoing ที่ใช้ Ka-Zar, Patriot และ Blue Marvel เสริมพลังการ์ดราคาถูก ปิดด้วย Onslaught",
+        "cards": [
+          "Ant Man",
+          "Squirrel Girl",
+          "Dazzler",
+          "Luke Cage",
+          "Mystique",
+          "Patriot",
+          "Cosmo",
+          "Ka-Zar",
+          "Moonstone",
+          "Blue Marvel",
+          "Ultron",
+          "Onslaught"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-elder-kazoo",
+        "name": "Elder Kazoo",
+        "tier": "Tier 3",
+        "cube": 0.2,
+        "wr": 53.5,
+        "games": null,
+        "arch": "ongoing",
+        "note": "Kazoo รุ่นใหม่ของซีซั่นนี้ ใส่ Lancelot และ Elder Dragon of the Moon เป็นการ์ดปิดเกม",
+        "cards": [
+          "Spider-Man Brand New Day",
+          "Squirrel Girl",
+          "Captain Britain",
+          "Iron Patriot",
+          "Cosmo",
+          "Shadow King",
+          "Shanna",
+          "Ka-Zar",
+          "Lancelot",
+          "Blue Marvel",
+          "Gilgamesh",
+          "Elder Dragon of the Moon"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff6-ongoing-tribunal",
+        "name": "Ongoing Tribunal",
+        "tier": "Tier 3",
+        "cube": 0.3,
+        "wr": 50.5,
+        "games": null,
+        "arch": "ongoing",
+        "note": "สาย Ongoing ที่ใช้ Onslaught, Mystique และ Super-Skrull ปิดเกมด้วย The Living Tribunal",
+        "cards": [
+          "Howard the Duck",
+          "Ravonna Renslayer",
+          "Mystique",
+          "Magik",
+          "Wave",
+          "Jubilee",
+          "Super-Skrull",
+          "Iron Lad",
+          "Iron Man",
+          "Sera",
+          "Onslaught",
+          "The Living Tribunal"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/META/7/name",
+      "value": "Nimrolactus (5 ก.ค.)"
+    },
+    {
+      "op": "replace",
+      "path": "/META/10/name",
+      "value": "Fantomex (12 ก.ค.)"
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/metaDate",
+      "value": "29 พ.ย. 2026 (Knights of Avalon สัปดาห์ที่ 4)"
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/notice",
+      "value": "ตารางเมตานี้อัปเดตวันที่ 29 พ.ย. 2026 — สายการ์ดค่า 4 (Anti-Polar Magneto พร้อม Zabu, Surge และ Captain Britain ที่ช่วยลดค่าใช้จ่าย) ยังคงอยู่บนสุดตลอดซีซั่น Knights of Avalon โดยมี On Reveal Galacti ตามมาติด ๆ ส่วนเด็คกวนเกมที่ใช้ Stardust ยังหยุดสายการ์ดค่า 4 ไม่ได้ มีเพียง Curved Disruption ที่ทำผลงานดีแต่ยังอยู่ระดับ Tier 2 — ข้อมูลนี้ยังเป็นของซีซั่นก่อน ซีซั่น Doomsday: Unleashed เพิ่งเริ่ม 1 ธ.ค."
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/sources/0",
+      "value": [
+        "Marvel Snap Zone — Ranked Meta Tier List (29 พ.ย. 2026, Knights of Avalon สัปดาห์ที่ 4)",
+        "https://marvelsnapzone.com/marvel-snap-ranked-meta-tier-list-november-29-2026/"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/dataVersion",
+      "value": "2026.08.16.017"
+    }
+  ]
+}
