@@ -1,0 +1,1419 @@
+{
+  "version": "2026.08.16.016",
+  "fromVersion": "2026.08.16.015",
+  "schemaVersion": 1,
+  "releasedAt": "2026-12-03T12:00:17Z",
+  "source": "marvelsnapzone.com OTA 2026-10-01/10-15/10-29/11-12 + season articles Vampires vs. Zombies, Knights of Avalon, Doomsday: Unleashed + card pages (status + play data) + owner's game client",
+  "summary": "อัปเดตใหญ่ ต.ค.–ธ.ค. 2026: OTA 4 รอบ (1 ต.ค., 15 ต.ค., 29 ต.ค., 12 พ.ย.) ปรับการ์ดในแอป ทั้งเนิร์ฟและบัฟ, เพิ่มการ์ดใหม่ 20 ใบจาก 3 ซีซั่น (Vampires vs. Zombies, Knights of Avalon, Doomsday: Unleashed) รวม Scarlet Witch Queen of Chaos, เพิ่ม Location ใหม่ 5 แห่ง และอัปเดตรายการการ์ดที่กำลังจะมาถึงปลาย ม.ค. 2027",
+  "operations": [
+    {
+      "op": "remove",
+      "path": "/CARDS/487/new"
+    },
+    {
+      "op": "remove",
+      "path": "/CARDS/488/new"
+    },
+    {
+      "op": "remove",
+      "path": "/CARDS/489/new"
+    },
+    {
+      "op": "remove",
+      "path": "/CARDS/490/new"
+    },
+    {
+      "op": "remove",
+      "path": "/CARDS/491/new"
+    },
+    {
+      "op": "remove",
+      "path": "/CARDS/492/new"
+    },
+    {
+      "op": "remove",
+      "path": "/CARDS/493/new"
+    },
+    {
+      "op": "remove",
+      "path": "/CARDS/494/new"
+    },
+    {
+      "op": "remove",
+      "path": "/CARDS/495/new"
+    },
+    {
+      "op": "remove",
+      "path": "/CARDS/496/new"
+    },
+    {
+      "op": "remove",
+      "path": "/CARDS/497/new"
+    },
+    {
+      "op": "remove",
+      "path": "/CARDS/498/new"
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/411/a",
+      "value": "Game Start: Your cards have \"Quickdraw: Thanos loads an Infinity Shot.\" On Reveal: Fire all loaded Shots."
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/411/aTh",
+      "value": "เริ่มเกม: การ์ดของคุณทุกใบจะมีความสามารถ \"Quickdraw: Thanos บรรจุ Infinity Shot\" เมื่อเปิด: ยิง Shot ที่บรรจุไว้ทั้งหมด"
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/411/hist/0",
+      "value": [
+        "2026-10-01",
+        0,
+        "5",
+        "8",
+        "Game Start: Your cards have \"Quickdraw: Thanos loads an Infinity Shot.\" On Reveal: Fire all loaded Shots."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/86/p",
+      "value": 3
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/86/hist/0",
+      "value": [
+        "2026-10-01",
+        0,
+        "2",
+        "3",
+        "You always draw this card on turn 2, and not before."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/239/p",
+      "value": 3
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/239/hist/0",
+      "value": [
+        "2026-10-01",
+        0,
+        "3",
+        "3",
+        "On Reveal: Judge 4 other random characters. +1 Power (if yours) or -1 Power (enemies). Quickdraw: Judge the worthy again."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/404/p",
+      "value": 8
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/404/a",
+      "value": "On Reveal: Swap the last card you played with a card that costs the same or more from your deck."
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/404/aTh",
+      "value": "เมื่อเปิด: สลับการ์ดใบล่าสุดที่คุณเล่นกับการ์ดที่มีค่าใช้จ่ายเท่ากันหรือสูงกว่าจากเด็คของคุณ"
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/404/hist/0",
+      "value": [
+        "2026-10-01",
+        0,
+        "5",
+        "8",
+        "On Reveal: Swap the last card you played with a card that costs the same or more from your deck."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/371/p",
+      "value": 6
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/371/hist/0",
+      "value": [
+        "2026-10-01",
+        0,
+        "4",
+        "6",
+        "Activate: Destroy your other cards here to get +3 Power for each. Move to a location you're losing."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/94/p",
+      "value": 5
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/94/hist/0",
+      "value": [
+        "2026-10-01",
+        0,
+        "2",
+        "5",
+        "On Reveal: Destroy your lowest-Power card at each other location."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/494/p",
+      "value": 11
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/494/hist/0",
+      "value": [
+        "2026-10-01",
+        0,
+        "5",
+        "11",
+        "On Reveal: EACH player randomly gives a card in their hand -1 Cost for each different Cost among their cards in play."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/489/a",
+      "value": "End of Turn: Afflict ALL other cards here with -1 Power. Then destroy other allies here with 0 Power or less."
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/489/aTh",
+      "value": "จบเทิร์น: สาปลดพลังการ์ดอื่นทั้งหมดที่เลนนี้ -1 จากนั้นทำลายการ์ดอื่นของคุณที่เลนนี้ที่มีพลัง 0 หรือต่ำกว่า"
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/489/hist/0",
+      "value": [
+        "2026-10-01",
+        0,
+        "3",
+        "3",
+        "End of Turn: Afflict ALL other cards here with -1 Power. Then destroy other allies here with 0 Power or less."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/411/p",
+      "value": 7
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/411/hist/0",
+      "value": [
+        "2026-10-15",
+        0,
+        "5",
+        "7",
+        "Game Start: Your cards have \"Quickdraw: Thanos loads an Infinity Shot.\" On Reveal: Fire all loaded Shots."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/492/p",
+      "value": 8
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/492/hist/0",
+      "value": [
+        "2026-10-15",
+        0,
+        "6",
+        "8",
+        "On Reveal: Add a 3 or 4-Cost card from your hand to each other location."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/231/a",
+      "value": "Objective: Have 3 cards that are 4-Cost or more in play Afflict the highest-Cost enemy card with -6 Power. (0/3)"
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/231/aTh",
+      "value": "เป้าหมาย: มีการ์ดค่า 4 ขึ้นไปอยู่ในสนาม 3 ใบ จากนั้นสาปการ์ดฝ่ายศัตรูที่มีค่าใช้จ่ายสูงสุดด้วยพลัง -6 (0/3)"
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/231/hist/0",
+      "value": [
+        "2026-10-15",
+        0,
+        "3",
+        "4",
+        "Objective: Have 3 cards that are 4-Cost or more in play Afflict the highest-Cost enemy card with -6 Power. (0/3)"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/341/p",
+      "value": 5
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/341/hist/0",
+      "value": [
+        "2026-10-15",
+        0,
+        "4",
+        "5",
+        "On Reveal: Give one of your 1, 2, and 3-Cost characters +2 Power each."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/83/p",
+      "value": 5
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/83/hist/0",
+      "value": [
+        "2026-10-15",
+        0,
+        "2",
+        "5",
+        "On Reveal: Discard the card that costs the least from your hand."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/459/p",
+      "value": 10
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/459/hist/0",
+      "value": [
+        "2026-10-15",
+        0,
+        "6",
+        "10",
+        "When Discarded: Put this back with +4 Power."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/135/c",
+      "value": 1
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/135/hist/0",
+      "value": [
+        "2026-10-15",
+        0,
+        "1",
+        "3",
+        "When Discarded: Add two copies of this that cost 0 to your hand."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/338/p",
+      "value": 5
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/338/hist/0",
+      "value": [
+        "2026-10-29",
+        0,
+        "4",
+        "5",
+        "Objective: Have a full front row at each location Transform into Apocalypse, Celestials' Chosen. (0/6)"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/71/p",
+      "value": 8
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/71/hist/0",
+      "value": [
+        "2026-10-29",
+        0,
+        "2",
+        "8",
+        "On Reveal: Discard the lowest-Power character from your hand. Remove that card's Power from this."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/325/c",
+      "value": 3
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/325/p",
+      "value": 5
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/325/hist/0",
+      "value": [
+        "2026-10-29",
+        0,
+        "3",
+        "5",
+        "Activate: Discard a card from your hand."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/384/p",
+      "value": 4
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/384/a",
+      "value": "Objective: This has 6 or more Power Give one of your cards at each location +4 Power. (4/6)"
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/384/aTh",
+      "value": "ภารกิจ: การ์ดนี้มีพลัง 6 ขึ้นไป แล้วเพิ่มพลัง +4 ให้การ์ดของคุณที่แต่ละเลนหนึ่งใบ (4/6)"
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/384/hist/0",
+      "value": [
+        "2026-10-29",
+        0,
+        "4",
+        "4",
+        "Objective: This has 6 or more Power Give one of your cards at each location +4 Power. (4/6)"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/431/p",
+      "value": 3
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/431/hist/0",
+      "value": [
+        "2026-10-29",
+        0,
+        "4",
+        "3",
+        "Ongoing: The location to the right has +6 Power."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/372/p",
+      "value": 5
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/372/a",
+      "value": "On Reveal: Remove the text from 6-Cost or more cards in your opponent's hand."
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/372/aTh",
+      "value": "เมื่อเปิด: ลบความสามารถของการ์ดค่า 6 ขึ้นไปในมือของคู่ต่อสู้"
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/372/hist/0",
+      "value": [
+        "2026-10-29",
+        0,
+        "4",
+        "5",
+        "On Reveal: Remove the text from 6-Cost or more cards in your opponent's hand."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/496/p",
+      "value": 4
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/496/hist/0",
+      "value": [
+        "2026-10-29",
+        0,
+        "3",
+        "4",
+        "Start of Turn: Steal 1 bonus Energy from your opponent. (if they have any)"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/276/p",
+      "value": 2
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/276/hist/0",
+      "value": [
+        "2026-11-12",
+        0,
+        "3",
+        "2",
+        "Ongoing: Your Costs can't be increased. Your opponent's Costs can't be reduced."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/258/p",
+      "value": 3
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/258/hist/0",
+      "value": [
+        "2026-11-12",
+        0,
+        "3",
+        "3",
+        "After you play a card here, Horde +2."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/159/p",
+      "value": 3
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/159/hist/0",
+      "value": [
+        "2026-11-12",
+        0,
+        "2",
+        "3",
+        "On Reveal: Add a Sinister Clone here with the same Power."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/252/p",
+      "value": 5
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/252/hist/0",
+      "value": [
+        "2026-11-12",
+        0,
+        "3",
+        "5",
+        "On Reveal: Add a random 1-Cost character to each location."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/241/p",
+      "value": 5
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/241/hist/0",
+      "value": [
+        "2026-11-12",
+        0,
+        "3",
+        "5",
+        "Game Start: Replace this with 4 Kangs with text from random cards that Cost 3 or more."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/368/p",
+      "value": 6
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/368/hist/0",
+      "value": [
+        "2026-11-12",
+        0,
+        "4",
+        "6",
+        "On Reveal: Set the top character of your deck's Power to 8. If your other cards in play cost exactly 8 total, add it here. (0/8)"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/462/p",
+      "value": 9
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/462/hist/0",
+      "value": [
+        "2026-11-12",
+        0,
+        "6",
+        "9",
+        "Ongoing: Your other Ongoing effects here apply an additional time."
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "ScarletWitchQueenOfChaos",
+        "n": "Scarlet Witch Queen of Chaos",
+        "c": 3,
+        "p": 3,
+        "a": "Start of Turn: Add an EXTREMELY random skill to your hand. It costs 0 this turn.",
+        "aTh": "ต้นเทิร์น: เพิ่มสกิลแบบสุ่มสุด ๆ เข้ามือ 1 ใบ สกิลนั้นมีค่าใช้จ่าย 0 ในเทิร์นนั้น",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/ScarletWitchQueenOfChaos.webp",
+        "t": [
+          "created"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-10-29",
+            0,
+            "3",
+            "3",
+            "Start of Turn: Add an EXTREMELY random skill to your hand. It costs 0 this turn."
+          ],
+          [
+            "2026-09-29",
+            1,
+            "3",
+            "4",
+            "Start of Turn: Add an EXTREMELY random skill to your hand. It costs 0 this turn."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "VampireKillmonger",
+        "n": "Vampire Killmonger",
+        "c": 2,
+        "p": 2,
+        "a": "End of Turn: If you spent all your Energy, get a Vampiric Spear.",
+        "aTh": "จบเทิร์น: ถ้าคุณใช้พลังงานหมดทุกหน่วย รับ Vampiric Spear",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/VampireKillmonger.webp",
+        "t": [
+          "eot",
+          "energy",
+          "created"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-10-06",
+            1,
+            "2",
+            "2",
+            "End of Turn: If you spent all your Energy, get a Vampiric Spear."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "ZombieBlade",
+        "n": "Zombie Blade",
+        "c": 2,
+        "p": 3,
+        "a": "End of Turn: If you played an On Reveal, your Zombie Horde steals 1 Power from a character in your opponent's hand. (Horde first if necessary)",
+        "aTh": "จบเทิร์น: ถ้าคุณเล่นการ์ด On Reveal ในเทิร์นนี้ Zombie Horde ของคุณจะขโมยพลัง 1 จากตัวละครในมือคู่ต่อสู้ (ถ้ายังไม่มี Horde จะสร้าง Horde ก่อน)",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/ZombieBlade.webp",
+        "t": [
+          "eot",
+          "onreveal",
+          "steal"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-10-06",
+            1,
+            "2",
+            "3",
+            "End of Turn: If you played an On Reveal, your Zombie Horde steals 1 Power from a character in your opponent's hand. (Horde first if necessary)"
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "ZombieVenom",
+        "n": "Zombie Venom",
+        "c": 3,
+        "p": 3,
+        "a": "On Reveal: Destroy the first other ally here. After another ally is destroyed, Horde +3.",
+        "aTh": "เมื่อเปิด: ทำลายการ์ดฝ่ายเราใบแรก (ไม่นับใบนี้) ที่เลนนี้ หลังจากการ์ดฝ่ายเราใบอื่นถูกทำลาย Horde +3",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/ZombieVenom.webp",
+        "t": [
+          "onreveal",
+          "destroy"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-10-15",
+            0,
+            "3",
+            "3",
+            "On Reveal: Destroy the first other ally here. After another ally is destroyed, Horde +3."
+          ],
+          [
+            "2026-10-06",
+            1,
+            "3",
+            "3",
+            "On Reveal: Destroy your first other card here. After one of your other cards is destroyed, Horde +2."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "VampireEnchantress",
+        "n": "Vampire Enchantress",
+        "c": 6,
+        "p": 7,
+        "a": "On Reveal: For each different Cost among allies, steal 1 Power from an enemy here.",
+        "aTh": "เมื่อเปิด: ขโมยพลัง 1 จากศัตรูที่เลนนี้ ต่อค่าใช้จ่ายที่ไม่ซ้ำกันหนึ่งค่าในบรรดาการ์ดฝ่ายเรา",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/VampireEnchantress.webp",
+        "t": [
+          "onreveal",
+          "steal"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-10-13",
+            1,
+            "6",
+            "7",
+            "On Reveal: For each different Cost among allies, steal 1 Power from an enemy here."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "ZombieNova",
+        "n": "Zombie Nova",
+        "c": 2,
+        "p": 0,
+        "a": "On Reveal and When Destroyed: Horde +3.",
+        "aTh": "เมื่อเปิดและเมื่อถูกทำลาย: Horde +3",
+        "s": "Series 4",
+        "art": "https://static.marvelsnap.pro/cards/ZombieNova.webp",
+        "t": [
+          "onreveal",
+          "destroy"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-10-14",
+            1,
+            "2",
+            "0",
+            "On Reveal and When Destroyed: Horde +3."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "ZombieBlackCat",
+        "n": "Zombie Black Cat",
+        "c": 3,
+        "p": 5,
+        "a": "When Discarded: Discard another When Discarded card. Jump to your location with the fewest cards.",
+        "aTh": "เมื่อถูกทิ้ง: ทิ้งการ์ด When Discarded อีกหนึ่งใบ แล้วกระโดดลงสนามที่เลนที่คุณมีการ์ดน้อยที่สุด",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/ZombieBlackCat.webp",
+        "t": [
+          "discard"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-10-20",
+            1,
+            "3",
+            "5",
+            "When Discarded: Discard another When Discarded card. Jump to your location with the fewest cards."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "VampireDeaconFrost",
+        "n": "Vampire Deacon Frost",
+        "c": 4,
+        "p": 5,
+        "a": "Objective: 3 of your cards have stolen Power Transform into Crimson Behemoth. (0/3)",
+        "aTh": "ภารกิจ: การ์ดของคุณขโมยพลังมาแล้ว 3 ใบ แล้วกลายร่างเป็น Crimson Behemoth (0/3)",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/VampireDeaconFrost.webp",
+        "t": [
+          "steal"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-10-27",
+            1,
+            "4",
+            "5",
+            "Objective: 3 of your cards have stolen Power Transform into Crimson Behemoth. (0/3)"
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "VampireAmericaChavez",
+        "n": "Vampire America Chavez",
+        "c": 3,
+        "p": 4,
+        "a": "On Reveal: For each location you're winning, steal 1 Power from the top character of your opponent's deck.",
+        "aTh": "เมื่อเปิด: ขโมยพลัง 1 จากการ์ดตัวละครบนสุดของเด็คคู่ต่อสู้ ต่อเลนที่คุณกำลังชนะอยู่",
+        "s": "Series 4",
+        "art": "https://static.marvelsnap.pro/cards/VampireAmericaChavez.webp",
+        "t": [
+          "onreveal",
+          "steal"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-10-27",
+            1,
+            "3",
+            "4",
+            "On Reveal: For each location you're winning, steal 1 Power from the top character of your opponent's deck."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "ArthurPendragon",
+        "n": "Arthur Pendragon",
+        "c": 4,
+        "p": 4,
+        "a": "On Reveal: Pull Excalibur free to here.",
+        "aTh": "เมื่อเปิด: ดึง Excalibur มาลงที่เลนนี้ฟรี",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/ArthurPendragon.webp",
+        "t": [
+          "onreveal",
+          "created"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-11-03",
+            1,
+            "4",
+            "4",
+            "On Reveal: Pull Excalibur free to here."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "MerlinOfAvalon",
+        "n": "Merlin of Avalon",
+        "c": 1,
+        "p": 2,
+        "a": "On Reveal: Add The Grand Design to your hand.",
+        "aTh": "เมื่อเปิด: เพิ่ม The Grand Design เข้ามือ",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/MerlinOfAvalon.webp",
+        "t": [
+          "onreveal",
+          "created"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-11-03",
+            1,
+            "1",
+            "2",
+            "On Reveal: Add The Grand Design to your hand."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "CaptainBritain",
+        "n": "Captain Britain",
+        "c": 2,
+        "p": 3,
+        "a": "After you play a 4-Cost or more card, give it +1 Power and a card in your hand -1 Cost.",
+        "aTh": "หลังจากคุณเล่นการ์ดค่า 4 ขึ้นไป มอบ +1 พลังให้การ์ดใบนั้น และลดค่าใช้จ่ายการ์ดในมือหนึ่งใบลง 1",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/CaptainBritain.webp",
+        "t": [
+          "buff",
+          "cost"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-11-12",
+            0,
+            "2",
+            "3",
+            "After you play a 4-Cost or more card, give it +1 Power and a card in your hand -1 Cost."
+          ],
+          [
+            "2026-11-03",
+            1,
+            "2",
+            "2",
+            "After you play a 4-Cost or more card, give it +1 Power and a card in your hand -1 Cost."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "Mordred",
+        "n": "Mordred",
+        "c": 3,
+        "p": 4,
+        "a": "Ongoing: +2 Power for each higher-Cost card here.",
+        "aTh": "ต่อเนื่อง: +2 พลัง ต่อการ์ดที่มีค่าใช้จ่ายสูงกว่าที่เลนนี้หนึ่งใบ",
+        "s": "Series 4",
+        "art": "https://static.marvelsnap.pro/cards/Mordred.webp",
+        "t": [
+          "ongoing"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-11-05",
+            1,
+            "3",
+            "4",
+            "Ongoing: +2 Power for each higher-Cost card here."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "Lancelot",
+        "n": "Lancelot",
+        "c": 4,
+        "p": 6,
+        "a": "Ongoing: Allies with increased Power have +1 Power.",
+        "aTh": "ต่อเนื่อง: การ์ดฝ่ายเราที่มีพลังเพิ่มขึ้นจะได้ +1 พลัง",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/Lancelot.webp",
+        "t": [
+          "ongoing",
+          "buff"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-11-10",
+            1,
+            "4",
+            "6",
+            "Ongoing: Allies with increased Power have +1 Power."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "ElderDragonOfTheMoon",
+        "n": "Elder Dragon of the Moon",
+        "c": 9,
+        "p": 12,
+        "a": "Costs 1 less for each ally with increased Power.",
+        "aTh": "ค่าใช้จ่ายลดลง 1 ต่อการ์ดฝ่ายเราที่มีพลังเพิ่มขึ้นหนึ่งใบ",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/ElderDragonOfTheMoon.webp",
+        "t": [
+          "cost",
+          "buff",
+          "power10"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-11-17",
+            1,
+            "9",
+            "12",
+            "Costs 1 less for each ally with increased Power."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "KnightsVow",
+        "n": "Knight's Vow",
+        "c": 2,
+        "p": 0,
+        "a": "On Reveal: Give a 4-Cost or more character in your hand -1 Cost and a 3-Cost or less one +3 Power.",
+        "aTh": "เมื่อเปิด: ลดค่าใช้จ่ายตัวละครค่า 4 ขึ้นไปในมือหนึ่งใบลง 1 และมอบ +3 พลังให้ตัวละครค่า 3 หรือน้อยกว่าในมือหนึ่งใบ",
+        "s": "Series 4",
+        "art": "https://static.marvelsnap.pro/cards/KnightsVow.webp",
+        "t": [
+          "onreveal",
+          "buff",
+          "cost"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-11-19",
+            1,
+            "2",
+            "0",
+            "On Reveal: Give a 4-Cost or more character in your hand -1 Cost and a 3-Cost or less one +3 Power."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "SirPercyBlackKnight",
+        "n": "Sir Percy Black Knight",
+        "c": 6,
+        "p": 9,
+        "a": "Costs 1 less for each other 4-Cost or more card you have in hand.",
+        "aTh": "ค่าใช้จ่ายลดลง 1 ต่อการ์ดค่า 4 ขึ้นไปใบอื่นที่อยู่ในมือของคุณ",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/SirPercyBlackKnight.webp",
+        "t": [
+          "cost"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-11-24",
+            1,
+            "6",
+            "9",
+            "Costs 1 less for each other 4-Cost or more card you have in hand."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "DrDoomDoomsday",
+        "n": "Doctor Doom Doomsday",
+        "c": 6,
+        "p": 7,
+        "a": "On Reveal: Copy the text of the highest-Cost other ally with an On Reveal, then repeat for Ongoing.",
+        "aTh": "เมื่อเปิด: คัดลอกความสามารถของการ์ดฝ่ายเราใบอื่นที่มีค่าใช้จ่ายสูงสุดที่มี On Reveal จากนั้นทำแบบเดียวกันกับการ์ดที่มี Ongoing",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/DrDoomDoomsday.webp",
+        "t": [
+          "onreveal",
+          "ongoing"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-12-01",
+            1,
+            "6",
+            "7",
+            "On Reveal: Copy the text of the highest-Cost other ally with an On Reveal, then repeat for Ongoing."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "GambitAndShangChi",
+        "n": "Gambit & Shang-Chi Doomsday",
+        "c": 3,
+        "p": 3,
+        "a": "Frontline | On Reveal: Randomly split -6 Cost among cards in your deck. Backline | On Reveal: Gain Power to match the ally in front of this.",
+        "aTh": "แถวหน้า | เมื่อเปิด: สุ่มแบ่งการลดค่าใช้จ่ายรวม -6 ให้การ์ดในเด็คของคุณ แถวหลัง | เมื่อเปิด: เพิ่มพลังให้เท่ากับการ์ดฝ่ายเราที่อยู่ด้านหน้าการ์ดนี้",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/GambitAndShangChi.webp",
+        "t": [
+          "onreveal",
+          "cost",
+          "buff"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-12-01",
+            1,
+            "3",
+            "3",
+            "Frontline | On Reveal: Randomly split -6 Cost among cards in your deck. Backline | On Reveal: Gain Power to match the ally in front of this."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "InvisibleWomanAndNamor",
+        "n": "Invisible Woman & Namor Doomsday",
+        "c": 3,
+        "p": 3,
+        "a": "Frontline | Ongoing: Your opponent can only play 2 cards per turn. Backline | Ongoing: +2 Power for each location where you have the highest-Cost card.",
+        "aTh": "แถวหน้า | ต่อเนื่อง: คู่ต่อสู้เล่นการ์ดได้เพียง 2 ใบต่อเทิร์น แถวหลัง | ต่อเนื่อง: +2 พลัง ต่อเลนที่คุณมีการ์ดค่าใช้จ่ายสูงสุด",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/InvisibleWomanAndNamor.webp",
+        "t": [
+          "ongoing",
+          "tech"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-12-01",
+            1,
+            "3",
+            "3",
+            "Frontline | Ongoing: Your opponent can only play 2 cards per turn. Backline | Ongoing: +2 Power for each location where you have the highest-Cost card."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/LOCATIONS/-",
+      "value": {
+        "id": "UndeadMetropolis",
+        "n": "Undead Metropolis",
+        "e": "After you play a card here, Horde +1.",
+        "eTh": "หลังจากคุณเล่นการ์ดที่นี่ Horde +1",
+        "t": [
+          "created"
+        ],
+        "art": "https://static.marvelsnap.pro/locations/UndeadMetropolis.webp",
+        "arts": [
+          "https://static.marvelsnap.pro/locations/UndeadMetropolis.webp"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/LOCATIONS/-",
+      "value": {
+        "id": "CrimsonCitadel",
+        "n": "Crimson Citadel",
+        "e": "Your next play here steals 2 Power from a random enemy.",
+        "eTh": "การ์ดใบถัดไปที่คุณเล่นที่นี่จะขโมยพลัง 2 จากศัตรูแบบสุ่ม",
+        "t": [
+          "steal"
+        ],
+        "art": "https://static.marvelsnap.pro/locations/CrimsonCitadel.webp",
+        "arts": [
+          "https://static.marvelsnap.pro/locations/CrimsonCitadel.webp"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/LOCATIONS/-",
+      "value": {
+        "id": "NiamhsLake",
+        "n": "Niamh's Lake",
+        "e": "Draw a 4-Cost card from your deck.",
+        "eTh": "จั่วการ์ดค่า 4 จากเด็คของคุณ",
+        "t": [
+          "draw"
+        ],
+        "art": "https://static.marvelsnap.pro/locations/NiamhsLake.webp",
+        "arts": [
+          "https://static.marvelsnap.pro/locations/NiamhsLake.webp"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/LOCATIONS/-",
+      "value": {
+        "id": "RoundTable",
+        "n": "Round Table",
+        "e": "4-Cost or more cards cost 1 less.",
+        "eTh": "การ์ดค่า 4 ขึ้นไปมีค่าใช้จ่ายลดลง 1",
+        "t": [
+          "cost"
+        ],
+        "art": "https://static.marvelsnap.pro/locations/RoundTable.webp",
+        "arts": [
+          "https://static.marvelsnap.pro/locations/RoundTable.webp"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/LOCATIONS/-",
+      "value": {
+        "id": "ThroneOfDoom",
+        "n": "Throne of Doom",
+        "e": "The highest-Cost card(s) here have +5 Power.",
+        "eTh": "การ์ดที่มีค่าใช้จ่ายสูงสุดที่นี่ได้ +5 พลัง",
+        "t": [
+          "buff"
+        ],
+        "art": "https://static.marvelsnap.pro/locations/ThroneOfDoom.webp",
+        "arts": [
+          "https://static.marvelsnap.pro/locations/ThroneOfDoom.webp"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/upcoming",
+      "value": [
+        [
+          "Doom Witch",
+          "4/1 · Grand Arena — 4 ธ.ค. 2026",
+          "Ongoing: Your opponent has -4 Power at each other location."
+        ],
+        [
+          "Yelena Belova Doomsday",
+          "2/3 — 8 ธ.ค. 2026",
+          "End of Turn: If you played (exactly) 2 cards, give them +1 Power."
+        ],
+        [
+          "Professor X Doomsday",
+          "3/5 — 15 ธ.ค. 2026",
+          "Start of Turn: Give +1 Power to each character in your hand with less Power than this."
+        ],
+        [
+          "Incursion Event",
+          "2/0 · สกิล (Draft) — 17 ธ.ค. 2026",
+          "On Reveal: Replace this location with a new one. Next turn, all cards here are Moveable."
+        ],
+        [
+          "Mister Fantastic & Beast Doomsday",
+          "2/3 — 22 ธ.ค. 2026",
+          "Frontline | On Reveal: Add a character to your hand with +3 Power. Backline | Ongoing: This has +1 Power for each allied created card."
+        ],
+        [
+          "Cyclops Doomsday",
+          "2/2 — 29 ธ.ค. 2026",
+          "Start of Turn: If you have 6 or more Energy, add an Optic Blast to hand."
+        ],
+        [
+          "Sam Wilson & Nightcrawler Doomsday",
+          "3/4 — 5 ม.ค. 2027",
+          "Frontline | Moveable. Backline | End of Turn: Give the ally in front of this +1 Power and move it away."
+        ],
+        [
+          "Steve Rogers Doomsday",
+          "2/2 — 5 ม.ค. 2027",
+          "On Reveal: Add Mjolnir Doomsday here. Start of Turn: Return it to your hand."
+        ],
+        [
+          "Thor Doomsday",
+          "3/5 — 5 ม.ค. 2027",
+          "On Reveal: Shuffle Stormbreaker Doomsday into your deck. Objective: Have 10 increased Power in play — add the lowest-Cost card from your deck. (ข้อความเต็มยังไม่ยืนยัน)"
+        ],
+        [
+          "Ant Man Doomsday",
+          "1/1 · Event Pass — 12 ม.ค. 2027",
+          "Each turn this is in hand, randomize its Cost from 0-3 and Power from 1-8."
+        ],
+        [
+          "M'Baku & The Thing Doomsday",
+          "4/2 — 12 ม.ค. 2027",
+          "Frontline | On Reveal: Add a Vibranium to each other location. Backline | Ongoing: +2 Power for each backline ally."
+        ],
+        [
+          "Bucky Barnes Doomsday",
+          "2/2 — 19 ม.ค. 2027",
+          "On Reveal: Give 2 cards in your hand +1 Power. If you're winning here after next turn, give your whole hand +1 Power."
+        ],
+        [
+          "Ghost Doomsday",
+          "2/4 · Event Pass — 19 ม.ค. 2027",
+          "On Reveal: If this is in the back row, return the ally in front of this to your hand. Give it -2 Cost next turn."
+        ],
+        [
+          "John Walker Doomsday",
+          "4/6 — 19 ม.ค. 2027",
+          "Ongoing: Cards can't be added to hands. (except from decks)"
+        ],
+        [
+          "Black Panther Doomsday",
+          "7/5 — 26 ม.ค. 2027",
+          "On Reveal: Triple this card's Power."
+        ]
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/season",
+      "value": "Doomsday: Unleashed (เริ่ม 1 ธ.ค. 2026)"
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/ota",
+      "value": "OTA Balance Update — 12 พ.ย. 2026"
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/cardDataDate",
+      "value": "3 ธ.ค. 2026 (การ์ด/OTA ถึง 12 พ.ย. 2026 + Doomsday: Unleashed สัปดาห์แรก)"
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/dataVersion",
+      "value": "2026.08.16.016"
+    }
+  ]
+}
