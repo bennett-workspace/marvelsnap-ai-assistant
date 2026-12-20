@@ -1330,7 +1330,7 @@ var NAV=[
  ['series','🗂','Series'],['variants','🖼','Variants'],['artists','🎨','Variant Artists'],['settings','⚙','ตั้งค่า']
 ];
 var route='dashboard';
-var patchAvailable=0; /* จำนวน patch ใหม่ที่รอติดตั้ง เช็คตอน boot แบบเงียบๆ ไม่ auto-apply */
+var patchAvailable=0; /* จำนวน patch ใหม่ที่รอติดตั้ง เช็คตอน boot แบบเงียบๆ (auto-apply เฉพาะเปิดครั้งแรก ดู isFirstRunOnBaseline) */
 function paintNav(){
   $('#nav').innerHTML=NAV.map(function(n){
     var dot=(n[0]==='settings'&&patchAvailable>0)?'<span class="navdot" title="มี patch ใหม่ '+patchAvailable+' รายการ"></span>':'';
@@ -3088,11 +3088,21 @@ paintNav(); paintOwn();
 (async function(){
   await loadStoredSnapshotIfAny(); // ใช้ snapshot ที่เคย patch ไว้ใน IndexedDB ถ้ามี (ไฟล์ .html ไม่ถูกแตะเลย)
   await refreshPatchState();
-  paintFoot();
+  paintFoot(); paintOwn(); /* paintOwn ด้านบนรันก่อนโหลด snapshot -> ต้องวาดจำนวนการ์ดใหม่ */
   render();
-  silentPatchCheck();
+  if(await isFirstRunOnBaseline()) doPatchUpdate(); else silentPatchCheck();
 })();
-/* เช็คว่ามี patch ใหม่ไหมแบบเงียบๆ ตอนเปิดแอป (ไม่ auto-apply ให้เอง) — เตือนด้วยจุดสีทองที่เมนู "ตั้งค่า" + toast ครั้งเดียว
+/* เปิดแอปครั้งแรกบนเครื่องนี้ = ยังใช้ข้อมูลตั้งต้นในไฟล์ และไม่มีประวัติ patch เลย (ไม่เคยอัปเดตหรือย้อนกลับ)
+   -> ลง patch ให้อัตโนมัติครั้งเดียว ผู้ใช้ใหม่จะได้ไม่เจอข้อมูลเก่าหลายเดือน
+   ถ้าเคยมีประวัติแล้ว (รวมถึงตั้งใจย้อนกลับไปข้อมูลตั้งต้นเอง) จะไม่ลงทับให้ แค่เตือนเหมือนเดิม
+   ถ้าเน็ตหลุดตอนนั้น checkForPatch ล้มก่อนจะมีประวัติ -> เปิดครั้งหน้าจะลองให้ใหม่ */
+async function isFirstRunOnBaseline(){
+  try{
+    var ptr=await idbGet('meta','current');
+    return !(ptr&&ptr.version) && !(patchState.log&&patchState.log.length);
+  }catch(e){ return false; }
+}
+/* เช็คว่ามี patch ใหม่ไหมแบบเงียบๆ ตอนเปิดแอป (ไม่ auto-apply ให้เอง ยกเว้นเปิดครั้งแรกตามด้านบน) — เตือนด้วยจุดสีทองที่เมนู "ตั้งค่า" + toast ครั้งเดียว
    เช็คทุกครั้งที่เปิด/รีเฟรชหน้า (ไม่มี cooldown) เพราะ manifest.json เล็กมาก (~1-2KB) และแอปนี้ใช้กันแค่ไม่กี่คน
    ไม่คุ้มที่จะเสี่ยงพลาดแจ้งเตือนจริงเพราะ cooldown บัง */
 function silentPatchCheck(){

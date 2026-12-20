@@ -128,6 +128,11 @@ other skills need to know.
   - A snapshot is stored in IndexedDB `snapdb_patch` through the `idb*`
     helpers.
   - `loadStoredSnapshotIfAny()` restores it on boot.
+  - At boot, a device still on the baseline with an empty patch log gets
+    every pending patch applied automatically (`isFirstRunOnBaseline()`,
+    then `doPatchUpdate()`). Every other boot only notifies, through
+    `silentPatchCheck()`. A deliberate rollback to the baseline writes a
+    log entry, so the device is never patched over again.
   - `doPatchRollback()` undoes a patch, and `logPatchEvent()` logs events.
 - **The offline equivalent is `current-state.js`:**
   - `loadCurrent()` returns `{D, versions}`
