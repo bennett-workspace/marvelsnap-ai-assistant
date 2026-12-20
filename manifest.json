@@ -1,5 +1,5 @@
 {
-  "latestVersion": "2026.08.16.018",
+  "latestVersion": "2026.08.16.019",
   "schemaVersion": 1,
   "patches": [
     {
@@ -163,6 +163,15 @@
       "releasedAt": "2026-12-03T12:37:22Z",
       "source": "snap.fan/bundles snapshot 2026-12-03",
       "summary": "อัปเดตร้านค้า — bundle ที่ขายอยู่และที่กำลังจะเข้า 4 รายการ (ข้อมูล ณ 2026-12-03) พร้อมราคา ช่วงวันที่ ความคุ้ม และของที่ได้"
+    },
+    {
+      "version": "2026.08.16.019",
+      "fromVersion": "2026.08.16.018",
+      "url": "patches/2026.08.16.019.json",
+      "sha256": "55a2e31860625df117b88b63d2512bbcb808bd634f3a236e614515f1cda7a9a8",
+      "releasedAt": "2026-12-20T20:12:53Z",
+      "source": "marvelsnapzone.com OTA 2026-12-03 + 2026-12-17, patch notes 2026-12-15 (60.x), card pages (Doom Witch, Yelena Belova Doomsday, Professor X Doomsday, Incursion Event, Doom Guard), Upcoming Cards, Ranked Meta Tier List 2026-12-20",
+      "summary": "อัปเดต ธ.ค. 2026: OTA 2 รอบ (3 ธ.ค. เนิร์ฟ 6 บัฟ 5, 17 ธ.ค. เนิร์ฟ 4 บัฟ 11 รวมรีเวิร์ก Sword Master เป็น 2/5 และ Helicarrier ลดค่าใช้จ่าย), เพิ่มการ์ดใหม่ 5 ใบ (Doom Witch, Yelena Belova Doomsday, Professor X Doomsday, Incursion Event, Doom Guard), อัปเดตรายการการ์ดที่กำลังจะมาถึงจนถึงซีซั่น Mech of Asgard (ก.พ. 2027) และเมตา 20 ธ.ค. 2026 15 เด็ค (Tier 1: Big Cards, Big 4-Cost Cards) เด็คเมตาชุดเดิม (29 พ.ย.) 17 เด็คถูกเก็บเข้าคลังเด็คพร้อมวันที่"
     }
   ]
 }
