@@ -253,6 +253,13 @@ skills are in `docs/skills/CONVENTIONS.md`, and the skill plan is in
   not rename either one. Its `display` is `browser` on purpose: a
   standalone home-screen app on iOS can get storage separate from Safari,
   which would hide the user's saved collection and decks.
+- **App build number.** Every change to `marvel-snap-deck-builder.html`
+  must bump `APP_BUILD` in the HTML and `build` in `app-version.json`
+  together, in the form `YYYY.MM.DD.N`. `scripts/repo-tools/app-version.test.js`
+  fails when they differ. At boot, `checkAppVersion()` fetches
+  `app-version.json` with no cache. When the server's build is newer, it
+  shows a bar to reload, because iOS home-screen apps keep serving a
+  cached HTML file. Data-only patches do not need a bump.
 - **Repaint on data change.** `paintFoot()` writes the sidebar footer and
   `paintOwn()` writes the "มี x/y" pill. Call both again whenever `P` or
   `CARDS` changes: boot, patch update and rollback.

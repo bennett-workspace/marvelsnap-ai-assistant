@@ -257,6 +257,11 @@ th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink
   .gsearch input{font-size:16px}
   .toast{bottom:calc(22px + env(safe-area-inset-bottom))}
 }
+/* จอแคบ: แถบบนมี ☰ + ป้ายนับการ์ด + ปุ่ม Sync จนช่องค้นหาโดนบีบเหลือติดลบ -> ให้ช่องค้นหาลงแถวสองเต็มความกว้าง */
+@media(max-width:600px){
+  .top{flex-wrap:wrap;row-gap:8px}
+  .gsearch{order:10;flex:1 1 100%;max-width:none}
+}
 @media(max-width:430px){
   .deck12{grid-template-columns:repeat(2,1fr)}
   .g2,.g3{grid-template-columns:1fr}
@@ -264,6 +269,7 @@ th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink
 }
 @media(hover:none) and (pointer:coarse){
   .cg:hover{transform:none}
+  .gsearch kbd{display:none} /* ปุ่มลัด "/" ใช้ได้แค่คีย์บอร์ดจริง */
 }
 :root{
   --dur-fast:120ms; --dur:220ms; --dur-slow:420ms;
@@ -363,6 +369,9 @@ function rebuildIndices(){
    หมายเหตุ: เคยใช้ jsdelivr CDN แต่พบว่า branch-level cache ค้างได้นานผิดปกติ
    (เกิน 30 นาทีแม้ purge แล้ว) จึงย้ายมาใช้ raw.githubusercontent.com ซึ่งไม่มี cache
    ระหว่างทาง ข้อมูลใหม่มีผลทันทีหลัง push */
+/* เวอร์ชันของตัวแอป (ไฟล์ HTML นี้) — ต้องตรงกับ app-version.json เสมอ (มี test เช็ก)
+   เปลี่ยนทั้งสองที่ทุกครั้งที่แก้ HTML เพื่อให้แอปบนหน้าจอโฮมที่ค้างแคชรู้ว่ามีตัวใหม่ */
+var APP_BUILD='2026.12.21.1';
 var PATCH_REPO='bennett-workspace/marvelsnap-ai-assistant';
 var PATCH_BRANCH='main';
 var PATCH_BASE=(function(){
@@ -3095,7 +3104,35 @@ paintNav(); paintOwn();
   paintFoot(); paintOwn(); /* paintOwn ด้านบนรันก่อนโหลด snapshot -> ต้องวาดจำนวนการ์ดใหม่ */
   render();
   if(await isFirstRunOnBaseline()) doPatchUpdate(); else silentPatchCheck();
+  checkAppVersion();
 })();
+/* แอปบนหน้าจอโฮม (โดยเฉพาะ iPhone) อาจเปิดไฟล์ HTML เก่าที่ค้างแคชไว้ต่อไปเรื่อยๆ
+   -> เช็ก app-version.json (ไฟล์เล็ก, ไม่ใช้แคช) ถ้าบนเว็บใหม่กว่า APP_BUILD ให้ขึ้นแถบให้แตะโหลดใหม่
+   ไม่โหลดใหม่เอง (เผื่อกำลังจัดเด็คอยู่) และกันวนซ้ำ: ถ้าโหลดใหม่ไปแล้วรอบนี้ยังได้ตัวเก่า (Pages ยัง deploy ไม่เสร็จ) จะไม่ถามซ้ำในรอบเดียวกัน */
+function cmpBuild(a,b){
+  var x=String(a).split('.').map(Number), y=String(b).split('.').map(Number);
+  for(var i=0;i<Math.max(x.length,y.length);i++){var d=(x[i]||0)-(y[i]||0); if(d) return d>0?1:-1;}
+  return 0;
+}
+function checkAppVersion(){
+  if(!/^https?:$/.test(location.protocol)) return;
+  fetch('app-version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(!j||!j.build||cmpBuild(j.build,APP_BUILD)<=0) return;
+    try{ if(sessionStorage.getItem('appReloadTried')===j.build) return; }catch(e){}
+    var bar=document.createElement('div');
+    bar.id='appupd';
+    bar.setAttribute('role','status');
+    bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;'+
+      'display:flex;gap:10px;align-items:center;max-width:calc(100% - 24px);padding:10px 12px 10px 16px;border-radius:14px;'+
+      'background:var(--panel2);border:1px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.5);color:var(--ink);font-size:14px';
+    bar.innerHTML='<span>✨ มีแอปเวอร์ชันใหม่</span><button class="btn sm pri" type="button">แตะเพื่อโหลด</button>';
+    bar.querySelector('button').onclick=function(){
+      try{ sessionStorage.setItem('appReloadTried',j.build); }catch(e){}
+      location.replace(location.pathname+'?v='+encodeURIComponent(j.build)+location.hash);
+    };
+    document.body.appendChild(bar);
+  }).catch(function(){}); /* ออฟไลน์/ไม่มีไฟล์ -> เงียบไว้ */
+}
 /* เปิดแอปครั้งแรกบนเครื่องนี้ = ยังใช้ข้อมูลตั้งต้นในไฟล์ และไม่มีประวัติ patch เลย (ไม่เคยอัปเดตหรือย้อนกลับ)
    -> ลง patch ให้อัตโนมัติครั้งเดียว ผู้ใช้ใหม่จะได้ไม่เจอข้อมูลเก่าหลายเดือน
    ถ้าเคยมีประวัติแล้ว (รวมถึงตั้งใจย้อนกลับไปข้อมูลตั้งต้นเอง) จะไม่ลงทับให้ แค่เตือนเหมือนเดิม
