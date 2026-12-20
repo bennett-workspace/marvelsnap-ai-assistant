@@ -1,0 +1,354 @@
+{
+  "version": "2026.08.16.020",
+  "fromVersion": "2026.08.16.019",
+  "schemaVersion": 1,
+  "releasedAt": "2026-12-20T21:12:41Z",
+  "source": "marvelsnapzone.com Upcoming Cards, Card Shop and Snap Packs (/packs/), Season Passes — checked 2026-12-20",
+  "summary": "ข้อมูลการ์ดที่กำลังจะมาแบบละเอียด: ทุกใบมีวันปล่อยและแหล่งที่มา (Series 5 / Series 4 / Season Pass / Event Pass) พร้อมวิธีได้การ์ดของแต่ละแหล่ง เพิ่มการ์ดที่ยังไม่ประกาศวันอีก 4 ใบ และรายชื่อการ์ดที่พบในข้อมูลเกมอีก 22 ใบ (ยังไม่มีค่าพลัง/ความสามารถ)",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PATCH/upcoming",
+      "value": [
+        [
+          "Mister Fantastic & Beast Doomsday",
+          "2/3 · Series 5 — 22 ธ.ค. 2026",
+          "Frontline | On Reveal: Add a character to your hand with +3 Power. Backline | Ongoing: This has +1 Power for each allied created card.",
+          {
+            "date": "2026-12-22",
+            "src": "s5"
+          }
+        ],
+        [
+          "Cyclops Doomsday",
+          "2/2 · Series 5 — 29 ธ.ค. 2026",
+          "Start of Turn: If you have 6 or more Energy, add an Optic Blast to hand.",
+          {
+            "date": "2026-12-29",
+            "src": "s5"
+          }
+        ],
+        [
+          "Sam Wilson & Nightcrawler Doomsday",
+          "3/4 · Series 5 — 5 ม.ค. 2027",
+          "Frontline | Moveable. Backline | End of Turn: Give the ally in front of this +1 Power and move it away.",
+          {
+            "date": "2027-01-05",
+            "src": "s5"
+          }
+        ],
+        [
+          "Steve Rogers Doomsday",
+          "2/2 · Series 5 — 5 ม.ค. 2027",
+          "On Reveal: Add Mjolnir Doomsday here. Start of Turn: Return it to your hand.",
+          {
+            "date": "2027-01-05",
+            "src": "s5"
+          }
+        ],
+        [
+          "Thor Doomsday",
+          "3/5 · Season Pass — 5 ม.ค. 2027",
+          "On Reveal: Shuffle Stormbreaker Doomsday into your deck. Objective: Have 10 increased Power in play — Add the lowest-Cost card from your deck here.",
+          {
+            "date": "2027-01-05",
+            "src": "season"
+          }
+        ],
+        [
+          "Ant Man Doomsday",
+          "1/1 · Event Pass — 5 ม.ค. 2027",
+          "Each turn this is in hand, randomize its Cost from 0-3 and Power from 1-8.",
+          {
+            "date": "2027-01-05",
+            "src": "event"
+          }
+        ],
+        [
+          "M'Baku & The Thing Doomsday",
+          "4/2 · Series 5 — 12 ม.ค. 2027",
+          "Frontline | On Reveal: Add a Vibranium to each other location. Backline | Ongoing: +2 Power for each backline ally.",
+          {
+            "date": "2027-01-12",
+            "src": "s5"
+          }
+        ],
+        [
+          "Ghost Doomsday",
+          "2/4 · Event Pass — 18 ม.ค. 2027",
+          "On Reveal: If this is in the backline, return the ally in front of this to your hand. Give it -2 Cost next turn.",
+          {
+            "date": "2027-01-18",
+            "src": "event"
+          }
+        ],
+        [
+          "Bucky Barnes Doomsday",
+          "2/2 · Series 5 — 19 ม.ค. 2027",
+          "On Reveal: Give 2 cards in your hand +1 Power. If you're winning here after next turn, give your whole hand +1 Power.",
+          {
+            "date": "2027-01-19",
+            "src": "s5"
+          }
+        ],
+        [
+          "John Walker Doomsday",
+          "4/6 · Series 5 — 19 ม.ค. 2027",
+          "Ongoing: Cards can't be added to hands. (except from decks)",
+          {
+            "date": "2027-01-19",
+            "src": "s5"
+          }
+        ],
+        [
+          "Black Panther Doomsday",
+          "7/5 · Series 5 — 26 ม.ค. 2027",
+          "On Reveal: Triple this card's Power.",
+          {
+            "date": "2027-01-26",
+            "src": "s5"
+          }
+        ],
+        [
+          "Beta Ray Bill Mech of Asgard",
+          "7/5 · Series 5 — 2 ก.พ. 2027",
+          "Costs 1 less for each On Reveal card you've played this game. On Reveal: Add Mecha Stormbreaker here.",
+          {
+            "date": "2027-02-02",
+            "src": "s5"
+          }
+        ],
+        [
+          "Hela Mech of Asgard",
+          "8/17 · Series 5 — 2 ก.พ. 2027",
+          "Game Start: Split into 3 Relics. On Reveal: Discard a card from your opponent's hand. Gain Power equal to that card's Power.",
+          {
+            "date": "2027-02-02",
+            "src": "s5"
+          }
+        ],
+        [
+          "Loki Mech of Asgard",
+          "3/5 · Season Pass — 2 ก.พ. 2027",
+          "When you draw a card, get a Temporary copy with 1 Cost and half the Power. (round up, banished if not played this turn)",
+          {
+            "date": "2027-02-02",
+            "src": "season"
+          }
+        ],
+        [
+          "Laufey, Frost Giant Mech of Asgard",
+          "2/1 · Event Pass — 3 ก.พ. 2027",
+          "End of Turn: If you merged a card this turn, steal 2 Power from an enemy here.",
+          {
+            "date": "2027-02-03",
+            "src": "event"
+          }
+        ],
+        [
+          "Valkyrie Mech of Asgard",
+          "6/6 · Series 5 — 9 ก.พ. 2027",
+          "On Reveal: Set the Power of other allies here to this card's.",
+          {
+            "date": "2027-02-09",
+            "src": "s5"
+          }
+        ],
+        [
+          "Heimdall Mech of Asgard",
+          "4/2 · Event Pass — 16 ก.พ. 2027",
+          "End of Turn: +2 Power for each ally that moved this turn.",
+          {
+            "date": "2027-02-16",
+            "src": "event"
+          }
+        ],
+        [
+          "Surtur Mech of Asgard",
+          "3/6 · Series 5 — 16 ก.พ. 2027",
+          "After you play a weaker ally here, merge it into this.",
+          {
+            "date": "2027-02-16",
+            "src": "s5"
+          }
+        ],
+        [
+          "Odin Mech of Asgard",
+          "6/8 · Series 5 — 23 ก.พ. 2027",
+          "On Reveal: Merge an ally here with an On Reveal into this to use it twice.",
+          {
+            "date": "2027-02-23",
+            "src": "s5"
+          }
+        ],
+        [
+          "Lady Sif Mech of Asgard",
+          "5/13 · Series 4 — ยังไม่ประกาศวัน",
+          "On Reveal: Add the highest-Power character from your opponent's hand to their side of this location.",
+          {
+            "date": null,
+            "src": "s4",
+            "note": "marvelsnapzone ใส่วันชั่วคราวไว้ (1–4 ม.ค. 2028) ยังไม่ใช่วันปล่อยจริง"
+          }
+        ],
+        [
+          "Brand of Shou-Lao",
+          "1/0 · สกิล · Series 4 — ยังไม่ประกาศวัน",
+          "On Reveal: An ally here steals 2 Power from the character that costs the most in your opponent's hand.",
+          {
+            "date": null,
+            "src": "s4",
+            "note": "marvelsnapzone ใส่วันชั่วคราวไว้ (1–4 ม.ค. 2028) ยังไม่ใช่วันปล่อยจริง"
+          }
+        ],
+        [
+          "Dragon Breath",
+          "4/0 · สกิล · Series 4 — ยังไม่ประกาศวัน",
+          "On Reveal: Give a 5-Cost or more character in your hand +3 Power. Afflict an enemy at each location with -2 Power.",
+          {
+            "date": null,
+            "src": "s4",
+            "note": "marvelsnapzone ใส่วันชั่วคราวไว้ (1–4 ม.ค. 2028) ยังไม่ใช่วันปล่อยจริง"
+          }
+        ],
+        [
+          "Dragon Man",
+          "4/6 · Series 4 — ยังไม่ประกาศวัน",
+          "End of Turn: +1 Power for each location that's full on your side.",
+          {
+            "date": null,
+            "src": "s4",
+            "note": "marvelsnapzone ใส่วันชั่วคราวไว้ (1–4 ม.ค. 2028) ยังไม่ใช่วันปล่อยจริง"
+          }
+        ]
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/PATCH/acquire",
+      "value": {
+        "s5": {
+          "label": "Series 5",
+          "how": "ซื้อใน Token Shop ช่องการ์ดใหม่ (New Series 5) ราคา 5,000 Tokens — ช่องการ์ดใหม่หมุนตามรอบการ์ดใหม่ (รอบที่เช็กไว้: อ. 22 ธ.ค. 2026 เวลา 19:00 UTC = ตี 2 วันพุธเวลาไทย) พอหลุดช่องการ์ดใหม่แล้วจะไปอยู่ช่อง Old Series 5 ราคา 4,000 Tokens"
+        },
+        "s4": {
+          "label": "Series 4",
+          "how": "ซื้อใน Token Shop ช่องการ์ดใหม่ (New Series 4) ราคา 2,500 Tokens — พอหลุดช่องการ์ดใหม่แล้วจะไปอยู่ช่อง Old Series 4 ราคา 2,000 Tokens"
+        },
+        "season": {
+          "label": "Season Pass",
+          "how": "ได้จาก Premium Season Pass ของซีซั่นที่การ์ดออก ราคา 900 Gold (พาสมี 50 เลเวล)"
+        },
+        "event": {
+          "label": "Event Pass",
+          "how": "ได้จาก Event Pass ของโหมด/อีเวนต์จำกัดเวลา (เช่น Draft, Grand Arena) โดยเล่นสะสมแต้มในอีเวนต์ — ยังไม่ยืนยันเลเวลและโหมดที่แน่นอน ดูรายละเอียดในเกมตอนอีเวนต์เปิด"
+        },
+        "checkedAt": "2026-12-20",
+        "source": [
+          "https://marvelsnapzone.com/packs/",
+          "https://marvelsnapzone.com/season-passes/",
+          "https://marvelsnapzone.com/upcoming-cards/"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/PATCH/upcomingNames",
+      "value": [
+        [
+          "Clint Barton Ronin",
+          "s5"
+        ],
+        [
+          "Elektra the Shadow",
+          "s5"
+        ],
+        [
+          "Kwannon",
+          "s5"
+        ],
+        [
+          "Ogun",
+          "s5"
+        ],
+        [
+          "Scarlet Samurai",
+          "s5"
+        ],
+        [
+          "Shin Harada Silver Samurai",
+          "s5"
+        ],
+        [
+          "Spiral",
+          "s5"
+        ],
+        [
+          "Azazel",
+          "s5"
+        ],
+        [
+          "Chthon",
+          "s5"
+        ],
+        [
+          "Daimon Hellstrom",
+          "s5"
+        ],
+        [
+          "Dark Bargain",
+          "s5"
+        ],
+        [
+          "Lilith",
+          "s5"
+        ],
+        [
+          "Marduk Kurios",
+          "s5"
+        ],
+        [
+          "Satana",
+          "s5"
+        ],
+        [
+          "Satannish",
+          "s5"
+        ],
+        [
+          "Bug",
+          "s4"
+        ],
+        [
+          "Celestial Empowerment",
+          "s4"
+        ],
+        [
+          "Dance of Shadows",
+          "s4"
+        ],
+        [
+          "Foggy Nelson",
+          "s4"
+        ],
+        [
+          "Garrison Kane",
+          "s4"
+        ],
+        [
+          "Kirigi the Undying",
+          "s4"
+        ],
+        [
+          "Lady Samurai",
+          "s4"
+        ]
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/dataVersion",
+      "value": "2026.08.16.020"
+    }
+  ]
+}
