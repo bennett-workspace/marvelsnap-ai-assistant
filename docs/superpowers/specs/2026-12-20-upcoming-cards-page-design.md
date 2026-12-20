@@ -72,6 +72,22 @@ never says how to get a card.
   - Event Pass: a reward in a limited-time mode's Event Pass. The level and
     the mode are not confirmed unless `note` says so.
 
+## Addendum (user, 2026-12-20): show every card
+
+The user asked for every card. marvelsnapzone lists 19 dated cards through
+23 Feb 2027, all already in v019. It lists 26 more under placeholder
+dates: 1 Oct 2027, 1 Nov 2027, and 1 and 4 Jan 2028.
+
+- 4 of those have real stats and text: Lady Sif Mech of Asgard, Brand of
+  Shou-Lao, Dragon Breath and Dragon Man. They go in `upcoming` with
+  `date: null`. Their `u[1]` carries no Thai date, so `freshness` reports
+  them as `unknown`. The page shows them in a final group, "ยังไม่ประกาศวัน".
+- 22 are names only (0/0, no text). They go in `PATCH.upcomingNames` as
+  `[[name, src], …]`, so they do not flood `freshness`. The page lists
+  them in one compact block labelled as names found in game data, with
+  no stats, no text and no date. This is DATAMINED-grade data (CONVENTIONS
+  §3) and the page says so.
+
 ## Left to the builder
 
 - Badge colours from the existing palette.
