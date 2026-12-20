@@ -649,7 +649,7 @@ async function doPatchUpdate(){
     patchState.msg='อัปเดตไม่สำเร็จ: '+e.message; patchState.msgOk=false;
   }
   await refreshPatchState();
-  patchState.busy=false; paintNav(); render();
+  patchState.busy=false; paintNav(); paintFoot(); render();
 }
 async function doPatchRollback(targetVersion){
   if(patchState.busy||!targetVersion) return;
@@ -662,7 +662,12 @@ async function doPatchRollback(targetVersion){
     patchState.msg='ย้อนกลับไม่สำเร็จ: '+e.message; patchState.msgOk=false;
   }
   await refreshPatchState();
-  patchState.busy=false; render();
+  patchState.busy=false; paintFoot(); render();
+}
+/* ท้าย sidebar (DATA เวอร์ชันเกม + วันที่เมตา) — ต้องเรียกซ้ำทุกครั้งที่ P เปลี่ยน (boot, อัปเดต patch, ย้อนกลับ) */
+function paintFoot(){
+  $('#fpatch').textContent=P.version.split(' ')[0];
+  $('#fdate').textContent=P.metaDate;
 }
 function patchSectionHTML(){
   return '<div class="card" style="margin-top:14px"><h3 class="mt" style="margin-top:0">ระบบอัปเดต Patch</h3>'+
@@ -2982,8 +2987,7 @@ paintNav(); paintOwn();
 (async function(){
   await loadStoredSnapshotIfAny(); // ใช้ snapshot ที่เคย patch ไว้ใน IndexedDB ถ้ามี (ไฟล์ .html ไม่ถูกแตะเลย)
   await refreshPatchState();
-  $('#fpatch').textContent=P.version.split(' ')[0];
-  $('#fdate').textContent=P.metaDate;
+  paintFoot();
   render();
   silentPatchCheck();
 })();
