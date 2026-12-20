@@ -43,7 +43,8 @@ reads `data-*` attributes, mutates state, and calls `render()` again.
 | analyze | วิเคราะห์เด็ค | col, cur |
 | locations | Locations | LOCS, col, cur |
 | matchups | แมตช์อัพ | ARCH, MATCH, P, col |
-| meta | เมตาปัจจุบัน | META, P, decks |
+| meta | เมตาปัจจุบัน | META, P, decks (upcoming list moved to its own page; only a link card here) |
+| upcoming | การ์ดที่กำลังจะมา | P.upcoming, P.acquire, P.upcomingNames via `upcomingItems()` |
 | decklib | คลังเด็ค | meta sample decks via `deckLibFilterBar()` |
 | shop | ร้านค้า | SHOP, ARCH, META, P, col, decks |
 | database | ฐานข้อมูลการ์ด | CARDS, P |
@@ -92,7 +93,16 @@ after a patch, a snapshot load and a rollback.
 - **`MATCH`:** archetype id → matchup scores, from 1 (bad) to 5 (good).
 - **`PATCH`:** `dataVersion, version, ota, season, metaDate, cardDataDate,
   sources, notice, keyword, upcoming`.
-  - `upcoming` lists content that is announced but not yet released.
+  - `upcoming` lists content that is announced but not yet released. From
+    v020 each entry is `[name, "c/p · Source — D <Thai month> YYYY", text,
+    {date, src, note?}]`. `src` is one of `s5`, `s4`, `season` or
+    `event`, and `date` is `null` when no date is announced.
+    `upcomingItems()` falls back to `parseUpcomingInfo(u[1])` for older
+    data.
+  - `acquire` holds the how-to-get text per source:
+    `{s5, s4, season, event: {label, how}, checkedAt, source}`.
+  - `upcomingNames` is `[[name, src]]` for cards known by name only. They
+    have no stats, so they stay out of `upcoming` and `freshness`.
 - **`SHOP`:** `snapshotAt, source, bundles`. It exists only after the shop
   patch.
 - **`EXTRATAGS`:** extra mechanic-tag labels.
@@ -238,8 +248,9 @@ skills are in `docs/skills/CONVENTIONS.md`, and the skill plan is in
   not rename either one. Its `display` is `browser` on purpose: a
   standalone home-screen app on iOS can get storage separate from Safari,
   which would hide the user's saved collection and decks.
-- **Sidebar footer.** `paintFoot()` writes `#fpatch` and `#fdate` from `P`.
-  Call it again whenever `P` changes.
+- **Repaint on data change.** `paintFoot()` writes the sidebar footer and
+  `paintOwn()` writes the "มี x/y" pill. Call both again whenever `P` or
+  `CARDS` changes: boot, patch update and rollback.
 
 ## Facts
 
@@ -264,6 +275,7 @@ the block wholesale when the check reports a STALE fact.
     "series",
     "settings",
     "shop",
+    "upcoming",
     "variants"
   ],
   "snapdataKeys": [

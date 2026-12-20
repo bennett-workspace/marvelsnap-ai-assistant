@@ -655,7 +655,7 @@ async function doPatchUpdate(){
     patchState.msg='อัปเดตไม่สำเร็จ: '+e.message; patchState.msgOk=false;
   }
   await refreshPatchState();
-  patchState.busy=false; paintNav(); paintFoot(); render();
+  patchState.busy=false; paintNav(); paintFoot(); paintOwn(); render();
 }
 async function doPatchRollback(targetVersion){
   if(patchState.busy||!targetVersion) return;
@@ -668,9 +668,10 @@ async function doPatchRollback(targetVersion){
     patchState.msg='ย้อนกลับไม่สำเร็จ: '+e.message; patchState.msgOk=false;
   }
   await refreshPatchState();
-  patchState.busy=false; paintFoot(); render();
+  patchState.busy=false; paintFoot(); paintOwn(); render();
 }
-/* ท้าย sidebar (DATA เวอร์ชันเกม + วันที่เมตา) — ต้องเรียกซ้ำทุกครั้งที่ P เปลี่ยน (boot, อัปเดต patch, ย้อนกลับ) */
+/* ท้าย sidebar (DATA เวอร์ชันเกม + วันที่เมตา) — ต้องเรียกซ้ำทุกครั้งที่ P เปลี่ยน (boot, อัปเดต patch, ย้อนกลับ)
+   ตัวนับ "มี x/y" (paintOwn) ก็ต้องวาดใหม่ด้วย เพราะจำนวนการ์ดเปลี่ยนตาม patch */
 function paintFoot(){
   $('#fpatch').textContent=P.version.split(' ')[0];
   $('#fdate').textContent=P.metaDate;
@@ -774,7 +775,7 @@ function highlightChips(){
     var nBal=chg.filter(function(d){return d===latest;}).length;
     out.push({icon:'⚖️',text:P.ota+' — ปรับ '+nBal+' ใบ',go:'database'});
   }
-  if(P.upcoming&&P.upcoming.length) out.push({icon:'🔮',text:'กำลังจะมา '+P.upcoming.length+' ใบ',go:'meta'});
+  if(P.upcoming&&P.upcoming.length) out.push({icon:'🔮',text:'กำลังจะมา '+P.upcoming.length+' ใบ',go:'upcoming'});
   return out;
 }
 var HL_KEY='snapdb.highlight.dismissed.';
@@ -1325,7 +1326,7 @@ function toggleDeck(id){
 var NAV=[
  ['dashboard','🏠','แดชบอร์ด'],['collection','🃏','การ์ดของฉัน'],['builder','🧩','สร้างเด็ค'],
  ['recommend','⭐','เด็คแนะนำ'],['advisor','🤖','ผู้ช่วยแนะนำ'],['analyze','📊','วิเคราะห์เด็ค'],['locations','🌌','Locations'],
- ['matchups','🎯','แมตช์อัพ'],['meta','🔥','เมตาปัจจุบัน'],['decklib','🗃','คลังเด็ค'],['shop','🛒','ร้านค้า'],['database','📚','ฐานข้อมูลการ์ด'],
+ ['matchups','🎯','แมตช์อัพ'],['meta','🔥','เมตาปัจจุบัน'],['upcoming','📅','การ์ดที่กำลังจะมา'],['decklib','🗃','คลังเด็ค'],['shop','🛒','ร้านค้า'],['database','📚','ฐานข้อมูลการ์ด'],
  ['series','🗂','Series'],['variants','🖼','Variants'],['artists','🎨','Variant Artists'],['settings','⚙','ตั้งค่า']
 ];
 var route='dashboard';
@@ -1999,11 +2000,105 @@ V.meta=function(){
   '<p class="vsub">ข้อมูลจริงจาก Marvel Snap Zone Ranked Meta Tier List วันที่ '+esc(P.metaDate)+
   ' — Cube Average และ Win Rate เป็นตัวเลขที่รายงานไว้จริง ไม่ได้สร้างขึ้นเอง '+
   '(หมายเหตุ: อาจเก่ากว่าการปรับค่าพลังการ์ดล่าสุดจาก '+esc(P.ota)+' — ดูค่าพลังปัจจุบันจริงได้ที่หน้าฐานข้อมูลการ์ด)</p>'+
-  notice()+'<div class="card" style="margin-top:14px"><p class="small mono">Patch '+esc(P.version)+'<br>'+esc(P.ota)+'<br>ซีซั่น '+esc(P.season)+'</p></div>'+(P.upcoming&&P.upcoming.length?'<h2 class="st">การ์ดที่จะมาในซีซั่นนี้ (ยังไม่ปล่อย)</h2>'+'<p class="vsub">ค่าใช้จ่าย/พลังและข้อความความสามารถดึงจากฐานข้อมูลการ์ดทางการ — ยังไม่ใส่ในฐานข้อมูลหลักจนกว่าจะเปิดให้เล่นจริง และค่าพลังอาจถูกปรับก่อนปล่อยได้</p>'+'<div class="grid g2 stagger">'+P.upcoming.map(function(u,i){return '<div class="card"'+staggerIdx(i)+'><b>'+esc(u[0])+'</b>'+'<p class="tiny mono" style="margin:4px 0 8px">'+esc(u[1])+'</p>'+'<p class="small muted">'+esc(u[2])+'</p></div>';}).join('')+'</div>':'')+
+  notice()+'<div class="card" style="margin-top:14px"><p class="small mono">Patch '+esc(P.version)+'<br>'+esc(P.ota)+'<br>ซีซั่น '+esc(P.season)+'</p></div>'+(P.upcoming&&P.upcoming.length?'<div class="card" style="margin-top:14px;text-align:center">'+
+   '<p class="small muted">การ์ดที่กำลังจะมา '+P.upcoming.length+' ใบ พร้อมวันปล่อยและวิธีได้การ์ด ย้ายไปอยู่หน้า <b>การ์ดที่กำลังจะมา</b> แล้ว</p>'+
+   '<button class="btn pri" style="margin-top:8px" data-go="upcoming">📅 ไปที่หน้าการ์ดที่กำลังจะมา</button></div>':'')+
   '<h2 class="st">ตารางเมตา</h2>'+tierSections+
   '<div class="card" style="margin-top:16px;text-align:center">'+
    '<p class="small muted">ดูเด็คแบบเต็ม 12 ใบ พร้อมโค้ดลงเกมและตัวกรองค้นหาได้ที่หน้า <b>คลังเด็ค</b></p>'+
    '<button class="btn pri" style="margin-top:8px" data-go="decklib">🗃 ไปที่คลังเด็ค</button></div>';
+};
+
+/* ---------- upcoming (การ์ดที่กำลังจะมา) ----------
+   อ่าน P.upcoming[i] = [name, "c/p · Source — D เดือน YYYY", text, {date, src, note?}]
+   ถ้าไม่มีช่องที่ 4 (ข้อมูลก่อน v020) จะแกะวันที่/แหล่งจากข้อความช่องที่ 2 แทน */
+var TH_MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+var TH_DOW=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+var UP_SRC={
+  s5:{label:'Series 5',color:'var(--gold)'}, s4:{label:'Series 4',color:'var(--ink2)'},
+  season:{label:'Season Pass',color:'var(--grn)'}, event:{label:'Event Pass',color:'var(--mg)'}
+};
+/* ใช้เมื่อ patch ยังไม่มี P.acquire — ค่าเดียวกับ v020 (marvelsnapzone, 20 ธ.ค. 2026) */
+var ACQ_FALLBACK={
+  s5:{label:'Series 5',how:'ซื้อใน Token Shop ช่องการ์ดใหม่ (New Series 5) ราคา 5,000 Tokens — พอหลุดช่องการ์ดใหม่แล้วจะไปอยู่ช่อง Old Series 5 ราคา 4,000 Tokens'},
+  s4:{label:'Series 4',how:'ซื้อใน Token Shop ช่องการ์ดใหม่ (New Series 4) ราคา 2,500 Tokens — พอหลุดช่องการ์ดใหม่แล้วจะไปอยู่ช่อง Old Series 4 ราคา 2,000 Tokens'},
+  season:{label:'Season Pass',how:'ได้จาก Premium Season Pass ของซีซั่นที่การ์ดออก ราคา 900 Gold (พาสมี 50 เลเวล)'},
+  event:{label:'Event Pass',how:'ได้จาก Event Pass ของโหมด/อีเวนต์จำกัดเวลา — ยังไม่ยืนยันเลเวลและโหมดที่แน่นอน'}
+};
+function parseUpcomingInfo(info){
+  info=String(info||'');
+  var cp=(info.match(/^\s*(\d+\/\d+)/)||[])[1]||'';
+  var src=/Series 5/.test(info)?'s5':/Series 4/.test(info)?'s4':/Season Pass/i.test(info)?'season':/Event Pass/i.test(info)?'event':null;
+  var re=new RegExp('(\\d{1,2})\\s*('+TH_MON.map(function(m){return m.replace(/\./g,'\\.');}).join('|')+')\\s*(\\d{4})');
+  var m=info.match(re), date=null;
+  if(m){var mo=TH_MON.indexOf(m[2])+1; date=m[3]+'-'+(mo<10?'0':'')+mo+'-'+(m[1].length<2?'0':'')+m[1];}
+  return {cp:cp,src:src,date:date};
+}
+function upcomingItems(){
+  return (P.upcoming||[]).map(function(u,i){
+    var f=parseUpcomingInfo(u[1]), x=(u[3]&&typeof u[3]==='object')?u[3]:{};
+    return {i:i,name:u[0],cp:f.cp,src:x.src||f.src,date:('date' in x)?x.date:f.date,note:x.note||'',text:u[2]||''};
+  }).sort(function(a,b){
+    if(a.date===b.date) return a.i-b.i;
+    if(!a.date) return 1; if(!b.date) return -1;
+    return a.date<b.date?-1:1;
+  });
+}
+/* จำนวนวันจากวันนี้ (ตามวันที่ของเครื่อง) ถึงวันปล่อย — 0 = วันนี้, ติดลบ = เลยกำหนดแล้ว */
+function daysUntil(iso){
+  var n=new Date(), p=iso.split('-');
+  return Math.round((Date.UTC(+p[0],+p[1]-1,+p[2])-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+}
+function countdownText(d){ return d===0?'วันนี้':d>0?'อีก '+d+' วัน':'ถึงกำหนดแล้ว — รอยืนยัน'; }
+function thDateLong(iso){
+  var p=iso.split('-'), dt=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
+  return TH_DOW[dt.getUTCDay()]+' '+(+p[2])+' '+TH_MON[+p[1]-1]+' '+p[0];
+}
+function acquireInfo(src){ return (P.acquire&&P.acquire[src])||ACQ_FALLBACK[src]||null; }
+/* บรรทัด "วิธีได้" สั้นๆ บนการ์ดแต่ละใบ = ส่วนแรกของคำอธิบายก่อน " — " */
+function acquireShort(src){
+  var a=acquireInfo(src); if(!a) return 'ยังไม่ทราบแหล่งที่มา';
+  var s=String(a.how).split(' — ')[0];
+  if(src==='event'&&!/ยังไม่ยืนยันเลเวล/.test(s)) s+=' · ยังไม่ยืนยันเลเวล';
+  return s;
+}
+function srcBadge(src){
+  var m=UP_SRC[src]; if(!m) return '<span class="tiny muted">ไม่ทราบแหล่ง</span>';
+  return '<span class="tiny mono" style="border:1px solid '+m.color+';color:'+m.color+';border-radius:999px;padding:1px 8px;white-space:nowrap">'+m.label+'</span>';
+}
+function upcomingCardHTML(it,k){
+  return '<div class="card" data-upc="'+esc(it.name)+'" data-src="'+esc(it.src||'')+'"'+staggerIdx(k)+'>'+
+    '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b>'+esc(it.name)+'</b>'+srcBadge(it.src)+'</div>'+
+    (it.cp?'<p class="tiny mono" style="margin:4px 0 8px">ค่า '+esc(it.cp.split('/')[0])+' · พลัง '+esc(it.cp.split('/')[1])+'</p>':'')+
+    '<p class="small muted">'+esc(it.text)+'</p>'+
+    '<p class="small" style="margin-top:8px">🎟 วิธีได้: '+esc(acquireShort(it.src))+'</p>'+
+    (it.note?'<p class="tiny muted" style="margin-top:4px">ℹ️ '+esc(it.note)+'</p>':'')+
+  '</div>';
+}
+V.upcoming=function(){
+  var items=upcomingItems(), names=(P.upcomingNames||[]);
+  var head='<h1 class="vt">การ์ดที่กำลังจะมา</h1>'+
+    '<p class="vsub">เรียงตามวันปล่อย (ปล่อยหลังรีเซ็ตเซิร์ฟเวอร์ 00:00 UTC = 7 โมงเช้าเวลาไทย) — ค่าพลังและความสามารถอาจถูกปรับก่อนปล่อยได้</p>';
+  if(!items.length&&!names.length)
+    return head+'<div class="card"><p class="small muted">ยังไม่มีข้อมูลการ์ดที่กำลังจะมา — ลองกด ⚡ อัปเดต Patch ในหน้าตั้งค่า</p></div>';
+  var srcs=['s5','s4','season','event'];
+  var box='<div class="card" style="margin-top:14px"><h3 class="mt" style="margin-top:0">🎟 ได้การ์ดยังไง</h3>'+
+    srcs.map(function(s){var a=acquireInfo(s);return '<p class="small" style="margin-top:8px">'+srcBadge(s)+' '+esc(a?a.how:'')+'</p>';}).join('')+
+    '<p class="tiny muted" style="margin-top:10px">ข้อมูลราคา ณ '+esc((P.acquire&&P.acquire.checkedAt)||'2026-12-20')+' จาก marvelsnapzone.com — ราคาในเกมอาจเปลี่ยนได้</p></div>';
+  var groups=[], byKey={};
+  items.forEach(function(it){var k=it.date||'';if(!byKey[k]){byKey[k]={date:it.date,items:[]};groups.push(byKey[k]);}byKey[k].items.push(it);});
+  var k=0;
+  var body=groups.map(function(g){
+    var title=g.date?thDateLong(g.date):'ยังไม่ประกาศวัน';
+    var cd=g.date?countdownText(daysUntil(g.date)):'รอประกาศ';
+    return '<div data-upgroup="'+esc(g.date||'none')+'">'+
+      '<h2 class="st">'+esc(title)+' <span class="tiny mono" data-countdown style="color:var(--gold);margin-left:8px">'+esc(cd)+'</span></h2>'+
+      '<div class="grid g2 stagger">'+g.items.map(function(it){return upcomingCardHTML(it,k++);}).join('')+'</div></div>';
+  }).join('');
+  var namesBlock=names.length?'<h2 class="st">รายชื่อที่พบในข้อมูลเกม</h2>'+
+    '<div class="card"><p class="small muted">การ์ด '+names.length+' ใบนี้มีแค่ชื่อ ยังไม่มีค่าพลัง ความสามารถ หรือวันปล่อย (ข้อมูลระดับ datamine ยังไม่ประกาศอย่างเป็นทางการ)</p>'+
+    '<div class="tags">'+names.map(function(n){return '<span class="tiny mono" data-upname="'+esc(n[0])+'" style="border:1px solid var(--line2);border-radius:999px;padding:2px 9px">'+esc(n[0])+' · '+esc((UP_SRC[n[1]]||{label:'?'}).label)+'</span>';}).join('')+'</div></div>':'';
+  return head+box+body+namesBlock;
 };
 
 /* ---------- shop ---------- */
