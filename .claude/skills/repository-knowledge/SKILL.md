@@ -43,7 +43,7 @@ Shared rules: [`docs/skills/CONVENTIONS.md`](../../../docs/skills/CONVENTIONS.md
 
 ## Reading the HTML
 
-Never open line 331 of `marvel-snap-deck-builder.html` whole. It is about
+Never open line 337 of `marvel-snap-deck-builder.html` whole. It is about
 1.38 MB of data on one line. Instead:
 
 - Grep for an identifier, then read around the match with offsets.
