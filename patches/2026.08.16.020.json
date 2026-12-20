@@ -2,7 +2,7 @@
   "version": "2026.08.16.020",
   "fromVersion": "2026.08.16.019",
   "schemaVersion": 1,
-  "releasedAt": "2026-12-20T21:04:53Z",
+  "releasedAt": "2026-12-20T21:12:41Z",
   "source": "marvelsnapzone.com Upcoming Cards, Card Shop and Snap Packs (/packs/), Season Passes — checked 2026-12-20",
   "summary": "ข้อมูลการ์ดที่กำลังจะมาแบบละเอียด: ทุกใบมีวันปล่อยและแหล่งที่มา (Series 5 / Series 4 / Season Pass / Event Pass) พร้อมวิธีได้การ์ดของแต่ละแหล่ง เพิ่มการ์ดที่ยังไม่ประกาศวันอีก 4 ใบ และรายชื่อการ์ดที่พบในข้อมูลเกมอีก 22 ใบ (ยังไม่มีค่าพลัง/ความสามารถ)",
   "operations": [
@@ -229,7 +229,7 @@
       "value": {
         "s5": {
           "label": "Series 5",
-          "how": "ซื้อใน Token Shop ช่องการ์ดใหม่ (New Series 5) ราคา 5,000 Tokens — ช่องนี้หมุนทุกวันอังคาร 19:00 UTC (ตี 2 วันพุธเวลาไทย) พอหลุดช่องการ์ดใหม่แล้วจะไปอยู่ช่อง Old Series 5 ราคา 4,000 Tokens"
+          "how": "ซื้อใน Token Shop ช่องการ์ดใหม่ (New Series 5) ราคา 5,000 Tokens — ช่องการ์ดใหม่หมุนตามรอบการ์ดใหม่ (รอบที่เช็กไว้: อ. 22 ธ.ค. 2026 เวลา 19:00 UTC = ตี 2 วันพุธเวลาไทย) พอหลุดช่องการ์ดใหม่แล้วจะไปอยู่ช่อง Old Series 5 ราคา 4,000 Tokens"
         },
         "s4": {
           "label": "Series 4",
@@ -237,7 +237,7 @@
         },
         "season": {
           "label": "Season Pass",
-          "how": "ได้จาก Premium Season Pass ของซีซั่นที่การ์ดออก ราคา 900 Gold (พาสมี 50 เลเวล) — ซื้อพาสแล้วได้การ์ดทันที"
+          "how": "ได้จาก Premium Season Pass ของซีซั่นที่การ์ดออก ราคา 900 Gold (พาสมี 50 เลเวล)"
         },
         "event": {
           "label": "Event Pass",
