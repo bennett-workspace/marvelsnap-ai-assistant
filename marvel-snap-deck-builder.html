@@ -2037,7 +2037,7 @@ function parseUpcomingInfo(info){
 function upcomingItems(){
   return (P.upcoming||[]).map(function(u,i){
     var f=parseUpcomingInfo(u[1]), x=(u[3]&&typeof u[3]==='object')?u[3]:{};
-    return {i:i,name:u[0],cp:f.cp,src:x.src||f.src,date:('date' in x)?x.date:f.date,note:x.note||'',text:u[2]||''};
+    return {i:i,name:u[0],cp:f.cp,src:x.src||f.src,date:('date' in x)?x.date:f.date,note:x.note||'',text:u[2]||'',art:x.art||''};
   }).sort(function(a,b){
     if(a.date===b.date) return a.i-b.i;
     if(!a.date) return 1; if(!b.date) return -1;
@@ -2067,13 +2067,17 @@ function srcBadge(src){
   return '<span class="tiny mono" style="border:1px solid '+m.color+';color:'+m.color+';border-radius:999px;padding:1px 8px;white-space:nowrap">'+m.label+'</span>';
 }
 function upcomingCardHTML(it,k){
+  /* รูปการ์ด (v021+) — เคารพตั้งค่า "แสดงรูป" (S.images) และซ่อนเองถ้าโหลดไม่ได้ */
+  var img=(S.images&&it.art)?'<img loading="lazy" decoding="async" src="'+esc(it.art)+'" alt="" '+
+    'style="width:88px;height:88px;object-fit:contain;flex:none" onerror="this.style.display=\'none\'">':'';
   return '<div class="card" data-upc="'+esc(it.name)+'" data-src="'+esc(it.src||'')+'"'+staggerIdx(k)+'>'+
+    '<div style="display:flex;gap:12px;align-items:flex-start">'+img+'<div style="flex:1;min-width:0">'+
     '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b>'+esc(it.name)+'</b>'+srcBadge(it.src)+'</div>'+
     (it.cp?'<p class="tiny mono" style="margin:4px 0 8px">ค่า '+esc(it.cp.split('/')[0])+' · พลัง '+esc(it.cp.split('/')[1])+'</p>':'')+
     '<p class="small muted">'+esc(it.text)+'</p>'+
     '<p class="small" style="margin-top:8px">🎟 วิธีได้: '+esc(acquireShort(it.src))+'</p>'+
     (it.note?'<p class="tiny muted" style="margin-top:4px">ℹ️ '+esc(it.note)+'</p>':'')+
-  '</div>';
+  '</div></div></div>';
 }
 V.upcoming=function(){
   var items=upcomingItems(), names=(P.upcomingNames||[]);

@@ -95,7 +95,7 @@ after a patch, a snapshot load and a rollback.
   sources, notice, keyword, upcoming`.
   - `upcoming` lists content that is announced but not yet released. From
     v020 each entry is `[name, "c/p · Source — D <Thai month> YYYY", text,
-    {date, src, note?}]`. `src` is one of `s5`, `s4`, `season` or
+    {date, src, note?, art?}]` (`art` from v021). `src` is one of `s5`, `s4`, `season` or
     `event`, and `date` is `null` when no date is announced.
     `upcomingItems()` falls back to `parseUpcomingInfo(u[1])` for older
     data.
