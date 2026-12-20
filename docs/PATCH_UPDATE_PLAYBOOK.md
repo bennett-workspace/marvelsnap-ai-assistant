@@ -381,6 +381,13 @@ place.
 
 ## Known recurring gotchas (read this if something feels off)
 
+- **Changed the HTML? Bump the app build.** Set `APP_BUILD` in
+  `marvel-snap-deck-builder.html` and `build` in `app-version.json` to the
+  same new value (`YYYY.MM.DD.N`). `node --test` fails if they differ.
+  Without the bump, iPhone home-screen users stay on the cached old HTML
+  and never see the "มีแอปเวอร์ชันใหม่" bar. Data-only patches don't need
+  this.
+
 - **`node --test <path>`** with a directory or file-path argument throws
   `MODULE_NOT_FOUND` on this Node/Windows combo. Run bare `node --test`
   from the repo root — it auto-discovers `*.test.js` files.
