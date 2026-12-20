@@ -1,5 +1,5 @@
 {
-  "latestVersion": "2026.08.16.019",
+  "latestVersion": "2026.08.16.020",
   "schemaVersion": 1,
   "patches": [
     {
@@ -172,6 +172,15 @@
       "releasedAt": "2026-12-20T20:12:53Z",
       "source": "marvelsnapzone.com OTA 2026-12-03 + 2026-12-17, patch notes 2026-12-15 (60.x), card pages (Doom Witch, Yelena Belova Doomsday, Professor X Doomsday, Incursion Event, Doom Guard), Upcoming Cards, Ranked Meta Tier List 2026-12-20",
       "summary": "อัปเดต ธ.ค. 2026: OTA 2 รอบ (3 ธ.ค. เนิร์ฟ 6 บัฟ 5, 17 ธ.ค. เนิร์ฟ 4 บัฟ 11 รวมรีเวิร์ก Sword Master เป็น 2/5 และ Helicarrier ลดค่าใช้จ่าย), เพิ่มการ์ดใหม่ 5 ใบ (Doom Witch, Yelena Belova Doomsday, Professor X Doomsday, Incursion Event, Doom Guard), อัปเดตรายการการ์ดที่กำลังจะมาถึงจนถึงซีซั่น Mech of Asgard (ก.พ. 2027) และเมตา 20 ธ.ค. 2026 15 เด็ค (Tier 1: Big Cards, Big 4-Cost Cards) เด็คเมตาชุดเดิม (29 พ.ย.) 17 เด็คถูกเก็บเข้าคลังเด็คพร้อมวันที่"
+    },
+    {
+      "version": "2026.08.16.020",
+      "fromVersion": "2026.08.16.019",
+      "url": "patches/2026.08.16.020.json",
+      "sha256": "b43d59bfef702c63405f2dcd42cef2068e61049981b7adcb9e84802fe29defd5",
+      "releasedAt": "2026-12-20T21:04:53Z",
+      "source": "marvelsnapzone.com Upcoming Cards, Card Shop and Snap Packs (/packs/), Season Passes — checked 2026-12-20",
+      "summary": "ข้อมูลการ์ดที่กำลังจะมาแบบละเอียด: ทุกใบมีวันปล่อยและแหล่งที่มา (Series 5 / Series 4 / Season Pass / Event Pass) พร้อมวิธีได้การ์ดของแต่ละแหล่ง เพิ่มการ์ดที่ยังไม่ประกาศวันอีก 4 ใบ และรายชื่อการ์ดที่พบในข้อมูลเกมอีก 22 ใบ (ยังไม่มีค่าพลัง/ความสามารถ)"
     }
   ]
 }
