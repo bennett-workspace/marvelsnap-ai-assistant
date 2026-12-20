@@ -1,0 +1,255 @@
+{
+  "version": "2026.08.16.021",
+  "fromVersion": "2026.08.16.020",
+  "schemaVersion": 1,
+  "releasedAt": "2026-12-20T22:02:44Z",
+  "source": "static.marvelsnap.pro (community CDN) — art ids from marvelsnapzone.com card pages, each URL checked 200 on 2026-12-20",
+  "summary": "เพิ่มรูปการ์ดให้การ์ดที่กำลังจะมาทั้ง 23 ใบ (Loki Mech of Asgard ใช้รูป variant เพราะ CDN ยังไม่มีภาพหลัก) — การ์ดที่มีแค่ชื่อยังไม่ใส่รูป เพราะภาพยังแสดงค่า 0/0 ชั่วคราว",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PATCH/upcoming",
+      "value": [
+        [
+          "Mister Fantastic & Beast Doomsday",
+          "2/3 · Series 5 — 22 ธ.ค. 2026",
+          "Frontline | On Reveal: Add a character to your hand with +3 Power. Backline | Ongoing: This has +1 Power for each allied created card.",
+          {
+            "date": "2026-12-22",
+            "src": "s5",
+            "art": "https://static.marvelsnap.pro/cards/MrFantasticAndBeast.webp"
+          }
+        ],
+        [
+          "Cyclops Doomsday",
+          "2/2 · Series 5 — 29 ธ.ค. 2026",
+          "Start of Turn: If you have 6 or more Energy, add an Optic Blast to hand.",
+          {
+            "date": "2026-12-29",
+            "src": "s5",
+            "art": "https://static.marvelsnap.pro/cards/CyclopsDoomsday.webp"
+          }
+        ],
+        [
+          "Sam Wilson & Nightcrawler Doomsday",
+          "3/4 · Series 5 — 5 ม.ค. 2027",
+          "Frontline | Moveable. Backline | End of Turn: Give the ally in front of this +1 Power and move it away.",
+          {
+            "date": "2027-01-05",
+            "src": "s5",
+            "art": "https://static.marvelsnap.pro/cards/SamWilsonAndNightcrawlerDoomsday.webp"
+          }
+        ],
+        [
+          "Steve Rogers Doomsday",
+          "2/2 · Series 5 — 5 ม.ค. 2027",
+          "On Reveal: Add Mjolnir Doomsday here. Start of Turn: Return it to your hand.",
+          {
+            "date": "2027-01-05",
+            "src": "s5",
+            "art": "https://static.marvelsnap.pro/cards/SteveRogersDoomsday.webp"
+          }
+        ],
+        [
+          "Thor Doomsday",
+          "3/5 · Season Pass — 5 ม.ค. 2027",
+          "On Reveal: Shuffle Stormbreaker Doomsday into your deck. Objective: Have 10 increased Power in play — Add the lowest-Cost card from your deck here.",
+          {
+            "date": "2027-01-05",
+            "src": "season",
+            "art": "https://static.marvelsnap.pro/cards/ThorDoomsday.webp"
+          }
+        ],
+        [
+          "Ant Man Doomsday",
+          "1/1 · Event Pass — 5 ม.ค. 2027",
+          "Each turn this is in hand, randomize its Cost from 0-3 and Power from 1-8.",
+          {
+            "date": "2027-01-05",
+            "src": "event",
+            "art": "https://static.marvelsnap.pro/cards/AntManDoomsday.webp"
+          }
+        ],
+        [
+          "M'Baku & The Thing Doomsday",
+          "4/2 · Series 5 — 12 ม.ค. 2027",
+          "Frontline | On Reveal: Add a Vibranium to each other location. Backline | Ongoing: +2 Power for each backline ally.",
+          {
+            "date": "2027-01-12",
+            "src": "s5",
+            "art": "https://static.marvelsnap.pro/cards/MBakuAndTheThingDoomsday.webp"
+          }
+        ],
+        [
+          "Ghost Doomsday",
+          "2/4 · Event Pass — 18 ม.ค. 2027",
+          "On Reveal: If this is in the backline, return the ally in front of this to your hand. Give it -2 Cost next turn.",
+          {
+            "date": "2027-01-18",
+            "src": "event",
+            "art": "https://static.marvelsnap.pro/cards/GhostDoomsday.webp"
+          }
+        ],
+        [
+          "Bucky Barnes Doomsday",
+          "2/2 · Series 5 — 19 ม.ค. 2027",
+          "On Reveal: Give 2 cards in your hand +1 Power. If you're winning here after next turn, give your whole hand +1 Power.",
+          {
+            "date": "2027-01-19",
+            "src": "s5",
+            "art": "https://static.marvelsnap.pro/cards/BuckyBarnesDoomsday.webp"
+          }
+        ],
+        [
+          "John Walker Doomsday",
+          "4/6 · Series 5 — 19 ม.ค. 2027",
+          "Ongoing: Cards can't be added to hands. (except from decks)",
+          {
+            "date": "2027-01-19",
+            "src": "s5",
+            "art": "https://static.marvelsnap.pro/cards/JohnWalkerDoomsday.webp"
+          }
+        ],
+        [
+          "Black Panther Doomsday",
+          "7/5 · Series 5 — 26 ม.ค. 2027",
+          "On Reveal: Triple this card's Power.",
+          {
+            "date": "2027-01-26",
+            "src": "s5",
+            "art": "https://static.marvelsnap.pro/cards/BlackPantherDoomsday.webp"
+          }
+        ],
+        [
+          "Beta Ray Bill Mech of Asgard",
+          "7/5 · Series 5 — 2 ก.พ. 2027",
+          "Costs 1 less for each On Reveal card you've played this game. On Reveal: Add Mecha Stormbreaker here.",
+          {
+            "date": "2027-02-02",
+            "src": "s5",
+            "art": "https://static.marvelsnap.pro/cards/BetaRayBillMech.webp"
+          }
+        ],
+        [
+          "Hela Mech of Asgard",
+          "8/17 · Series 5 — 2 ก.พ. 2027",
+          "Game Start: Split into 3 Relics. On Reveal: Discard a card from your opponent's hand. Gain Power equal to that card's Power.",
+          {
+            "date": "2027-02-02",
+            "src": "s5",
+            "art": "https://static.marvelsnap.pro/cards/HelaMech.webp"
+          }
+        ],
+        [
+          "Loki Mech of Asgard",
+          "3/5 · Season Pass — 2 ก.พ. 2027",
+          "When you draw a card, get a Temporary copy with 1 Cost and half the Power. (round up, banished if not played this turn)",
+          {
+            "date": "2027-02-02",
+            "src": "season",
+            "art": "https://static.marvelsnap.pro/cards/LokiMech_01.webp"
+          }
+        ],
+        [
+          "Laufey, Frost Giant Mech of Asgard",
+          "2/1 · Event Pass — 3 ก.พ. 2027",
+          "End of Turn: If you merged a card this turn, steal 2 Power from an enemy here.",
+          {
+            "date": "2027-02-03",
+            "src": "event",
+            "art": "https://static.marvelsnap.pro/cards/LaufeyMech.webp"
+          }
+        ],
+        [
+          "Valkyrie Mech of Asgard",
+          "6/6 · Series 5 — 9 ก.พ. 2027",
+          "On Reveal: Set the Power of other allies here to this card's.",
+          {
+            "date": "2027-02-09",
+            "src": "s5",
+            "art": "https://static.marvelsnap.pro/cards/ValkyrieMech.webp"
+          }
+        ],
+        [
+          "Heimdall Mech of Asgard",
+          "4/2 · Event Pass — 16 ก.พ. 2027",
+          "End of Turn: +2 Power for each ally that moved this turn.",
+          {
+            "date": "2027-02-16",
+            "src": "event",
+            "art": "https://static.marvelsnap.pro/cards/HeimdallMech.webp"
+          }
+        ],
+        [
+          "Surtur Mech of Asgard",
+          "3/6 · Series 5 — 16 ก.พ. 2027",
+          "After you play a weaker ally here, merge it into this.",
+          {
+            "date": "2027-02-16",
+            "src": "s5",
+            "art": "https://static.marvelsnap.pro/cards/SurturMech.webp"
+          }
+        ],
+        [
+          "Odin Mech of Asgard",
+          "6/8 · Series 5 — 23 ก.พ. 2027",
+          "On Reveal: Merge an ally here with an On Reveal into this to use it twice.",
+          {
+            "date": "2027-02-23",
+            "src": "s5",
+            "art": "https://static.marvelsnap.pro/cards/OdinMech.webp"
+          }
+        ],
+        [
+          "Lady Sif Mech of Asgard",
+          "5/13 · Series 4 — ยังไม่ประกาศวัน",
+          "On Reveal: Add the highest-Power character from your opponent's hand to their side of this location.",
+          {
+            "date": null,
+            "src": "s4",
+            "note": "marvelsnapzone ใส่วันชั่วคราวไว้ (1–4 ม.ค. 2028) ยังไม่ใช่วันปล่อยจริง",
+            "art": "https://static.marvelsnap.pro/cards/LadySifMech.webp"
+          }
+        ],
+        [
+          "Brand of Shou-Lao",
+          "1/0 · สกิล · Series 4 — ยังไม่ประกาศวัน",
+          "On Reveal: An ally here steals 2 Power from the character that costs the most in your opponent's hand.",
+          {
+            "date": null,
+            "src": "s4",
+            "note": "marvelsnapzone ใส่วันชั่วคราวไว้ (1–4 ม.ค. 2028) ยังไม่ใช่วันปล่อยจริง",
+            "art": "https://static.marvelsnap.pro/cards/BrandOfShouLao.webp"
+          }
+        ],
+        [
+          "Dragon Breath",
+          "4/0 · สกิล · Series 4 — ยังไม่ประกาศวัน",
+          "On Reveal: Give a 5-Cost or more character in your hand +3 Power. Afflict an enemy at each location with -2 Power.",
+          {
+            "date": null,
+            "src": "s4",
+            "note": "marvelsnapzone ใส่วันชั่วคราวไว้ (1–4 ม.ค. 2028) ยังไม่ใช่วันปล่อยจริง",
+            "art": "https://static.marvelsnap.pro/cards/DragonBreath.webp"
+          }
+        ],
+        [
+          "Dragon Man",
+          "4/6 · Series 4 — ยังไม่ประกาศวัน",
+          "End of Turn: +1 Power for each location that's full on your side.",
+          {
+            "date": null,
+            "src": "s4",
+            "note": "marvelsnapzone ใส่วันชั่วคราวไว้ (1–4 ม.ค. 2028) ยังไม่ใช่วันปล่อยจริง",
+            "art": "https://static.marvelsnap.pro/cards/DragonMan.webp"
+          }
+        ]
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/dataVersion",
+      "value": "2026.08.16.021"
+    }
+  ]
+}

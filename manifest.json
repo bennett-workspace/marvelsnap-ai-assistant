@@ -1,5 +1,5 @@
 {
-  "latestVersion": "2026.08.16.020",
+  "latestVersion": "2026.08.16.021",
   "schemaVersion": 1,
   "patches": [
     {
@@ -181,6 +181,15 @@
       "releasedAt": "2026-12-20T21:12:41Z",
       "source": "marvelsnapzone.com Upcoming Cards, Card Shop and Snap Packs (/packs/), Season Passes — checked 2026-12-20",
       "summary": "ข้อมูลการ์ดที่กำลังจะมาแบบละเอียด: ทุกใบมีวันปล่อยและแหล่งที่มา (Series 5 / Series 4 / Season Pass / Event Pass) พร้อมวิธีได้การ์ดของแต่ละแหล่ง เพิ่มการ์ดที่ยังไม่ประกาศวันอีก 4 ใบ และรายชื่อการ์ดที่พบในข้อมูลเกมอีก 22 ใบ (ยังไม่มีค่าพลัง/ความสามารถ)"
+    },
+    {
+      "version": "2026.08.16.021",
+      "fromVersion": "2026.08.16.020",
+      "url": "patches/2026.08.16.021.json",
+      "sha256": "e8345d667db166087df17e0958a7a624b926a84a7f85b570b929ee5a15946228",
+      "releasedAt": "2026-12-20T22:02:44Z",
+      "source": "static.marvelsnap.pro (community CDN) — art ids from marvelsnapzone.com card pages, each URL checked 200 on 2026-12-20",
+      "summary": "เพิ่มรูปการ์ดให้การ์ดที่กำลังจะมาทั้ง 23 ใบ (Loki Mech of Asgard ใช้รูป variant เพราะ CDN ยังไม่มีภาพหลัก) — การ์ดที่มีแค่ชื่อยังไม่ใส่รูป เพราะภาพยังแสดงค่า 0/0 ชั่วคราว"
     }
   ]
 }
