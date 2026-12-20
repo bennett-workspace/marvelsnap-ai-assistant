@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Marvel SNAP — Deck Builder AI</title>
 <meta name="description" content="เครื่องมือจัดเด็ค Marvel SNAP ภาษาไทย วิเคราะห์คอลเลกชัน แนะนำเด็ค วิเคราะห์ Location และเมตาล่าสุด">
+<!-- หน้าจอโฮม: app.webmanifest คือ web app manifest (คนละไฟล์กับ manifest.json ของระบบ patch) -->
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Snap Deck">
+<meta name="theme-color" content="#07041a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -649,7 +655,7 @@ async function doPatchUpdate(){
     patchState.msg='อัปเดตไม่สำเร็จ: '+e.message; patchState.msgOk=false;
   }
   await refreshPatchState();
-  patchState.busy=false; paintNav(); render();
+  patchState.busy=false; paintNav(); paintFoot(); render();
 }
 async function doPatchRollback(targetVersion){
   if(patchState.busy||!targetVersion) return;
@@ -662,7 +668,12 @@ async function doPatchRollback(targetVersion){
     patchState.msg='ย้อนกลับไม่สำเร็จ: '+e.message; patchState.msgOk=false;
   }
   await refreshPatchState();
-  patchState.busy=false; render();
+  patchState.busy=false; paintFoot(); render();
+}
+/* ท้าย sidebar (DATA เวอร์ชันเกม + วันที่เมตา) — ต้องเรียกซ้ำทุกครั้งที่ P เปลี่ยน (boot, อัปเดต patch, ย้อนกลับ) */
+function paintFoot(){
+  $('#fpatch').textContent=P.version.split(' ')[0];
+  $('#fdate').textContent=P.metaDate;
 }
 function patchSectionHTML(){
   return '<div class="card" style="margin-top:14px"><h3 class="mt" style="margin-top:0">ระบบอัปเดต Patch</h3>'+
@@ -2982,8 +2993,7 @@ paintNav(); paintOwn();
 (async function(){
   await loadStoredSnapshotIfAny(); // ใช้ snapshot ที่เคย patch ไว้ใน IndexedDB ถ้ามี (ไฟล์ .html ไม่ถูกแตะเลย)
   await refreshPatchState();
-  $('#fpatch').textContent=P.version.split(' ')[0];
-  $('#fdate').textContent=P.metaDate;
+  paintFoot();
   render();
   silentPatchCheck();
 })();

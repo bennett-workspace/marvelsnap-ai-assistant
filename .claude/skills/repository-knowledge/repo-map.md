@@ -60,7 +60,7 @@ MATCH=D.MATCH, P=D.PATCH, SHOP=D.SHOP`. The same assignment is repeated
 after a patch, a snapshot load and a rollback.
 
 - **The baseline is stale.** The blob sits on one line of about 1.38 MB
-  (line 331 today). It holds only the data as of `2026.08.16.000`. The
+  (line 337 today). It holds only the data as of `2026.08.16.000`. The
   current truth is the baseline plus every file in `patches/`: use
   `loadCurrent()` from `scripts/patch-tools/current-state.js`. Never
   re-derive card facts from the HTML blob.
@@ -229,10 +229,17 @@ skills are in `docs/skills/CONVENTIONS.md`, and the skill plan is in
 - **Account switches.** The game file follows the logged-in account. A drop
   in owned count or collection score means a different account, not lost
   cards.
-- **Huge line.** Line 331 is about 1.38 MB. Never read it whole; grep and
+- **Huge line.** Line 337 is about 1.38 MB. Never read it whole; grep and
   read with offsets.
 - **Stale baseline.** `BUILD` counts and the baseline blob are stale. Use
   `loadCurrent()`.
+- **Two manifests.** `manifest.json` is the patch manifest. The home-screen
+  web app manifest is `app.webmanifest`, and its icons are in `icons/`. Do
+  not rename either one. Its `display` is `browser` on purpose: a
+  standalone home-screen app on iOS can get storage separate from Safari,
+  which would hide the user's saved collection and decks.
+- **Sidebar footer.** `paintFoot()` writes `#fpatch` and `#fdate` from `P`.
+  Call it again whenever `P` changes.
 
 ## Facts
 

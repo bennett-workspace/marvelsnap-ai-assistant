@@ -1,0 +1,16 @@
+{
+  "name": "Marvel SNAP Deck Builder AI",
+  "short_name": "Snap Deck",
+  "description": "เครื่องมือจัดเด็ค Marvel SNAP ภาษาไทย วิเคราะห์คอลเลกชัน แนะนำเด็ค วิเคราะห์ Location และเมตาล่าสุด",
+  "lang": "th",
+  "start_url": "marvel-snap-deck-builder.html",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#07041a",
+  "theme_color": "#07041a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
