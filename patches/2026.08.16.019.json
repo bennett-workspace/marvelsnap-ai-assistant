@@ -1,0 +1,1748 @@
+{
+  "version": "2026.08.16.019",
+  "fromVersion": "2026.08.16.018",
+  "schemaVersion": 1,
+  "releasedAt": "2026-12-20T20:12:53Z",
+  "source": "marvelsnapzone.com OTA 2026-12-03 + 2026-12-17, patch notes 2026-12-15 (60.x), card pages (Doom Witch, Yelena Belova Doomsday, Professor X Doomsday, Incursion Event, Doom Guard), Upcoming Cards, Ranked Meta Tier List 2026-12-20",
+  "summary": "อัปเดต ธ.ค. 2026: OTA 2 รอบ (3 ธ.ค. เนิร์ฟ 6 บัฟ 5, 17 ธ.ค. เนิร์ฟ 4 บัฟ 11 รวมรีเวิร์ก Sword Master เป็น 2/5 และ Helicarrier ลดค่าใช้จ่าย), เพิ่มการ์ดใหม่ 5 ใบ (Doom Witch, Yelena Belova Doomsday, Professor X Doomsday, Incursion Event, Doom Guard), อัปเดตรายการการ์ดที่กำลังจะมาถึงจนถึงซีซั่น Mech of Asgard (ก.พ. 2027) และเมตา 20 ธ.ค. 2026 15 เด็ค (Tier 1: Big Cards, Big 4-Cost Cards) เด็คเมตาชุดเดิม (29 พ.ย.) 17 เด็คถูกเก็บเข้าคลังเด็คพร้อมวันที่",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/CARDS/492/p",
+      "value": 6
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/492/hist/0",
+      "value": [
+        "2026-12-03",
+        0,
+        "6",
+        "6",
+        "On Reveal: Add a 3 or 4-Cost card from your hand to each other location."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/500/p",
+      "value": 1
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/500/hist/0",
+      "value": [
+        "2026-12-03",
+        0,
+        "2",
+        "1",
+        "End of Turn: If you spent all your Energy, get a Vampiric Spear."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/115/p",
+      "value": 2
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/115/hist/0",
+      "value": [
+        "2026-12-03",
+        0,
+        "2",
+        "2",
+        "Ongoing: The On Reveal abilities of your 1-Cost cards here repeat."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/37/p",
+      "value": 2
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/37/hist/0",
+      "value": [
+        "2026-12-03",
+        0,
+        "1",
+        "2",
+        "After you play a skill, +1 Power."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/453/p",
+      "value": 10
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/453/hist/0",
+      "value": [
+        "2026-12-03",
+        0,
+        "6",
+        "10",
+        "Costs 1 less for each card you played last turn."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/65/a",
+      "value": "On Reveal: Give the leftmost card in your hand +2 Power. If it's 5-Cost or more, -1 Cost too."
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/65/aTh",
+      "value": "เมื่อเปิด: มอบ +2 พลัง ให้การ์ดซ้ายสุดในมือคุณ ถ้าการ์ดนั้นค่า 5 ขึ้นไป ลดค่าใช้จ่ายลง 1 ด้วย"
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/65/hist/0",
+      "value": [
+        "2026-12-03",
+        0,
+        "1",
+        "0",
+        "On Reveal: Give the leftmost card in your hand +2 Power. If it's 5-Cost or more, -1 Cost too."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/433/p",
+      "value": 4
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/433/a",
+      "value": "Ongoing: Other allies have +1 Power."
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/433/hist/0",
+      "value": [
+        "2026-12-03",
+        0,
+        "5",
+        "4",
+        "Ongoing: Other allies have +1 Power."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/155/p",
+      "value": 3
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/155/a",
+      "value": "End of Turn: If you played a 1-Cost card this turn, afflict an enemy here with -2 Power."
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/155/hist/0",
+      "value": [
+        "2026-12-03",
+        0,
+        "2",
+        "3",
+        "End of Turn: If you played a 1-Cost card this turn, afflict an enemy here with -2 Power."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/22/p",
+      "value": 4
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/22/hist/0",
+      "value": [
+        "2026-12-03",
+        0,
+        "1",
+        "4",
+        "On Reveal: Remove the abilities on the next card you play."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/418/p",
+      "value": 8
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/418/hist/0",
+      "value": [
+        "2026-12-03",
+        0,
+        "5",
+        "8",
+        "On Reveal: Next turn, you get +1 Energy for each turn you've ended with unspent Energy."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/493/p",
+      "value": 5
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/493/hist/0",
+      "value": [
+        "2026-12-03",
+        0,
+        "4",
+        "5",
+        "Ongoing: Has 3 random Ongoing abilities."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/349/p",
+      "value": 5
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/349/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "4",
+        "5",
+        "Ongoing: Cards can't be added to locations except by playing or moving them."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/327/p",
+      "value": 6
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/327/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "4",
+        "6",
+        "On Reveal: Copy the text of your deck's top card."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/484/p",
+      "value": 4
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/484/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "7",
+        "4",
+        "Game Start: Choose 6 other characters in your deck. On Reveal: Transform those cards into copies of this."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/14/p",
+      "value": 2
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/14/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "1",
+        "2",
+        "Activate: Draw a created card from your deck."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/172/p",
+      "value": 3
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/172/a",
+      "value": "Ongoing: Allies that were created in your hand have +2 Power."
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/172/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "2",
+        "3",
+        "Ongoing: Allies that were created in your hand have +2 Power."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/518/p",
+      "value": 4
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/518/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "3",
+        "4",
+        "Frontline | Ongoing: Your opponent can only play 2 cards per turn. Backline | Ongoing: +2 Power for each location where you have the highest-Cost card."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/356/p",
+      "value": 6
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/356/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "4",
+        "6",
+        "On Reveal: Bring back one of your discarded cards to this location."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/441/p",
+      "value": 22
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/441/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "6",
+        "22",
+        "If you played a card last turn, you can't play this."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/196/c",
+      "value": 2
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/196/p",
+      "value": 5
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/196/a",
+      "value": "On Reveal: Discard the highest-Power character from your hand."
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/196/aTh",
+      "value": "เมื่อเปิด: ทิ้งตัวละครที่มีพลังสูงสุดจากมือของคุณ"
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/196/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "2",
+        "5",
+        "On Reveal: Discard the highest-Power character from your hand."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/447/a",
+      "value": "When Discarded: Fill your hand with random cards. Give them -1 Cost."
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/447/aTh",
+      "value": "เมื่อถูกทิ้ง: เติมมือของคุณด้วยการ์ดแบบสุ่มจนเต็ม และลดค่าใช้จ่ายของการ์ดเหล่านั้นลง 1"
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/447/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "6",
+        "12",
+        "When Discarded: Fill your hand with random cards. Give them -1 Cost."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/442/p",
+      "value": 20
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/442/a",
+      "value": "On Reveal: Destroy allies at other locations."
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/442/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "6",
+        "20",
+        "On Reveal: Destroy allies at other locations."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/430/p",
+      "value": 5
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/430/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "5",
+        "5",
+        "Ongoing: +2 Power for each card in your hand."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/49/p",
+      "value": 3
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/49/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "1",
+        "3",
+        "On Reveal: Banish the card that costs the least in your opponent's deck."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/345/a",
+      "value": "Ongoing: +6 Power if this is your only card here."
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/345/aTh",
+      "value": "ต่อเนื่อง: ได้รับพลัง +6 ถ้านี่เป็นการ์ดเดียวของคุณที่นี่"
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/345/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "4",
+        "6",
+        "Ongoing: +6 Power if this is your only card here."
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/279/p",
+      "value": 4
+    },
+    {
+      "op": "replace",
+      "path": "/CARDS/279/a",
+      "value": "Ongoing: +1 Power for each enemy here."
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/279/hist/0",
+      "value": [
+        "2026-12-17",
+        0,
+        "3",
+        "4",
+        "Ongoing: +1 Power for each enemy here."
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "DoomWitch",
+        "n": "Doom Witch",
+        "c": 4,
+        "p": 1,
+        "a": "Ongoing: Your opponent has -4 Power at each other location.",
+        "aTh": "ต่อเนื่อง: ฝ่ายตรงข้ามมีพลัง -4 ในทุกเลนอื่น",
+        "s": "Series 4",
+        "art": "https://static.marvelsnap.pro/cards/DoomWitch.webp",
+        "t": [
+          "ongoing",
+          "tech"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-12-04",
+            1,
+            "4",
+            "1",
+            "Ongoing: Your opponent has -4 Power at each other location."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "YelenaBelovaDoomsday",
+        "n": "Yelena Belova Doomsday",
+        "c": 2,
+        "p": 3,
+        "a": "End of Turn: If you played (exactly) 2 cards, give them +1 Power.",
+        "aTh": "จบเทิร์น: ถ้าคุณเล่นการ์ดพอดี 2 ใบในเทิร์นนี้ มอบ +1 พลังให้การ์ดทั้งสองใบนั้น",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/YelenaBelovaDoomsday.webp",
+        "t": [
+          "eot",
+          "buff"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-12-08",
+            1,
+            "2",
+            "3",
+            "End of Turn: If you played (exactly) 2 cards, give them +1 Power."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "ProfessorXDoomsday",
+        "n": "Professor X Doomsday",
+        "c": 3,
+        "p": 5,
+        "a": "Start of Turn: Give +1 Power to each character in your hand with less Power than this.",
+        "aTh": "ต้นเทิร์น: มอบ +1 พลังให้ตัวละครทุกใบในมือคุณที่มีพลังน้อยกว่าการ์ดนี้",
+        "s": "Series 5",
+        "art": "https://static.marvelsnap.pro/cards/ProfessorXDoomsday.webp",
+        "t": [
+          "buff"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-12-15",
+            1,
+            "3",
+            "5",
+            "Start of Turn: Give +1 Power to each character in your hand with less Power than this."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "IncursionEvent",
+        "n": "Incursion Event",
+        "c": 2,
+        "p": 0,
+        "a": "On Reveal: Replace this location with a new one. Next turn, all cards here are Moveable.",
+        "aTh": "เมื่อเปิด: เปลี่ยนเลนนี้เป็นเลนใหม่ และในเทิร์นถัดไป การ์ดทุกใบที่นี่จะย้ายได้",
+        "s": "Series 4",
+        "art": "https://static.marvelsnap.pro/cards/IncursionEvent.webp",
+        "t": [
+          "onreveal",
+          "move"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-12-17",
+            1,
+            "2",
+            "0",
+            "On Reveal: Replace this location with a new one. Next turn, all cards here are Moveable."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/CARDS/-",
+      "value": {
+        "id": "DoomGuard",
+        "n": "Doom Guard",
+        "c": 4,
+        "p": 3,
+        "a": "On Reveal: Add Doctor Doom to your hand with +1 Power for each game in a row you've won.",
+        "aTh": "เมื่อเปิด: เพิ่ม Doctor Doom เข้ามือ โดยมีพลัง +1 ต่อจำนวนเกมที่คุณชนะติดต่อกัน",
+        "s": "Series 4",
+        "art": "https://static.marvelsnap.pro/cards/DoomGuard.webp",
+        "t": [
+          "onreveal",
+          "created"
+        ],
+        "noab": false,
+        "new": true,
+        "arch": [],
+        "meta": 0,
+        "vr": [],
+        "hist": [
+          [
+            "2026-12-18",
+            1,
+            "4",
+            "3",
+            "On Reveal: Add Doctor Doom to your hand with +1 Power for each game in a row you've won."
+          ]
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/upcoming",
+      "value": [
+        [
+          "Mister Fantastic & Beast Doomsday",
+          "2/3 — 22 ธ.ค. 2026",
+          "Frontline | On Reveal: Add a character to your hand with +3 Power. Backline | Ongoing: This has +1 Power for each allied created card."
+        ],
+        [
+          "Cyclops Doomsday",
+          "2/2 — 29 ธ.ค. 2026",
+          "Start of Turn: If you have 6 or more Energy, add an Optic Blast to hand."
+        ],
+        [
+          "Sam Wilson & Nightcrawler Doomsday",
+          "3/4 — 5 ม.ค. 2027",
+          "Frontline | Moveable. Backline | End of Turn: Give the ally in front of this +1 Power and move it away."
+        ],
+        [
+          "Steve Rogers Doomsday",
+          "2/2 — 5 ม.ค. 2027",
+          "On Reveal: Add Mjolnir Doomsday here. Start of Turn: Return it to your hand."
+        ],
+        [
+          "Thor Doomsday",
+          "3/5 · Season Pass — 5 ม.ค. 2027",
+          "On Reveal: Shuffle Stormbreaker Doomsday into your deck. Objective: Have 10 increased Power in play — Add the lowest-Cost card from your deck here."
+        ],
+        [
+          "Ant Man Doomsday",
+          "1/1 · Event Pass — 5 ม.ค. 2027",
+          "Each turn this is in hand, randomize its Cost from 0-3 and Power from 1-8."
+        ],
+        [
+          "M'Baku & The Thing Doomsday",
+          "4/2 — 12 ม.ค. 2027",
+          "Frontline | On Reveal: Add a Vibranium to each other location. Backline | Ongoing: +2 Power for each backline ally."
+        ],
+        [
+          "Bucky Barnes Doomsday",
+          "2/2 — 19 ม.ค. 2027",
+          "On Reveal: Give 2 cards in your hand +1 Power. If you're winning here after next turn, give your whole hand +1 Power."
+        ],
+        [
+          "Ghost Doomsday",
+          "2/4 · Event Pass — 18 ม.ค. 2027",
+          "On Reveal: If this is in the backline, return the ally in front of this to your hand. Give it -2 Cost next turn."
+        ],
+        [
+          "John Walker Doomsday",
+          "4/6 — 19 ม.ค. 2027",
+          "Ongoing: Cards can't be added to hands. (except from decks)"
+        ],
+        [
+          "Black Panther Doomsday",
+          "7/5 — 26 ม.ค. 2027",
+          "On Reveal: Triple this card's Power."
+        ],
+        [
+          "Beta Ray Bill Mech of Asgard",
+          "7/5 — 2 ก.พ. 2027",
+          "Costs 1 less for each On Reveal card you've played this game. On Reveal: Add Mecha Stormbreaker here."
+        ],
+        [
+          "Hela Mech of Asgard",
+          "8/17 — 2 ก.พ. 2027",
+          "Game Start: Split into 3 Relics. On Reveal: Discard a card from your opponent's hand. Gain Power equal to that card's Power."
+        ],
+        [
+          "Loki Mech of Asgard",
+          "3/5 · Season Pass — 2 ก.พ. 2027",
+          "When you draw a card, get a Temporary copy with 1 Cost and half the Power. (round up, banished if not played this turn)"
+        ],
+        [
+          "Laufey, Frost Giant Mech of Asgard",
+          "2/1 · Event Pass — 3 ก.พ. 2027",
+          "End of Turn: If you merged a card this turn, steal 2 Power from an enemy here."
+        ],
+        [
+          "Valkyrie Mech of Asgard",
+          "6/6 — 9 ก.พ. 2027",
+          "On Reveal: Set the Power of other allies here to this card's."
+        ],
+        [
+          "Heimdall Mech of Asgard",
+          "4/2 · Event Pass — 16 ก.พ. 2027",
+          "End of Turn: +2 Power for each ally that moved this turn."
+        ],
+        [
+          "Surtur Mech of Asgard",
+          "3/6 — 16 ก.พ. 2027",
+          "After you play a weaker ally here, merge it into this."
+        ],
+        [
+          "Odin Mech of Asgard",
+          "6/8 — 23 ก.พ. 2027",
+          "On Reveal: Merge an ally here with an On Reveal into this to use it twice."
+        ]
+      ]
+    },
+    {
+      "op": "remove",
+      "path": "/META/108"
+    },
+    {
+      "op": "remove",
+      "path": "/META/107"
+    },
+    {
+      "op": "remove",
+      "path": "/META/106"
+    },
+    {
+      "op": "remove",
+      "path": "/META/105"
+    },
+    {
+      "op": "remove",
+      "path": "/META/104"
+    },
+    {
+      "op": "remove",
+      "path": "/META/103"
+    },
+    {
+      "op": "remove",
+      "path": "/META/102"
+    },
+    {
+      "op": "remove",
+      "path": "/META/101"
+    },
+    {
+      "op": "remove",
+      "path": "/META/100"
+    },
+    {
+      "op": "remove",
+      "path": "/META/99"
+    },
+    {
+      "op": "remove",
+      "path": "/META/98"
+    },
+    {
+      "op": "remove",
+      "path": "/META/97"
+    },
+    {
+      "op": "remove",
+      "path": "/META/96"
+    },
+    {
+      "op": "remove",
+      "path": "/META/95"
+    },
+    {
+      "op": "remove",
+      "path": "/META/94"
+    },
+    {
+      "op": "remove",
+      "path": "/META/93"
+    },
+    {
+      "op": "remove",
+      "path": "/META/92"
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-good-4-cost-cards",
+        "name": "Good 4-Cost Cards (29 พ.ย.)",
+        "tier": "Tier 1",
+        "cube": 0.75,
+        "wr": 64,
+        "games": null,
+        "arch": "highpower",
+        "note": "การ์ดค่า 4 ยังครองเมตาตลอดซีซั่น Zabu, Surge และ Captain Britain ช่วยลดค่าใช้จ่ายให้ลง Arthur Pendragon, Lancelot และ Anti-Polar Magneto ได้เร็วกว่าปกติ",
+        "cards": [
+          "Zabu",
+          "Surge",
+          "Captain Britain",
+          "Mordred",
+          "Jubilee",
+          "Arthur Pendragon",
+          "Wolverine Horseman of War",
+          "En Sabah Nur",
+          "Captain Marvel",
+          "Lancelot",
+          "Iron Lad",
+          "Anti-Polar Magneto"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-on-reveal-galacti",
+        "name": "On Reveal Galacti (29 พ.ย.)",
+        "tier": "Tier 1",
+        "cube": 0.8,
+        "wr": 63.5,
+        "games": null,
+        "arch": "onreveal",
+        "note": "สาย On Reveal ที่มี Wong และ Shuri เป็นแกน ปิดเกมด้วย Zombie Galacti ขึ้นมาสูสีกับสายการ์ดค่า 4 บนสุดของตาราง",
+        "cards": [
+          "Deafening Chord",
+          "Majestic Wingbeat",
+          "America Chavez",
+          "Echo",
+          "Adam Warlock",
+          "Surge",
+          "Magik",
+          "Superior Spider-Man",
+          "Mister Fantastic First Steps",
+          "Wong",
+          "Shuri",
+          "Zombie Galacti"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-curved-disruption",
+        "name": "Curved Disruption (29 พ.ย.)",
+        "tier": "Tier 2",
+        "cube": 0.5,
+        "wr": 60,
+        "games": null,
+        "arch": "",
+        "note": "เด็คกวนเกมเด็คเดียวที่ทำผลงานได้ดีในสัปดาห์นี้ ใช้ Stardust, Shadow King และ Shadowlands Daredevil รบกวนคู่ต่อสู้ แล้วปิดด้วย Thanos Fractured Frontier",
+        "cards": [
+          "Iceman",
+          "King Eitri",
+          "Maria Hill",
+          "Adam Warlock",
+          "Techno-Organic Virus",
+          "Mister Sinister",
+          "Scarlet Witch",
+          "Shadowlands Daredevil",
+          "Cable",
+          "Shadow King",
+          "Stardust",
+          "Thanos Fractured Frontier"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-man-spider-combo",
+        "name": "Man-Spider Combo (29 พ.ย.)",
+        "tier": "Tier 2",
+        "cube": 0.5,
+        "wr": 58,
+        "games": null,
+        "arch": "destroy",
+        "note": "สายคอมโบรอบ Man-Spider ใช้ Black Panther และ Arnim Zola ร่วมกับ Adamantium Infusion และ Fastball Special",
+        "cards": [
+          "Agony",
+          "Fastball Special",
+          "Hulkbuster",
+          "Peni Parker",
+          "Luna Snow",
+          "Adamantium Infusion",
+          "Absorbing Man",
+          "Symbiote Spider-Man",
+          "Man-Spider",
+          "Black Panther",
+          "Arnim Zola",
+          "Taskmaster"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-high-evo-controls",
+        "name": "High Evo Controls (29 พ.ย.)",
+        "tier": "Tier 2",
+        "cube": 0.35,
+        "wr": 58,
+        "games": null,
+        "arch": "highevo",
+        "note": "สาย High Evolutionary ที่ใช้การ์ดไร้ความสามารถ ปลดล็อกพลังของการ์ดอย่าง Hulk และ Abomination",
+        "cards": [
+          "Nebula",
+          "Misty Knight",
+          "Scorpion",
+          "Shocker",
+          "Jane Foster Fractured Frontier",
+          "Cyclops",
+          "Shang-Chi",
+          "Stardust",
+          "High Evolutionary",
+          "Enchantress",
+          "Abomination",
+          "Hulk"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-skilled-on-reveal",
+        "name": "Skilled On Reveal (29 พ.ย.)",
+        "tier": "Tier 2",
+        "cube": 0.35,
+        "wr": 57.5,
+        "games": null,
+        "arch": "onreveal",
+        "note": "สายสกิลของซีซั่นนี้ ใช้ Scarlet Witch Queen of Chaos และ Vampire Killmonger สร้างสกิลมาใช้คู่กับการ์ด On Reveal ปิดด้วย Superior Iron Man",
+        "cards": [
+          "Deafening Chord",
+          "Majestic Wingbeat",
+          "Nico Minoru",
+          "Nicholas Scratch",
+          "Merlin",
+          "Vampire Killmonger",
+          "Joaquin Torres Falcon II",
+          "Scarlet Witch Queen of Chaos",
+          "Werewolf By Night",
+          "Mother Askani",
+          "Shou-Lao the Undying",
+          "Superior Iron Man"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-skilled-zombie-horde",
+        "name": "Skilled Zombie Horde (29 พ.ย.)",
+        "tier": "Tier 2",
+        "cube": 0.4,
+        "wr": 56,
+        "games": null,
+        "arch": "created",
+        "note": "สาย Zombie Horde ที่เสริมด้วยสกิลจาก Scarlet Witch Queen of Chaos ขยาย Horde ด้วย The Hunger, Zombie Sentry และ Zombie Giant-Man",
+        "cards": [
+          "Majestic Wingbeat",
+          "The Hunger",
+          "Kitty Pryde",
+          "Nicholas Scratch",
+          "Zombie Sentry",
+          "Zombie Mister Fantastic",
+          "Angela",
+          "Venus",
+          "Scarlet Witch Queen of Chaos",
+          "Zombie Scarlet Witch",
+          "Absorbing Man",
+          "Zombie Giant-Man"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-buffed-4-costs",
+        "name": "Buffed 4-Costs (29 พ.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.25,
+        "wr": 56.5,
+        "games": null,
+        "arch": "highpower",
+        "note": "สายการ์ดค่า 4 อีกแบบที่เน้นเสริมพลัง ใช้ Lancelot, Superior Iron Man และ Spider-Man Brand New Day",
+        "cards": [
+          "Zabu",
+          "Spider-Man Brand New Day",
+          "Surge",
+          "Jeff the Baby Dolphin!?",
+          "Captain Britain",
+          "Mister Fantastic First Steps",
+          "Jubilee Silver Surfer",
+          "Arthur Pendragon",
+          "Wolverine Horseman of War",
+          "Lancelot",
+          "Iron Lad",
+          "Superior Iron Man"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-bullseye-combo",
+        "name": "Bullseye Combo (29 พ.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.45,
+        "wr": 52,
+        "games": null,
+        "arch": "discard",
+        "note": "สายทิ้งการ์ดที่มี Bullseye เป็นแกน ใช้การ์ดราคาถูกอย่าง Swarm, Scorn และ Morbius ปิดด้วย M.O.D.O.K.",
+        "cards": [
+          "Miek",
+          "Scorn",
+          "Swarm",
+          "Morbius",
+          "The Collector",
+          "Colleen Wing",
+          "Bullseye",
+          "Magik",
+          "Jocasta",
+          "Prodigy",
+          "Crystal",
+          "M.O.D.O.K."
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-4-costs-afflict",
+        "name": "4-costs Afflict (29 พ.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.2,
+        "wr": 55.5,
+        "games": null,
+        "arch": "highpower",
+        "note": "สายการ์ดค่า 4 ที่เน้นลดพลังและขโมยพลังศัตรู ใช้การ์ดแวมไพร์ใหม่อย่าง Vampire Enchantress และ Vampire Deacon Frost",
+        "cards": [
+          "Silver Sable",
+          "Zombie Blade",
+          "Cassandra Nova",
+          "Dragon of the Moon",
+          "Jubilee",
+          "En Sabah Nur",
+          "Laufey",
+          "Vampire Deacon Frost",
+          "Iron Lad",
+          "Enchantress",
+          "Vampire Enchantress",
+          "Anti-Polar Magneto"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-fantomex",
+        "name": "Fantomex (29 พ.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.25,
+        "wr": 54.5,
+        "games": null,
+        "arch": "destroy",
+        "note": "เด็ค Fantomex กลับมาอีกครั้งพร้อมแกนทำลายอย่าง Carnage, Killmonger และ Zombie Captain Marvel",
+        "cards": [
+          "The Hood",
+          "Blade",
+          "Wild Child",
+          "Bucky Barnes",
+          "Carnage",
+          "Marrow",
+          "Mobius M. Mobius",
+          "Gambit",
+          "Killmonger",
+          "Shadow King",
+          "Zombie Captain Marvel",
+          "Fantomex"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-created-disruption",
+        "name": "Created Disruption (29 พ.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.25,
+        "wr": 54.5,
+        "games": null,
+        "arch": "created",
+        "note": "สายกวนเกมด้วยการ์ดที่สร้างขึ้น ใช้ Valentina, Hydra Bob และ Stardust ปิดด้วย Thanos Fractured Frontier",
+        "cards": [
+          "Deafening Chord",
+          "King Eitri",
+          "Hydra Bob",
+          "Iron Patriot",
+          "Shadowlands Daredevil",
+          "Valentina",
+          "Mobius M. Mobius",
+          "Scarlet Witch Queen of Chaos",
+          "Shadow King",
+          "Gambit Horseman of Death",
+          "Stardust",
+          "Thanos Fractured Frontier"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-nimrolactus",
+        "name": "Nimrolactus (29 พ.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.3,
+        "wr": 54,
+        "games": null,
+        "arch": "destroy",
+        "note": "Nimrolactus กลับมาในตาราง ใช้ Nimrod กับ Arnim Zola และ Black Panther ปิดเกมด้วย Galactus",
+        "cards": [
+          "Fastball Special",
+          "Kid Omega",
+          "Carnage",
+          "Magik",
+          "Venom",
+          "Adamantium Infusion",
+          "Shuri",
+          "Symbiote Spider-Man",
+          "Black Panther",
+          "Nimrod",
+          "Arnim Zola",
+          "Galactus"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-extra-power",
+        "name": "Extra Power (29 พ.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.4,
+        "wr": 51,
+        "games": null,
+        "arch": "",
+        "note": "เด็คที่เน้นสร้างพลังส่วนเกิน ใช้ Zabu, Mister Sinister, Captain Carter และ Moonstone ร่วมกับ Iron Lad",
+        "cards": [
+          "Zabu",
+          "Elektra",
+          "Adam Warlock",
+          "Doctor Octopus Fractured Frontier",
+          "Mister Sinister",
+          "Captain Carter",
+          "Maverick",
+          "Cosmo",
+          "Jubilee Silver Surfer",
+          "Stick",
+          "Moonstone",
+          "Iron Lad"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-kazootriot",
+        "name": "Kazootriot (29 พ.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.2,
+        "wr": 53.5,
+        "games": null,
+        "arch": "ongoing",
+        "note": "สาย Ongoing ที่ใช้ Ka-Zar, Patriot และ Blue Marvel เสริมพลังการ์ดราคาถูก ปิดด้วย Onslaught",
+        "cards": [
+          "Ant Man",
+          "Squirrel Girl",
+          "Dazzler",
+          "Luke Cage",
+          "Mystique",
+          "Patriot",
+          "Cosmo",
+          "Ka-Zar",
+          "Moonstone",
+          "Blue Marvel",
+          "Ultron",
+          "Onslaught"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-elder-kazoo",
+        "name": "Elder Kazoo (29 พ.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.2,
+        "wr": 53.5,
+        "games": null,
+        "arch": "ongoing",
+        "note": "Kazoo รุ่นใหม่ของซีซั่นนี้ ใส่ Lancelot และ Elder Dragon of the Moon เป็นการ์ดปิดเกม",
+        "cards": [
+          "Spider-Man Brand New Day",
+          "Squirrel Girl",
+          "Captain Britain",
+          "Iron Patriot",
+          "Cosmo",
+          "Shadow King",
+          "Shanna",
+          "Ka-Zar",
+          "Lancelot",
+          "Blue Marvel",
+          "Gilgamesh",
+          "Elder Dragon of the Moon"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "arch-ff6-ongoing-tribunal",
+        "name": "Ongoing Tribunal (29 พ.ย.)",
+        "tier": "Tier 3",
+        "cube": 0.3,
+        "wr": 50.5,
+        "games": null,
+        "arch": "ongoing",
+        "note": "สาย Ongoing ที่ใช้ Onslaught, Mystique และ Super-Skrull ปิดเกมด้วย The Living Tribunal",
+        "cards": [
+          "Howard the Duck",
+          "Ravonna Renslayer",
+          "Mystique",
+          "Magik",
+          "Wave",
+          "Jubilee",
+          "Super-Skrull",
+          "Iron Lad",
+          "Iron Man",
+          "Sera",
+          "Onslaught",
+          "The Living Tribunal"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-big-cards",
+        "name": "Big Cards",
+        "tier": "Tier 1",
+        "cube": 0.6,
+        "wr": 64.5,
+        "games": null,
+        "arch": "highpower",
+        "note": "สายการ์ดตัวใหญ่ที่แทบหยุดไม่ได้ ลงพลังเยอะ ๆ ด้วย Dragon Lord, Sir Percy Black Knight, Galactus First Steps และ Fin Fang Foom แล้วใช้ Cosmic Ghost Rider กวนฝั่งตรงข้ามเมื่อมีจังหวะ ไม่ค่อยสนว่าเจอเด็คอะไร",
+        "cards": [
+          "Captain Britain",
+          "Psylocke Fractured Frontier",
+          "Jubilee",
+          "Arthur Pendragon",
+          "Iron Man",
+          "Dragon Lord",
+          "Cosmic Ghost Rider",
+          "Doctor Doom Doomsday",
+          "Sir Percy Black Knight",
+          "Galactus First Steps",
+          "Fin Fang Foom",
+          "Monstro"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-big-4-cost-cards",
+        "name": "Big 4-Cost Cards",
+        "tier": "Tier 1",
+        "cube": 0.5,
+        "wr": 60.5,
+        "games": null,
+        "arch": "highpower",
+        "note": "สายการ์ดค่า 4 ยังแข็งแรง แม้ Iron Lad โดนเนิร์ฟ แต่ Stardust ก็เสียพลังไป 1 ด้วย Anti-Polar Magneto ยังดึงการ์ดค่า 4 ตัวท็อปลงกระดานได้เหมือนเดิม",
+        "cards": [
+          "Captain Britain",
+          "Caliban Horseman of Pestilence",
+          "Jubilee",
+          "Arthur Pendragon",
+          "En Sabah Nur",
+          "Captain Marvel",
+          "Iron Lad",
+          "Dragon Lord",
+          "Gorr the God Butcher",
+          "Anti-Polar Magneto",
+          "Doctor Doom Doomsday",
+          "Sir Percy Black Knight"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-kazootriot",
+        "name": "Kazootriot",
+        "tier": "Tier 2",
+        "cube": 0.55,
+        "wr": 57,
+        "games": null,
+        "arch": "ongoing",
+        "note": "เด็คงบน้อยที่ดีที่สุดในเกมมาหลายซีซั่น ได้ประโยชน์จากการเนิร์ฟ Stardust ใช้ Goose กับ Cosmo ปิดเลนกันเด็คที่โกงการ์ดราคาแพงลงกระดาน แล้วไล่เสริมพลังด้วย Patriot, Ka-Zar, Blue Marvel และ Ultron",
+        "cards": [
+          "Ant Man",
+          "Squirrel Girl",
+          "Misty Knight",
+          "Dazzler",
+          "Goose",
+          "Mystique",
+          "Patriot",
+          "Cosmo",
+          "Ka-Zar",
+          "Blue Marvel",
+          "Ultron",
+          "Onslaught"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-buffed-surfer",
+        "name": "Buffed Surfer",
+        "tier": "Tier 2",
+        "cube": 0.4,
+        "wr": 56,
+        "games": null,
+        "arch": "",
+        "note": "Silver Surfer กลับมาในเมตาเพราะ Professor X Doomsday ที่เสริมพลังการ์ดในมือ ทำผลงานได้ดีในช่วงเมตาหลัง OTA แต่ยังสู้ด้วยพลังรวมกับเด็คท็อปไม่ได้ อาจต้องเติมการ์ดกวนเกมสักใบ",
+        "cards": [
+          "Agony",
+          "America Chavez",
+          "Forge",
+          "Jeff the Baby Dolphin!?",
+          "Mister Sinister",
+          "Brood",
+          "Captain Carter",
+          "Maverick",
+          "Silver Surfer",
+          "Professor X Doomsday",
+          "Jubilee Silver Surfer",
+          "Stick"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-small-buffed-cards",
+        "name": "Small Buffed Cards",
+        "tier": "Tier 2",
+        "cube": 0.25,
+        "wr": 56.5,
+        "games": null,
+        "arch": "onreveal",
+        "note": "แทบไม่โดน OTA นอกจาก Stardust ที่เสียพลัง 1 ยังเป็นตัวเลือกที่มั่นคงเพราะ Stardust หยุดเด็คท็อปได้ แต่คนเริ่มอ่านทางออก จึงเก็บคิวบ์ได้ยากขึ้น",
+        "cards": [
+          "Spider-Ham",
+          "America Chavez",
+          "Nico Minoru",
+          "Spider-Man Brand New Day",
+          "Nightcrawler",
+          "Adam Warlock",
+          "Marvel Boy",
+          "Venus",
+          "Jane Foster Fractured Frontier",
+          "Elsa Bloodstone",
+          "Stardust",
+          "Thanos Fractured Frontier"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-galactus-destroy",
+        "name": "Galactus Destroy",
+        "tier": "Tier 2",
+        "cube": 0.45,
+        "wr": 54,
+        "games": null,
+        "arch": "destroy",
+        "note": "Galactus เปลี่ยนมาเป็นสายทำลาย หลัง Destroyer ได้บัฟ ถ้าจั่ว Galactus ทันจะกด Snap ได้มั่นใจ เพราะแทบไม่มีเด็คไหนสู้ Death หรือ Destroyer ในเลนเดียวได้",
+        "cards": [
+          "Iceman",
+          "Selene",
+          "Daredevil",
+          "Wolverine",
+          "Green Goblin",
+          "Electro",
+          "Wave",
+          "Negasonic Teenage Warhead",
+          "Hobgoblin",
+          "Galactus",
+          "Destroyer",
+          "Death"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-fantomex",
+        "name": "Fantomex",
+        "tier": "Tier 2",
+        "cube": 0.3,
+        "wr": 56,
+        "games": null,
+        "arch": "destroy",
+        "note": "Fantomex ยังเป็นเด็คทำลาย/ทิ้งการ์ดที่ดีที่สุดเกือบทุกสัปดาห์ หลัง OTA Bullseye หายไปจากเมตา คนจึงหันมาใช้ Fantomex ที่เสถียรกว่า แต่ยังไม่น่าไต่ขึ้นไปสู้เด็คท็อปได้",
+        "cards": [
+          "The Hood",
+          "Blade",
+          "Wild Child",
+          "Bucky Barnes",
+          "Carnage",
+          "Marrow",
+          "Mobius M. Mobius",
+          "Gambit",
+          "Killmonger",
+          "Shadow King",
+          "Zombie Captain Marvel",
+          "Fantomex"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-agatha-discards",
+        "name": "Agatha Discards",
+        "tier": "Tier 3",
+        "cube": 0.3,
+        "wr": 55,
+        "games": null,
+        "arch": "discard",
+        "note": "สายทิ้งการ์ดที่มี Agatha Harkness ได้ Sword Master เวอร์ชันรีเวิร์กมาช่วย ร่วมกับ Ghost Rider ที่ได้บัฟ แต่ยังห่างจากเด็คท็อปอยู่มาก",
+        "cards": [
+          "Black Knight",
+          "Captain Britain",
+          "Red Shift",
+          "Sword Master",
+          "Arthur Pendragon",
+          "Juggernaut",
+          "Ghost Rider",
+          "Legion",
+          "Stature",
+          "Black Bolt",
+          "Sir Percy Black Knight",
+          "Agatha Harkness"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-buffs",
+        "name": "Buffs",
+        "tier": "Tier 3",
+        "cube": 0.25,
+        "wr": 55,
+        "games": null,
+        "arch": "",
+        "note": "แนวคิดเดียวกับ Buffed Surfer ใช้ Professor X Doomsday, Knight's Vow และ Surge เสริมพลัง ยืดหยุ่นกว่าแต่ข้อดีนี้ไม่ค่อยช่วยในเมตาตอนนี้",
+        "cards": [
+          "Agony",
+          "Spider-Man Brand New Day",
+          "Knight's Vow",
+          "Surge",
+          "Mister Sinister",
+          "Brood",
+          "Captain Carter",
+          "Maverick",
+          "Prodigy",
+          "Professor X Doomsday",
+          "Jubilee Silver Surfer",
+          "Stick"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-rocks-and-cards",
+        "name": "Rocks and Cards",
+        "tier": "Tier 3",
+        "cube": 0.2,
+        "wr": 56,
+        "games": null,
+        "arch": "junk",
+        "note": "เด็คที่เคยมาแรงช่วงต้นซีซั่น แต่ตอนนี้เก็บคิวบ์ได้น้อยลง เพราะ Korg, Baron Mordo และ Master Mold เผยแผนตั้งแต่เทิร์นแรก ๆ ทำให้คู่แข่งรู้ว่าควร Snap หรือถอย",
+        "cards": [
+          "Iceman",
+          "Korg",
+          "Baron Mordo",
+          "Grand Master",
+          "Master Mold",
+          "Cassandra Nova",
+          "Terrax the Tamer",
+          "Rockslide",
+          "Iron Lad",
+          "Darkhawk",
+          "Ronan the Accuser",
+          "Doctor Doom Doomsday"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-afflict-miracle",
+        "name": "Afflict Miracle",
+        "tier": "Tier 3",
+        "cube": 0.35,
+        "wr": 53.5,
+        "games": null,
+        "arch": "",
+        "note": "สาย Afflict ที่ปลอดภัยขึ้นเพราะตอนนี้แทบไม่มีใครใช้ Luke Cage และ Mobius M. Mobius แต่พลังรวมของเด็คยังไม่พอจะสู้สายอื่น",
+        "cards": [
+          "Lady Bullseye",
+          "Scorpion",
+          "Mystique",
+          "Magik",
+          "Hazmat",
+          "Prodigy",
+          "Psylocke Fractured Frontier",
+          "Luna Snow",
+          "Jubilee",
+          "Sera",
+          "Scorpion Brand New Day",
+          "Doctor Doom Doomsday"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-ongoing-tribunal",
+        "name": "Ongoing Tribunal",
+        "tier": "Tier 3",
+        "cube": 0.35,
+        "wr": 52.5,
+        "games": null,
+        "arch": "ongoing",
+        "note": "สาย Ongoing ที่ปิดด้วย The Living Tribunal ถูกคาดว่าจะมาแทน Zombie Galacti ที่โดนเนิร์ฟ แต่เล่นสวนง่ายกว่าและแพ้ทาง Afflict, Galactus และ Cosmic Ghost Rider ถึงอย่างนั้นค่าเฉลี่ยคิวบ์ก็ยังดี",
+        "cards": [
+          "Ravonna Renslayer",
+          "Mystique",
+          "Magik",
+          "Psylocke Fractured Frontier",
+          "Jubilee",
+          "Super-Skrull",
+          "Iron Lad",
+          "Iron Man",
+          "Sera",
+          "Doctor Doom Doomsday",
+          "Onslaught",
+          "The Living Tribunal"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-4-cost-2099",
+        "name": "4-Cost 2099",
+        "tier": "Tier 3",
+        "cube": 0.2,
+        "wr": 55,
+        "games": null,
+        "arch": "highpower",
+        "note": "สายการ์ดค่า 4 ที่ใช้ Doctor Doom 2099 เป็นทางเลือกที่ด้อยกว่า Big 4-Cost Cards แทบทุกด้าน และยิ่งเสียเปรียบหลังการ์ดกวนเกมของเด็คท็อปเปลี่ยนไป",
+        "cards": [
+          "Captain Britain",
+          "Mordred",
+          "Super-Skrull",
+          "Arthur Pendragon",
+          "Doctor Doom 2099",
+          "Iron Lad",
+          "Rogue Scion of Division",
+          "Cosmic Ghost Rider",
+          "Doctor Doom",
+          "Anti-Polar Magneto",
+          "Doctor Doom Doomsday",
+          "Sir Percy Black Knight"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-created-discard",
+        "name": "Created Discard",
+        "tier": "Tier 3",
+        "cube": 0.15,
+        "wr": 53.5,
+        "games": null,
+        "arch": "discard",
+        "note": "เด็คที่ใช้การ์ดที่ได้บัฟจาก OTA มากที่สุด รวม Helicarrier ที่ลดค่าใช้จ่ายการ์ดได้ แต่ค่าเฉลี่ยคิวบ์ยังไม่น่า Snap",
+        "cards": [
+          "Black Knight",
+          "Blade",
+          "Swarm",
+          "Morbius",
+          "Red Shift",
+          "The Collector",
+          "Victoria Hand",
+          "Colleen Wing",
+          "Sword Master",
+          "Corvus Glaive",
+          "Helicarrier",
+          "Weapon H"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/META/-",
+      "value": {
+        "id": "ff7-vampirism-rocks",
+        "name": "Vampirism Rocks",
+        "tier": "Tier 3",
+        "cube": 0.15,
+        "wr": 52.5,
+        "games": null,
+        "arch": "junk",
+        "note": "สายแวมไพร์ที่เคยแข็งแรง แต่ช่วงหลังทำผลงานกลาง ๆ เพราะเด็คอื่นหันมาใช้ Darkhawk และ Afflict มากขึ้น",
+        "cards": [
+          "Silver Sable",
+          "Korg",
+          "Vampire Killmonger",
+          "Zombie Blade",
+          "Cassandra Nova",
+          "Terrax the Tamer",
+          "Vampire America Chavez",
+          "Rockslide",
+          "Vampire Deacon Frost",
+          "Darkhawk",
+          "Doctor Doom Doomsday",
+          "Vampire Enchantress"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/version",
+      "value": "60.x (แพตช์ 15 ธ.ค. 2026)"
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/ota",
+      "value": "OTA Balance Update — 17 ธ.ค. 2026"
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/cardDataDate",
+      "value": "20 ธ.ค. 2026 (การ์ด/OTA ถึง 17 ธ.ค. 2026 + Doomsday: Unleashed สัปดาห์ที่ 3)"
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/metaDate",
+      "value": "20 ธ.ค. 2026 (Doomsday: Unleashed สัปดาห์ที่ 3)"
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/notice",
+      "value": "ตารางเมตานี้อัปเดตวันที่ 20 ธ.ค. 2026 หลัง OTA 17 ธ.ค. — Big Cards และ Big 4-Cost Cards ยังนำห่างอยู่ใน Tier 1 ส่วน OTA ที่บัฟการ์ดเยอะช่วยเด็คกลุ่มกลางตาราง เช่น Galactus Destroy (Destroyer ได้บัฟ) และ Buffed Surfer ที่ได้ Professor X Doomsday ตัวใหม่ แต่ยังไม่มีเด็คไหนขึ้นมาท้าชิงตำแหน่งท็อปได้"
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/sources/0",
+      "value": [
+        "Marvel Snap Zone — Ranked Meta Tier List (20 ธ.ค. 2026, Doomsday: Unleashed สัปดาห์ที่ 3)",
+        "https://marvelsnapzone.com/marvel-snap-ranked-meta-tier-list-december-20-2026-doomsday-unleashed-week-3/"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/dataVersion",
+      "value": "2026.08.16.019"
+    },
+    {
+      "op": "replace",
+      "path": "/META/20/name",
+      "value": "Buffed Surfer (5 ก.ค.)"
+    }
+  ]
+}
