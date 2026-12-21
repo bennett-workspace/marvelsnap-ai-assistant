@@ -375,7 +375,7 @@ function rebuildIndices(){
    ระหว่างทาง ข้อมูลใหม่มีผลทันทีหลัง push */
 /* เวอร์ชันของตัวแอป (ไฟล์ HTML นี้) — ต้องตรงกับ app-version.json เสมอ (มี test เช็ก)
    เปลี่ยนทั้งสองที่ทุกครั้งที่แก้ HTML เพื่อให้แอปบนหน้าจอโฮมที่ค้างแคชรู้ว่ามีตัวใหม่ */
-var APP_BUILD='2026.12.21.2';
+var APP_BUILD='2026.12.21.3';
 var PATCH_REPO='bennett-workspace/marvelsnap-ai-assistant';
 var PATCH_BRANCH='main';
 var PATCH_BASE=(function(){
@@ -2499,6 +2499,7 @@ V.settings=function(){
     '<h3 class="mt">เด็คที่บันทึกไว้ ('+decks.length+')</h3>'+
     '<div class="btnrow"><button class="btn sm dgr" data-cleardecks="1">ลบเด็คทั้งหมด</button></div></div>'+
   '</div>'+
+  xferSectionHTML()+
   '<div class="card" style="margin-top:14px"><h3 class="mt" style="margin-top:0">เกี่ยวกับข้อมูล</h3>'+
    '<p class="small muted">Patch '+esc(P.version)+' · '+esc(P.ota)+'<br>ข้อมูลการ์ด ณ '+esc(P.cardDataDate)+
    ' · ข้อมูลเมตา ณ '+esc(P.metaDate)+'</p>'+
@@ -2508,6 +2509,89 @@ V.settings=function(){
    'ให้ตรวจสอบกับแหล่งข้อมูลด้านบนก่อนใช้ตัดสินใจสำคัญ</p></div>'+
    patchSectionHTML();
 };
+
+/* ---------- ย้ายข้อมูลไปเครื่องอื่น (คอม -> มือถือ) ----------
+   โค้ด = "SNAPXFER1:" + base64url(deflate-raw(JSON {v:1,at,col,decks,set,collLevel,syncedAt}))
+   ไม่มีเซิร์ฟเวอร์: ผู้ใช้คัดลอกโค้ดไปวางเอง (ลิงก์/QR จะเปิดใน Safari ซึ่งที่เก็บข้อมูลแยกจากไอคอนบนหน้าจอโฮม)
+   ข้อมูลเกม (patch) ไม่ถูกส่ง — แต่ละเครื่องลง patch เอง */
+var XFER_PREFIX='SNAPXFER1:';
+var xfer={code:'',input:'',preview:null,err:''};
+function b64urlFromBytes(u8){var s='';for(var i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function bytesFromB64url(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';
+  var s=atob(t),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;}
+async function pipeBytes(u8,stream){return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(stream)).arrayBuffer());}
+async function makeXferCode(){
+  if(typeof CompressionStream==='undefined') throw new Error('เบราว์เซอร์นี้ยังไม่รองรับการสร้างโค้ด ลองอัปเดตเบราว์เซอร์');
+  var obj={v:1,at:new Date().toISOString(),col:Array.from(col),decks:decks,
+    set:{images:S.images,onlyOwned:S.onlyOwned},collLevel:lastCollectionLevel,syncedAt:lastSyncedAt};
+  return XFER_PREFIX+b64urlFromBytes(await pipeBytes(new TextEncoder().encode(JSON.stringify(obj)),new CompressionStream('deflate-raw')));
+}
+async function readXferCode(text){
+  var t=String(text||'').replace(/\s+/g,'');
+  if(t.indexOf(XFER_PREFIX)!==0) throw new Error('bad');
+  if(typeof DecompressionStream==='undefined') throw new Error('เบราว์เซอร์นี้ยังไม่รองรับการอ่านโค้ด ลองอัปเดตเบราว์เซอร์');
+  var d=JSON.parse(new TextDecoder().decode(await pipeBytes(bytesFromB64url(t.slice(XFER_PREFIX.length)),new DecompressionStream('deflate-raw'))));
+  if(!d||d.v!==1||!Array.isArray(d.col)) throw new Error('bad');
+  var unknown={};
+  function keep(id){ if(byId[id]) return true; unknown[id]=1; return false; }
+  var cleanCol=d.col.filter(keep);
+  var cleanDecks=(Array.isArray(d.decks)?d.decks:[]).filter(function(x){return x&&Array.isArray(x.ids);})
+    .map(function(x){return {name:String(x.name||'เด็ค'),arch:x.arch||'',ids:x.ids.filter(keep)};});
+  return {at:d.at||null,col:cleanCol,decks:cleanDecks,set:d.set||null,collLevel:d.collLevel==null?null:d.collLevel,
+    syncedAt:d.syncedAt||null,skipped:Object.keys(unknown).length};
+}
+function applyXfer(mode){
+  var x=xfer.preview; if(!x) return;
+  if(mode==='replace'){
+    col.clear(); x.col.forEach(function(id){col.add(id);});
+    decks.length=0; x.decks.forEach(function(d){decks.push(d);});
+    if(x.set){ if('images' in x.set) S.images=!!x.set.images; if('onlyOwned' in x.set) S.onlyOwned=!!x.set.onlyOwned; saveSet(); }
+    lastCollectionLevel=x.collLevel; save(K.collLevel,x.collLevel);
+    lastSyncedAt=x.syncedAt; save(K.syncedAt,x.syncedAt);
+  } else {
+    x.col.forEach(function(id){col.add(id);});
+    var have={}; decks.forEach(function(d){have[d.name+'|'+d.ids.join(',')]=1;});
+    x.decks.forEach(function(d){var k=d.name+'|'+d.ids.join(','); if(!have[k]){have[k]=1;decks.push(d);}});
+  }
+  saveCol(); save(K.decks,decks);
+  xfer.preview=null; xfer.input='';
+  toast(mode==='replace'?'แทนที่ข้อมูลด้วยของเครื่องต้นทางแล้ว':'รวมข้อมูลจากเครื่องต้นทางแล้ว');
+  paintOwn(); render();
+}
+function xferSectionHTML(){
+  var x=xfer.preview;
+  return '<div class="card" style="margin-top:14px"><h3 class="mt" style="margin-top:0">📲 ย้ายข้อมูลไปเครื่องอื่น</h3>'+
+   '<p class="small muted">ย้ายการ์ดที่มี เด็คที่บันทึก และการตั้งค่า ไปเครื่องอื่น (เช่น คอม → iPhone) — ข้อมูลการ์ดของเกมแต่ละเครื่องอัปเดตเองอยู่แล้ว ไม่ต้องย้าย</p>'+
+   '<h3 class="mt">ส่ง (เครื่องนี้เป็นต้นทาง)</h3>'+
+   '<div class="btnrow"><button class="btn sm pri" data-xfer="make">สร้างโค้ด</button>'+(xfer.code?'<button class="btn sm" data-xfer="copy">คัดลอกโค้ด</button>':'')+'</div>'+
+   (xfer.code?'<textarea id="xfercode" readonly rows="3" style="width:100%;margin-top:8px" class="mono tiny">'+esc(xfer.code)+'</textarea>'+
+     '<p class="tiny muted" style="margin-top:4px">ส่งโค้ดนี้ไปเครื่องปลายทาง (เช่น ส่ง LINE หาตัวเอง) แล้ววางในช่อง "รับ" ของแอปบนเครื่องนั้น — ถ้าใช้ไอคอนบนหน้าจอโฮม ให้วางในไอคอนนั้น ไม่ใช่ใน Safari</p>':'')+
+   '<h3 class="mt">รับ (เครื่องนี้เป็นปลายทาง)</h3>'+
+   '<textarea id="xferin" rows="3" style="width:100%" placeholder="วางโค้ดที่ขึ้นต้นด้วย SNAPXFER1:">'+esc(xfer.input)+'</textarea>'+
+   '<div class="btnrow" style="margin-top:8px"><button class="btn sm pri" data-xfer="read">อ่านโค้ด</button></div>'+
+   (xfer.err?'<p class="small" style="color:var(--red);margin-top:8px">'+esc(xfer.err)+'</p>':'')+
+   (x?'<div class="card" style="margin-top:10px;border-color:var(--gold)">'+
+     '<p class="small">พบ: การ์ด '+x.col.length+' ใบ · เด็ค '+x.decks.length+' เด็ค'+(x.at?' · สร้างเมื่อ '+esc(new Date(x.at).toLocaleString('th-TH')):'')+'</p>'+
+     (x.skipped?'<p class="tiny muted" style="margin-top:4px">ข้าม '+x.skipped+' ใบที่เครื่องนี้ยังไม่รู้จัก — ลองกด ⚡ อัปเดต Patch แล้วรับใหม่</p>':'')+
+     '<p class="tiny muted" style="margin-top:4px">เครื่องนี้ตอนนี้มีการ์ด '+col.size+' ใบ · เด็ค '+decks.length+' เด็ค</p>'+
+     '<div class="btnrow" style="margin-top:8px"><button class="btn sm dgr" data-xfer="replace">แทนที่ทั้งหมด</button>'+
+     '<button class="btn sm pri" data-xfer="merge">รวมกับของเดิม</button><button class="btn sm" data-xfer="cancel">ยกเลิก</button></div></div>':'')+
+  '</div>';
+}
+document.addEventListener('click',async function(e){
+  var t=e.target.closest('[data-xfer]'); if(!t) return;
+  var a=t.getAttribute('data-xfer');
+  if(a==='make'){ try{ xfer.code=await makeXferCode(); xfer.err=''; }catch(err){ xfer.err=err.message; } render(); return; }
+  if(a==='copy'){ var c=xfer.code; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(function(){toast('คัดลอกโค้ดแล้ว');},function(){$('#xfercode').select();});
+    else { $('#xfercode').select(); } return; }
+  if(a==='read'){ xfer.input=$('#xferin').value; xfer.preview=null;
+    try{ xfer.preview=await readXferCode(xfer.input); xfer.err=''; }
+    catch(err){ xfer.err=err.message==='bad'||err.name!=='Error'?'โค้ดไม่ถูกต้อง — ลองคัดลอกใหม่ให้ครบทั้งก้อน':err.message; }
+    render(); return; }
+  if(a==='cancel'){ xfer.preview=null; render(); return; }
+  if(a==='replace'||a==='merge'){ applyXfer(a); return; }
+});
 
 /* ---------- global search ---------- */
 function searchView(q){
