@@ -260,6 +260,9 @@ skills are in `docs/skills/CONVENTIONS.md`, and the skill plan is in
   `app-version.json` with no cache. When the server's build is newer, it
   shows a bar to reload, because iOS home-screen apps keep serving a
   cached HTML file. Data-only patches do not need a bump.
+- **Mobile menu.** `setSb(open)` opens and closes the sidebar and keeps
+  `body.sbopen` in step, which shows `#sbscrim`. Tapping the scrim or
+  swiping left on the menu closes it. Never toggle `#sb.on` directly.
 - **Repaint on data change.** `paintFoot()` writes the sidebar footer and
   `paintOwn()` writes the "มี x/y" pill. Call both again whenever `P` or
   `CARDS` changes: boot, patch update and rollback.
@@ -327,6 +330,7 @@ the block wholesale when the check reports a STALE fact.
     "scripts/lib/shop-status.test.js",
     "scripts/patch-tools/build-test-html.js",
     "scripts/patch-tools/current-state.js",
+    "scripts/repo-tools/app-version.test.js",
     "scripts/repo-tools/check-repo-map.js",
     "scripts/repo-tools/check-repo-map.test.js",
     "verify-manifest.js"
