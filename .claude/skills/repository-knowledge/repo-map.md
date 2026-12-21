@@ -174,6 +174,16 @@ other skills need to know.
   `%LocalAppData%Low/Second Dinner/SNAP/Standalone/States/nvprod/CollectionState.json`.
   - It starts with a UTF-8 BOM, which must be stripped before `JSON.parse`.
   - It reflects **whichever account is logged in** on the PC.
+- **Moving to another device:** Settings → 📲 ย้ายข้อมูลไปเครื่องอื่น.
+  - `makeXferCode()` builds `SNAPXFER1:` + base64url(deflate-raw(JSON)).
+    The JSON holds `{v:1, at, col, decks, set, collLevel, syncedAt}`; about
+    2.7k characters for 300 cards and 10 decks.
+  - `readXferCode()` validates the code and drops ids that `byId` does not
+    know, counting them as skipped. `applyXfer('replace'|'merge')` writes
+    the result.
+  - Merge takes the union of collections and adds decks not already
+    present, by name and ids. It keeps this device's settings.
+  - Game data is never transferred; each device patches itself.
 - **Offline readers:** `scripts/deck-tools/export-inputs.js` reads the same
   file and writes `<runDir>/collection.json` for the deck skills. User collection
   output never goes into this public repo.
