@@ -28,7 +28,7 @@ repo are written as `<runDir>/…` so the check skips them.
 
 ## Routes
 
-`NAV` lists the views. `go()` sets `route`, and `render()` calls
+`NAV_GROUPS` lists the views (sidebar) and `BNAV` the phone's bottom bar. `go()` sets `route`, and `render()` calls
 `V.<route>`. The view returns an HTML string, which replaces the whole view
 on every render because there is no diffing. One delegated click handler
 reads `data-*` attributes, mutates state, and calls `render()` again.
@@ -61,7 +61,7 @@ MATCH=D.MATCH, P=D.PATCH, SHOP=D.SHOP`. The same assignment is repeated
 after a patch, a snapshot load and a rollback.
 
 - **The baseline is stale.** The blob sits on one line of about 1.38 MB
-  (line 337 today). It holds only the data as of `2026.08.16.000`. The
+  (line 449 today). It holds only the data as of `2026.08.16.000`. The
   current truth is the baseline plus every file in `patches/`: use
   `loadCurrent()` from `scripts/patch-tools/current-state.js`. Never
   re-derive card facts from the HTML blob.
@@ -147,6 +147,10 @@ other skills need to know.
 
 - **In-memory state:** a `col` Set of card ids, loaded with `load(K.col)`
   and persisted with `saveCol()`, which wraps `save()`.
+  - Stored ids the loaded data doesn't know (newer than the baseline, or
+    after a rollback) wait in `colHold`. `saveCol()` writes them back, and
+    `syncColIndex()` moves them into `col` once the data knows them. Never
+    filter them out: that used to erase users' newest cards.
 - **localStorage keys** (the `K` object; values are in the Facts block):
   - `col`: owned ids
   - `decks`: saved decks
@@ -254,7 +258,7 @@ skills are in `docs/skills/CONVENTIONS.md`, and the skill plan is in
 - **Account switches.** The game file follows the logged-in account. A drop
   in owned count or collection score means a different account, not lost
   cards.
-- **Huge line.** Line 337 is about 1.38 MB. Never read it whole; grep and
+- **Huge line.** Line 449 is about 1.38 MB. Never read it whole; grep and
   read with offsets.
 - **Stale baseline.** `BUILD` counts and the baseline blob are stale. Use
   `loadCurrent()`.
@@ -273,6 +277,13 @@ skills are in `docs/skills/CONVENTIONS.md`, and the skill plan is in
 - **Mobile menu.** `setSb(open)` opens and closes the sidebar and keeps
   `body.sbopen` in step, which shows `#sbscrim`. Tapping the scrim or
   swiping left on the menu closes it. Never toggle `#sb.on` directly.
+- **Look and theme.** Every colour is a CSS token in the first `<style>`
+  block (`docs/UI-UX-DESIGN-SYSTEM.md`). `applyTheme()` sets
+  `data-theme` on `<html>`; the choice is `theme` inside the existing
+  settings key. New UI buttons use `data-ui="<action>"`, handled in one
+  listener.
+- **Browser checks.** Run `node scripts/e2e/ui-check.js` after any HTML
+  change (needs Playwright). It is not part of `node --test`.
 - **Repaint on data change.** `paintFoot()` writes the sidebar footer and
   `paintOwn()` writes the "มี x/y" pill. Call both again whenever `P` or
   `CARDS` changes: boot, patch update and rollback.
