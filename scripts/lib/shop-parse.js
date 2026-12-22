@@ -112,4 +112,22 @@ function nextPatchVersion(manifest) {
   return { version: latest.slice(0, -3) + n, fromVersion: latest };
 }
 
-module.exports = { parsePrice, parsePct, parseDateRange, classifyItem, slugify, parseAllStartDates, reconcileYears, nextPatchVersion };
+// snap.fan sells several bundles under one name ("Signature Bundle"), so a
+// name alone is not an id. Repeats get their start date, then a counter.
+function uniqueIds(bundles) {
+  const count = new Map(), used = new Map();
+  for (const b of bundles) count.set(b.id, (count.get(b.id) || 0) + 1);
+  return bundles.map(b => {
+    if (count.get(b.id) === 1) return b;
+    const base = b.id + '-' + b.from, n = (used.get(base) || 0) + 1;
+    used.set(base, n);
+    return { ...b, id: n === 1 ? base : base + '-' + n };
+  });
+}
+
+function pageCount(lines) {
+  const m = lines.map(l => /Page \d+ of (\d+)/.exec(l)).find(Boolean);
+  return m ? Number(m[1]) : 1;
+}
+
+module.exports = { parsePrice, parsePct, parseDateRange, classifyItem, slugify, parseAllStartDates, reconcileYears, nextPatchVersion, uniqueIds, pageCount };

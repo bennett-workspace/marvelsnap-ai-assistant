@@ -44,9 +44,10 @@ Always check the live server date, not just the local system date:
 curl -sI "https://marvelsnapzone.com/" | grep -i "^date:"
 ```
 
-Marvel Snap's daily server reset is **00:00 UTC**. A card whose listed
-release date is today's UTC date, checked after 00:00 UTC, is live — don't
-wait for a status flag to confirm it (see §3).
+Marvel Snap's reset is **19:00 UTC** (02:00 the next day in Thailand), and
+new cards go live then, not at 00:00 UTC. marvelsnapzone states it on
+`/schedule/` ("The daily reset is 7 PM GMT") and `/packs/` ("Rotates Tue 22
+Dec, 19:00 UTC"). Before 19:00 UTC on its release date, a card is not out.
 
 ## 2. Research — what changed since the baseline
 
@@ -84,7 +85,7 @@ Concretely observed this session: Kluh and Rogue Scion of Division
 correctly flipped to `Status: Released`, but Entropic Havok still showed
 `Status: Unreleased` **six days after its own listed Release date**, and
 Friendly Neighborhood Carnage showed `Unreleased` on its literal release
-day even hours after the 00:00 UTC reset had passed.
+day even hours after the listed date had begun.
 
 Before adding any card to `CARDS` (moving it out of `PATCH.upcoming`),
 confirm its release via **at least one of**, independent of the Status flag:

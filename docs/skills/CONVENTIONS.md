@@ -47,7 +47,7 @@ Rules:
 
 - Never treat `RUMORED` as confirmed.
 - Never treat `DATAMINED` as official.
-- Release and schedule facts are ruled by server reset at 00:00 UTC.
+- Release and schedule facts are ruled by server reset at 19:00 UTC.
 
 ## 4. Freshness
 

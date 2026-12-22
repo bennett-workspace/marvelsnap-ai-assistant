@@ -17,7 +17,7 @@ output.
 
 Open `marvel-snap-deck-builder.html` only when the map does not cover a
 claim, or when the check printed STALE. In that case grep for the
-identifier and read around it with offsets. Never read line 449 whole.
+identifier and read around it with offsets. Never read line 454 whole.
 
 ## Work
 
