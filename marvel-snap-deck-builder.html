@@ -3,343 +3,445 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Marvel SNAP — Deck Builder AI</title>
+<title>MARVEL SNAP — Deck Builder Studio</title>
 <meta name="description" content="เครื่องมือจัดเด็ค Marvel SNAP ภาษาไทย วิเคราะห์คอลเลกชัน แนะนำเด็ค วิเคราะห์ Location และเมตาล่าสุด">
 <!-- หน้าจอโฮม: app.webmanifest คือ web app manifest (คนละไฟล์กับ manifest.json ของระบบ patch) -->
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Snap Deck">
-<meta name="theme-color" content="#07041a">
+<meta name="theme-color" content="#FFFFFF">
+<script>
+/* ตั้งธีมก่อนวาดหน้า กันหน้าจอกะพริบ: ค่าที่ผู้ใช้เลือก (settings.theme) มาก่อน ไม่มีก็ตามระบบ */
+(function(){var t;try{t=(JSON.parse(localStorage.getItem('snapdb.settings.v1'))||{}).theme;}catch(e){}
+  if(t!=='light'&&t!=='dark') t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.dataset.theme=t;
+  document.querySelector('meta[name=theme-color]').content=t==='dark'?'#17141E':'#FFFFFF';})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* ================= Design tokens (docs/UI-UX-DESIGN-SYSTEM.md) =================
+   สีทุกสีอยู่ที่นี่ที่เดียว — component ใช้ var(--…) เท่านั้น */
 :root{
-  --void:#07041a; --deep:#0d0728; --panel:#150d38; --panel2:#1d1247;
-  --line:rgba(150,120,255,.18); --line2:rgba(150,120,255,.34);
-  --ink:#eee6ff; --ink2:#a99cd0; --ink3:#71659a;
-  --cy:#d8a94e; --mg:#c93b3b; --gold:#ffc94a; --grn:#5ef2a4; --red:#ff5a5a;
-  --t1:#ffc94a; --t2:#d8a94e; --t3:#a99cd0; --trend:#c93b3b;
-  --r:14px; --sb:250px;
-  --disp:'Anton',Impact,sans-serif;
-  --body:'IBM Plex Sans Thai','Noto Sans Thai',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+  --bg:#FFFFFF; --bg-2:#F8F6FC; --surface:#FFFFFF; --surface-2:#F2ECF9; --overlay:rgba(41,36,49,.42);
+  --accent-soft:#D9C7F2; --accent:#B69AD9; --accent-strong:#8062A8; --accent-text:#6F5196; --accent-hover:#6F5196; --on-accent:#FFFFFF;
+  --text:#292431; --text-2:#6B6376; --border:#EAE5F0; --border-strong:#CFC4DD;
+  --ok:#2F7A53; --ok-bg:#EAF5EF; --warn:#8A5A0B; --warn-bg:#FCF4E3; --err:#B23A48; --err-bg:#FCEDEF; --plum:#A3456F;
+  --sh-1:0 1px 2px rgba(75,55,105,.05); --sh-2:0 6px 20px rgba(75,55,105,.09); --sh-3:0 18px 50px rgba(41,30,60,.20);
+  --header:rgba(255,255,255,.94);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#17141E; --bg-2:#17141E; --surface:#211C2B; --surface-2:#2D253A; --overlay:rgba(10,8,14,.68);
+  --accent-soft:#4A3C61; --accent:#A98ACF; --accent-strong:#CBB5EA; --accent-text:#CBB5EA; --accent-hover:#BFA4E2; --on-accent:#17141E;
+  --text:#F4EFF9; --text-2:#B5A9C2; --border:#393044; --border-strong:#51455F;
+  --ok:#8FD3AE; --ok-bg:#20302A; --warn:#E6C07A; --warn-bg:#332B1E; --err:#F09AA4; --err-bg:#38222A; --plum:#E3A3C4;
+  --sh-1:none; --sh-2:0 6px 18px rgba(0,0,0,.22); --sh-3:0 18px 50px rgba(0,0,0,.45);
+  --header:rgba(23,20,30,.94);
+}
+:root{
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px;
+  --r-s:8px; --r-m:11px; --r-l:16px; --r-xl:20px; --r:var(--r-l); --sb:248px; --head:65px;
+  --body:'Inter','IBM Plex Sans Thai','Noto Sans Thai',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --disp:var(--body); --code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --mono:var(--body);
+  --dur-fast:150ms; --dur:200ms; --ease:cubic-bezier(.22,.61,.36,1);
+  /* ชื่อเดิมที่ view ใช้ใน inline style — ชี้มาที่ token ใหม่ */
+  --ink:var(--text); --ink2:var(--text-2); --ink3:var(--text-2); --line:var(--border); --line2:var(--border-strong);
+  --cy:var(--accent-text); --gold:var(--accent-text); --mg:var(--plum); --grn:var(--ok); --red:var(--err);
+  --t1:var(--accent-text); --t2:var(--plum); --t3:var(--text-2); --trend:var(--warn);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{
-  background:var(--void); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.6;
-  -webkit-font-smoothing:antialiased; overflow-x:hidden;
-}
-#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
-body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(1100px 620px at 15% -8%,rgba(216,169,78,.10),transparent 62%),
-             radial-gradient(900px 620px at 90% 100%,rgba(201,59,59,.09),transparent 62%);}
-.app{position:relative;z-index:1;display:flex;min-height:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 12px)}
+body{background:var(--bg-2);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+body.dlgopen{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+.view:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app{display:flex;min-height:100%}
 
 /* ---------- sidebar ---------- */
-.sb{width:var(--sb);flex:0 0 var(--sb);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
-  border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(21,13,56,.92),rgba(13,7,40,.92));
-  backdrop-filter:blur(14px);z-index:40}
-.brand{padding:20px 18px 14px;border-bottom:1px solid var(--line)}
-.brand b{display:block;font-family:var(--disp);font-size:26px;letter-spacing:.04em;line-height:1;color:var(--gold)}
-.brand span{display:block;font-size:11px;color:var(--ink3);letter-spacing:.22em;margin-top:6px;font-family:var(--mono)}
-.nav{flex:1;overflow-y:auto;padding:10px 10px 16px}
-.nav button{width:100%;display:flex;align-items:center;gap:11px;padding:10px 12px;margin-bottom:3px;border:0;
-  background:transparent;color:var(--ink2);font:inherit;font-size:14px;text-align:left;border-radius:10px;cursor:pointer;
-  border-left:2px solid transparent;transition:background .15s,color .15s}
-.nav button i{font-style:normal;width:20px;text-align:center;font-size:15px;filter:grayscale(.35)}
-.nav button:hover{background:rgba(150,120,255,.1);color:var(--ink)}
-.nav button[aria-current="page"]{background:linear-gradient(90deg,rgba(60,230,255,.16),transparent);
-  color:#fff;border-left-color:var(--cy)}
-.nav button[aria-current="page"] i{filter:none}
-.navdot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:auto;flex:0 0 auto;
-  box-shadow:0 0 6px var(--gold)}
-.sbfoot{padding:12px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--ink3);font-family:var(--mono)}
-.sbfoot b{color:var(--cy);font-weight:700}
+.sb{width:var(--sb);flex:0 0 var(--sb);position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;
+  border-right:1px solid var(--border);background:var(--surface);z-index:40}
+.brand{padding:22px 22px 16px}
+.brand b{display:block;font-size:17px;font-weight:700;letter-spacing:.01em;line-height:1.2}
+.brand span{display:block;font-size:12.5px;color:var(--text-2);margin-top:3px}
+.nav{flex:1;overflow-y:auto;padding:0 12px 16px}
+.navg{font-size:12px;font-weight:600;color:var(--text-2);padding:16px 12px 6px}
+.nav button{width:100%;display:flex;align-items:center;gap:12px;padding:8px 12px;margin-bottom:2px;border:0;min-height:40px;
+  background:transparent;color:var(--text-2);font-size:14px;font-weight:500;text-align:left;border-radius:var(--r-m);cursor:pointer;
+  transition:background var(--dur-fast),color var(--dur-fast)}
+.nav button:hover{background:var(--bg-2);color:var(--text)}
+:root[data-theme="dark"] .nav button:hover{background:var(--surface-2)}
+.nav button[aria-current="page"]{background:var(--surface-2);color:var(--accent-text);font-weight:600}
+.navdot{width:8px;height:8px;border-radius:50%;background:var(--warn);margin-left:auto;flex:none}
+.sbfoot{padding:12px 22px;border-top:1px solid var(--border);font-size:12px;color:var(--text-2);
+  padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.sbfoot b{color:var(--text);font-weight:600}
+.bnav{display:none}
 
-/* ---------- main ---------- */
+/* ---------- header ---------- */
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
-.top{position:sticky;top:0;z-index:35;display:flex;gap:12px;align-items:center;padding:12px 22px;
-  border-bottom:1px solid var(--line);background:rgba(13,7,40,.82);backdrop-filter:blur(14px)}
+.top{position:sticky;top:0;z-index:35;display:flex;gap:10px;align-items:center;padding:10px 28px;min-height:var(--head);
+  border-bottom:1px solid var(--border);background:var(--header)}
 #sbscrim{display:none}
-.burger{display:none;background:rgba(150,120,255,.12);border:1px solid var(--line);color:var(--ink);
-  width:38px;height:38px;border-radius:10px;font-size:17px;cursor:pointer}
-.gsearch{flex:1;max-width:520px;position:relative}
-.gsearch input{width:100%;padding:10px 14px 10px 42px;border-radius:11px;border:1px solid var(--line);
-  background:rgba(7,4,26,.7) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2371659a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>') no-repeat 14px center;
-  background-size:15px 15px;color:var(--ink);font:inherit;font-size:14px}
-.gsearch input:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(60,230,255,.14)}
-.gsearch .ic{display:none}
-.gsearch kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10px;
-  color:var(--ink3);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
-.pill{font-family:var(--mono);font-size:11px;color:var(--ink2);border:1px solid var(--line);
-  border-radius:999px;padding:6px 12px;white-space:nowrap}
-.pill b{color:var(--gold)}
-#syncstatus{background:transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-#syncstatus:hover{background:rgba(150,120,255,.1);color:var(--ink)}
-#syncstatus.synced{color:var(--grn);border-color:rgba(90,255,140,.4);background:rgba(90,255,140,.08)}
-.syncx{display:inline-block;margin-left:4px;padding:0 4px;border-radius:4px;color:var(--ink3)}
-.syncx:hover{color:var(--red);background:rgba(255,90,90,.15)}
-.view{padding:24px 22px 70px;max-width:1600px;width:100%}
-@media(min-width:1900px){.view{max-width:2200px}}
-@media(min-width:2600px){.view{max-width:2600px}.sb{width:290px;flex:0 0 290px}}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--r-m);flex:none;
+  border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer;transition:background var(--dur-fast),color var(--dur-fast)}
+.iconbtn:hover{background:var(--surface-2);color:var(--accent-text)}
+.burger{display:none}
+#themebtn .moon{display:none} :root[data-theme="dark"] #themebtn .moon{display:block} :root[data-theme="dark"] #themebtn .sun{display:none}
+.gsearch{flex:1;max-width:520px;position:relative;margin-right:auto}
+.gsearch .ico{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--text-2);pointer-events:none}
+.gsearch input[type=search]{width:100%;height:44px;padding:8px 40px 8px 42px;background:var(--bg-2);border-color:var(--border)}
+:root[data-theme="dark"] .gsearch input[type=search]{background:var(--surface)}
+.gsearch kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--code);font-size:12px;
+  color:var(--text-2);border:1px solid var(--border-strong);border-radius:6px;padding:0 7px}
+.gsearch input:focus~kbd{display:none}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);border:1px solid var(--border);background:var(--surface);
+  border-radius:999px;padding:6px 14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill b{color:var(--text);font-weight:600}
+#syncstatus{cursor:pointer;min-height:44px}
+#syncstatus .ico{width:16px;height:16px}
+#syncstatus:hover{background:var(--surface-2);color:var(--accent-text)}
+#syncstatus.synced{color:var(--ok);background:var(--ok-bg);border-color:transparent}
+#ownpill{min-height:44px}
+.syncx{display:inline-block;margin:0 -6px 0 2px;padding:4px 7px;border-radius:6px}
+.syncx:hover{color:var(--err);background:var(--err-bg)}
+.view{padding:32px 28px 72px;max-width:1440px;width:100%;margin:0 auto}
 
 /* ---------- typography / blocks ---------- */
-h1.vt{font-family:var(--disp);font-size:34px;letter-spacing:.045em;line-height:1.1;margin-bottom:4px}
-.vsub{color:var(--ink2);font-size:14px;margin-bottom:20px;max-width:78ch}
-h2.st{font-family:var(--disp);font-size:20px;letter-spacing:.05em;margin:26px 0 12px;
-  display:flex;align-items:center;gap:10px}
-h2.st::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
-h3.mt{font-size:15px;font-weight:700;margin:16px 0 8px;color:var(--cy)}
-.card{background:linear-gradient(160deg,rgba(29,18,71,.6),rgba(13,7,40,.6));border:1px solid var(--line);
-  border-radius:var(--r);padding:18px}
-.grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+h1.vt{font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin-bottom:4px}
+h1.vt+.grid{margin-top:20px}
+.vsub{color:var(--text-2);font-size:14.5px;margin-bottom:24px;max-width:72ch}
+h2.st{font-size:19px;font-weight:600;line-height:1.4;margin:36px 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+h3.mt,h4.mt{font-size:15.5px;font-weight:600;line-height:1.45;margin:20px 0 8px;color:var(--text)}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:36px 0 14px}
+.sech h2{font-size:19px;font-weight:600;line-height:1.4}
+.link{border:0;background:none;color:var(--accent-text);font-weight:600;font-size:14px;cursor:pointer;padding:8px 0;white-space:nowrap}
+.link:hover{text-decoration:underline}
+.dlgt{font-size:22px;font-weight:700;line-height:1.35}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:var(--sh-1)}
+button.card{width:100%;transition:border-color var(--dur-fast),box-shadow var(--dur-fast),transform var(--dur-fast)}
+.card.soft{background:var(--surface-2);border-color:transparent;box-shadow:none}
+.card.warnbox{background:var(--warn-bg);border-color:transparent;box-shadow:none}
+.card .card{box-shadow:none}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(195px,1fr))}
-.muted{color:var(--ink2)} .small{font-size:13px} .tiny{font-size:11.5px;color:var(--ink3)}
-.mono{font-family:var(--mono)}
-a{color:var(--cy)}
-
-/* ---------- stat tiles ---------- */
-.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
-.tile{background:linear-gradient(155deg,rgba(29,18,71,.65),rgba(13,7,40,.5));border:1px solid var(--line);
-  border-radius:var(--r);padding:16px;position:relative;overflow:hidden}
-.tile::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;
-  background:linear-gradient(90deg,var(--cy),var(--mg))}
-.tile .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink3);text-transform:uppercase}
-.tile .v{font-family:var(--disp);font-size:31px;letter-spacing:.03em;margin-top:6px;line-height:1}
-.tile .v small{font-family:var(--body);font-size:13px;color:var(--ink3);letter-spacing:0;font-weight:400}
+.muted{color:var(--text-2)} .small{font-size:14px} .tiny{font-size:12.5px;color:var(--text-2)}
+.mono{font-variant-numeric:tabular-nums}
+a{color:var(--accent-text)}
+summary{cursor:pointer}
 
 /* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:10px;border:1px solid var(--line2);
-  background:rgba(255,255,255,.03);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;transition:.15s}
-.btn:hover{background:rgba(255,255,255,.07);border-color:var(--cy)}
-.btn:focus-visible,.nav button:focus-visible,.chip:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
-.btn.pri{background:var(--gold);border-color:var(--gold);color:#241505;font-weight:700}
-.btn.pri:hover{background:#ffd873;border-color:#ffd873}
-.btn.sm{padding:6px 11px;font-size:12.5px}
-.btn.dgr{border-color:rgba(255,90,90,.4);color:#ffb3b3}
-.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:var(--r-m);
+  border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:14.5px;font-weight:500;cursor:pointer;
+  transition:background var(--dur-fast),border-color var(--dur-fast),color var(--dur-fast)}
+.btn:hover{background:var(--surface-2);border-color:var(--accent)}
+.btn:active{background:var(--accent-soft)}
+.btn.pri{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--on-accent);font-weight:600}
+:root[data-theme="dark"] .btn.pri{background:var(--accent);border-color:var(--accent)}
+.btn.pri:hover,:root[data-theme="dark"] .btn.pri:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn.sm{min-height:40px;padding:7px 14px;font-size:14px}
+.btn.dgr{border-color:var(--border-strong);color:var(--err)}
+.btn.dgr:hover{background:var(--err-bg);border-color:var(--err)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 
-/* ---------- chips/filters ---------- */
-.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(7,4,26,.55);
-  color:var(--ink2);font:inherit;font-size:12.5px;cursor:pointer;transition:.15s}
-.chip:hover{border-color:var(--line2);color:var(--ink)}
-.chip[aria-pressed="true"]{background:rgba(60,230,255,.18);border-color:var(--cy);color:#fff}
-select,input[type=text],input[type=search],textarea{font:inherit;font-size:13.5px;color:var(--ink);
-  background:rgba(7,4,26,.6);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
-select:focus,input:focus,textarea:focus{outline:none;border-color:var(--cy)}
-textarea{width:100%;min-height:150px;font-family:var(--mono);font-size:12.5px;line-height:1.7;resize:vertical}
-label.fl{font-size:12px;color:var(--ink3);font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase}
+/* ---------- inputs / filters ---------- */
+select,input[type=text],input[type=search],textarea{font-size:14.5px;color:var(--text);background:var(--surface);
+  border:1px solid var(--border-strong);border-radius:var(--r-m);padding:8px 12px;min-height:44px;max-width:100%;
+  transition:border-color var(--dur-fast),box-shadow var(--dur-fast)}
+::placeholder{color:var(--text-2);opacity:1}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accent-strong);box-shadow:0 0 0 3px var(--accent-soft)}
+textarea{width:100%;min-height:130px;line-height:1.7;resize:vertical}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent-strong)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.fbar{margin-bottom:16px}
+.frow{display:flex;gap:8px;align-items:center}
+.frow input{flex:1;min-width:0;width:100%}
+.ftog{display:none;flex:none}
+.fcount{min-width:20px;height:20px;border-radius:10px;background:var(--accent-strong);color:var(--on-accent);font-size:12px;line-height:20px;text-align:center;padding:0 5px}
+.fpanel{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fpanel select{flex:0 1 auto}
+.fbar.compact .ftog{display:inline-flex} .fbar.compact .fpanel{display:none}
+.fbar.compact.open .fpanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.fbar.compact .fpanel>*{width:100%}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--border-strong);
+  background:var(--surface);color:var(--text);font-size:14px;cursor:pointer;transition:background var(--dur-fast),border-color var(--dur-fast)}
+.chip:hover{background:var(--surface-2);border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--surface-2);border-color:var(--accent-strong);color:var(--accent-text);font-weight:600}
+label.fl{font-size:13px;color:var(--text-2)}
 
-/* ---------- card tiles ---------- */
-.cgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
-.cg{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);cursor:pointer;
-  background:linear-gradient(165deg,#241553,#0d0728);transition:transform .16s,border-color .16s,box-shadow .16s;
-  text-align:left;padding:0;color:inherit;font:inherit;display:block;width:100%}
-.cg:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 22px rgba(0,0,0,.4)}
-.cg .art{aspect-ratio:.72;width:100%;position:relative;background:radial-gradient(circle at 50% 35%,#241a42,#100a29)}
-.cg .art img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
-.cg .art .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;
-  text-align:center;font-family:var(--disp);font-size:14px;letter-spacing:.04em;color:var(--ink2);line-height:1.2}
-.cg .nm{padding:7px 9px 8px;font-size:12px;font-weight:600;line-height:1.3;
-  background:rgba(7,4,26,.55);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
-.cg .nm .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px}
-.cg .nm .st{display:flex;gap:5px;align-items:center}
-.cg .nm .st b{font-family:var(--mono);font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;line-height:1.5}
-.cg .nm .cp{background:rgba(216,169,78,.16);color:var(--cy);border:1px solid rgba(216,169,78,.35)}
-.cg .nm .pp{background:rgba(255,201,74,.16);color:var(--gold);border:1px solid rgba(255,201,74,.35)}
-.cg .nm .ok{margin-left:auto;color:var(--grn);font-size:12px}
-.locart{width:100%;max-width:300px;aspect-ratio:.78;margin:0 auto 10px;position:relative;
-  clip-path:polygon(12% 0%,88% 0%,100% 9%,100% 91%,88% 100%,12% 100%,0% 91%,0% 9%);
-  background:linear-gradient(160deg,var(--cy),#2a1f52 45%,var(--mg));padding:3px}
-.locart .hexin{width:100%;height:100%;position:relative;overflow:hidden;
-  clip-path:polygon(12% 0%,88% 0%,100% 9%,100% 91%,88% 100%,12% 100%,0% 91%,0% 9%);
-  background:radial-gradient(circle at 50% 40%,#241a42,#100a29)}
+/* ---------- card tiles: ภาพการ์ดเป็นพระเอก ---------- */
+.cgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+.cgw{position:relative;min-width:0}
+.cinfo{position:absolute;right:0;bottom:0;width:40px;height:40px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.cinfo span{width:26px;height:26px;border-radius:50%;background:var(--surface);color:var(--text-2);border:1px solid var(--border-strong);
+  font:italic 600 14px/24px Georgia,serif;text-align:center}
+.cinfo:hover span{color:var(--accent-text);border-color:var(--accent-strong)}
+.cg{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);cursor:pointer;background:var(--surface);
+  text-align:left;padding:0;display:block;width:100%;box-shadow:var(--sh-1);
+  transition:transform var(--dur-fast) var(--ease),border-color var(--dur-fast),box-shadow var(--dur-fast)}
+.cg .art{aspect-ratio:.76;width:100%;position:relative;background:var(--surface-2);overflow:hidden}
+.cg .art img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.cg .art .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;overflow-wrap:anywhere;
+  text-align:center;font-size:13px;font-weight:600;color:var(--text-2);line-height:1.3}
+.cg .nm{padding:9px 11px 10px;font-size:13px;font-weight:600;line-height:1.35;display:flex;flex-direction:column;gap:6px}
+.cg .nm .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.cg .nm .st{display:flex;gap:5px;align-items:center;min-height:22px}
+.cg .nm .st b{font-size:12px;font-weight:600;min-width:24px;text-align:center;padding:1px 6px;border-radius:6px;font-variant-numeric:tabular-nums}
+.cg .nm .cp{background:var(--surface-2);color:var(--accent-text)}
+.cg .nm .pp{background:var(--warn-bg);color:var(--warn)}
+.cg .nm .ok{display:none;color:var(--ok);font-size:13px}
+.cg.own .nm .ok{display:inline}
+.cg.un .art img{filter:grayscale(1);opacity:.42}
+:root[data-theme="dark"] .cg.un .art img{opacity:.36}
+.cg.miss{border-color:var(--err)}
+.cg.indeck{border-color:var(--accent-strong);box-shadow:0 0 0 2px var(--accent-strong)}
+.cg.indeck .art::after{content:"อยู่ในเด็ค";position:absolute;left:0;right:0;bottom:0;padding:3px;text-align:center;font-size:12px;font-weight:600;
+  background:var(--accent-strong);color:var(--on-accent)}
+.cg .rl,.cg .bal{position:absolute;font-size:11px;font-weight:600;line-height:1.5;border-radius:6px;padding:1px 6px;background:var(--surface);border:1px solid var(--border)}
+.cg .rl{bottom:6px;left:6px;color:var(--accent-text)}
+.cg .bal{top:6px;right:6px}
+.cg .bal.buf{color:var(--ok)} .cg .bal.nrf{color:var(--err)} .cg .bal.chg{color:var(--text-2)}
+.deck12{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+/* เด็คแบบย่อ: โชว์ภาพอย่างเดียว (ชื่ออยู่บนภาพและใน title/aria) */
+.deckart{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.deckart .cg{border-radius:8px;box-shadow:none;border-color:transparent}
+.deckart .nm,.deckart .rl,.deckart .bal{display:none}
+.deckart .fb{font-size:11px;padding:3px}
+
+.locart{width:100%;max-width:210px;aspect-ratio:.78;margin:0 auto 12px;border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.locart .hexin{width:100%;height:100%;position:relative}
 .locart img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-.locart .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14% 12%;
-  text-align:center;font-family:var(--disp);font-size:14px;letter-spacing:.04em;color:var(--ink2)}
+.locart .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-weight:600;color:var(--text-2)}
 .loctile{display:flex;flex-direction:column;height:100%}
-.loctile .desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
-.loctile .descen{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.loctile .desc,.loctile .descen{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .loctile .fill{flex:1}
-.code{font-family:var(--mono);font-size:11px;word-break:break-all;background:rgba(7,4,26,.7);
-  border:1px solid var(--line);border-radius:10px;padding:11px;max-height:150px;overflow-y:auto;line-height:1.6}
-.turnrow{display:grid;grid-template-columns:52px 1fr;gap:11px;align-items:start;margin-bottom:10px}
-.turnrow .tn{font-family:var(--disp);font-size:16px;letter-spacing:.05em;color:var(--cy);
-  background:rgba(60,230,255,.12);border:1px solid var(--line2);border-radius:9px;padding:5px 0;text-align:center}
-
-.cg:not(.own) .art{filter:grayscale(.85) brightness(.5)}
-.cg.miss{border-color:rgba(255,90,90,.5)}
-.cg .rl{position:absolute;bottom:6px;left:6px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;
-  background:rgba(7,4,26,.85);border:1px solid var(--line2);border-radius:5px;padding:2px 5px;color:var(--cy)}
-.cg .bal{position:absolute;top:6px;right:6px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;
-  background:rgba(7,4,26,.85);border-radius:5px;padding:2px 5px}
-.cg .bal.buf{color:var(--grn);border:1px solid rgba(90,255,140,.5)}
-.cg .bal.nrf{color:var(--red);border:1px solid rgba(255,90,90,.5)}
-.cg .bal.chg{color:var(--ink3);border:1px solid var(--line2)}
+.code{font-family:var(--code);font-size:12.5px;word-break:break-all;background:var(--bg-2);border:1px solid var(--border);
+  border-radius:var(--r-m);padding:12px;max-height:150px;overflow-y:auto}
+.turnrow{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;margin-bottom:12px}
+.turnrow .tn{font-size:14px;font-weight:700;color:var(--accent-text);background:var(--surface-2);border-radius:var(--r-s);padding:6px 0;text-align:center}
 
 /* ---------- misc ---------- */
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.tag{font-family:var(--mono);font-size:10px;letter-spacing:.07em;padding:3px 7px;border-radius:5px;
-  border:1px solid var(--line2);color:var(--ink2);background:rgba(150,120,255,.08)}
-.tag.on{background:rgba(60,230,255,.16);color:#cdf6ff;border-color:var(--cy)}
-.bar{height:9px;border-radius:5px;background:rgba(7,4,26,.75);overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--cy),var(--mg))}
-.brow{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;margin-bottom:9px;font-size:13px}
-.brow .lb{color:var(--ink2)} .brow .vl{text-align:right;font-family:var(--mono);font-size:12.5px;color:var(--gold)}
-.curve{display:flex;gap:7px;align-items:flex-end;height:130px;padding-top:8px}
-.curve div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
-.curve b{width:100%;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--cy),rgba(255,61,139,.75));
-  min-height:3px;transition:height .35s}
-.curve span{font-family:var(--mono);font-size:11px;color:var(--ink3)}
-.tierbadge{font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:3px 9px;border-radius:999px;
-  border:1px solid currentColor;text-transform:uppercase}
-.stars{color:var(--gold);letter-spacing:2px;font-size:13px}
-.list{list-style:none;display:flex;flex-direction:column;gap:7px}
-.list li{display:flex;gap:9px;font-size:13.5px;align-items:flex-start}
-.list li::before{content:"▸";color:var(--cy);flex:0 0 auto}
-.kv{display:flex;flex-wrap:wrap;gap:6px}
-.note{border-left:2px solid var(--cy);padding:8px 0 8px 13px;color:var(--ink2);font-size:13.5px}
-.warn{border-left-color:var(--gold)}
-.empty{text-align:center;padding:46px 20px;color:var(--ink3)}
-.empty b{display:block;font-family:var(--disp);font-size:19px;color:var(--ink2);margin-bottom:6px;letter-spacing:.04em}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
-th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink3);text-transform:uppercase;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;color:var(--text-2);background:var(--bg-2);border:1px solid var(--border)}
+.tag.on{background:var(--surface-2);color:var(--accent-text);border-color:transparent;font-weight:600}
+.badge{display:inline-block;font-size:12px;font-weight:600;line-height:1.5;padding:2px 10px;border-radius:999px;background:var(--surface-2);color:var(--accent-text);white-space:nowrap}
+.bar{display:block;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--accent);transition:width var(--dur) var(--ease)}
+.brow{display:grid;grid-template-columns:minmax(84px,38%) 1fr 44px;gap:10px;align-items:center;margin-bottom:10px;font-size:13.5px}
+.brow .lb{color:var(--text-2)} .brow .vl{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.curve{display:flex;gap:8px;align-items:flex-end;min-height:132px;padding-top:8px}
+.curve div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.curve b{width:100%;max-width:40px;border-radius:6px 6px 2px 2px;background:var(--accent);min-height:3px}
+.curve span{font-size:12px;line-height:1.3;color:var(--text-2);font-variant-numeric:tabular-nums}
+.tierbadge{font-size:12px;font-weight:600;line-height:1.5;padding:2px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.stars{color:var(--accent-text);letter-spacing:1px;font-size:13px}
+.list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.list li{position:relative;padding-left:16px;font-size:14px}
+.list li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.kv{display:flex;flex-wrap:wrap;gap:8px}
+.note{background:var(--bg-2);border-radius:var(--r-m);padding:10px 14px;font-size:14px}
+:root[data-theme="dark"] .note{background:var(--surface-2)}
+.note.warn{background:var(--warn-bg)}
+.empty{text-align:center;padding:44px 20px;color:var(--text-2);background:var(--surface);border:1px dashed var(--border-strong);border-radius:var(--r)}
+.empty>b{display:block;font-size:17px;color:var(--text);margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--border)}
+th{font-size:12.5px;font-weight:600;color:var(--text-2);white-space:nowrap}
 .scroll{overflow-x:auto}
-.deck12{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media(max-width:700px){.deck12{grid-template-columns:repeat(3,1fr)}}
-
-/* ---------- modal ---------- */
-.ov{position:fixed;inset:0;z-index:90;background:rgba(4,2,14,.82);backdrop-filter:blur(6px);
-  display:none;align-items:center;justify-content:center;padding:18px}
-.ov.on{display:flex}
-.md{background:linear-gradient(160deg,#1d1247,#0d0728);border:1px solid var(--line2);border-radius:18px;
-  max-width:820px;width:100%;max-height:88vh;overflow-y:auto;padding:22px}
-.mdh{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
-.mdh-thumb{width:132px;flex:0 0 132px}
-.lbwrap{background:linear-gradient(160deg,#1d1247,#0d0728);border:1px solid var(--line2);border-radius:18px;
-  max-width:640px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;position:relative}
-.x{position:sticky;top:0;float:right;background:rgba(150,120,255,.14);border:1px solid var(--line);color:var(--ink);
-  width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:16px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(24px);z-index:120;
-  background:rgba(29,18,71,.97);border:1px solid var(--cy);border-radius:11px;padding:11px 18px;font-size:13.5px;
-  opacity:0;pointer-events:none;transition:.25s}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-.vrbox summary{list-style:none;cursor:pointer;user-select:none}
+.morerow{text-align:center;margin-top:20px}
+.vrbox summary{list-style:none;user-select:none}
 .vrbox summary::-webkit-details-marker{display:none}
-.vrbox summary::marker{content:''}
-.vrbox[open] summary{margin-bottom:4px}
 
-@media(max-width:980px){
-  .sb{position:fixed;left:0;top:0;transform:translateX(-100%);transition:transform .22s;
-    padding-top:env(safe-area-inset-top)}
-  .sb.on{transform:none;box-shadow:0 0 46px rgba(0,0,0,.6)}
-  /* ชั้นมืดหลังเมนูบนมือถือ: แตะเพื่อปิด */
-  body.sbopen #sbscrim{display:block;position:fixed;inset:0;z-index:39;background:rgba(4,2,14,.55)}
-  .burger{display:block}
-  .view{padding:18px 14px calc(70px + env(safe-area-inset-bottom))}
-  .top{padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
-  h1.vt{font-size:27px}
-  .cgrid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
-  .mdh .mdh-thumb{width:96px;flex:0 0 96px}
-  .brow{grid-template-columns:92px 1fr 46px}
-  /* touch targets: keep interactive elements comfortably tappable */
-  .nav button{padding:12px}
-  .btn{padding:11px 16px}
-  .btn.sm{padding:9px 13px}
-  .chip{padding:9px 14px}
-  /* prevent iOS Safari from auto-zooming the page when a field gets focus */
-  select,input[type=text],input[type=search],input[type=number],textarea{font-size:16px}
-  .gsearch input{font-size:16px}
-  .toast{bottom:calc(22px + env(safe-area-inset-bottom))}
-}
-/* จอแคบ: แถบบนมี ☰ + ป้ายนับการ์ด + ปุ่ม Sync จนช่องค้นหาโดนบีบเหลือติดลบ -> ให้ช่องค้นหาลงแถวสองเต็มความกว้าง */
-@media(max-width:600px){
-  .top{flex-wrap:wrap;row-gap:8px}
-  .gsearch{order:10;flex:1 1 100%;max-width:none}
-}
-@media(max-width:430px){
-  .deck12{grid-template-columns:repeat(2,1fr)}
-  .g2,.g3{grid-template-columns:1fr}
-  .tiles{grid-template-columns:repeat(2,1fr)}
-}
-@media(hover:none) and (pointer:coarse){
-  .cg:hover{transform:none}
-  .gsearch kbd{display:none} /* ปุ่มลัด "/" ใช้ได้แค่คีย์บอร์ดจริง */
-}
-:root{
-  --dur-fast:120ms; --dur:220ms; --dur-slow:420ms;
-  --ease:cubic-bezier(.22,.61,.36,1);
-  --ease-spring:cubic-bezier(.34,1.56,.64,1);
-}
-@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes itemIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
-@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+/* ---------- dashboard ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:32px;align-items:center;background:var(--surface-2);
+  border-radius:var(--r-xl);padding:32px;margin-bottom:16px}
+.hero h1{font-size:30px;font-weight:700;line-height:1.3;letter-spacing:-.015em}
+.hero p{color:var(--text-2);margin:8px 0 20px;max-width:48ch}
+.fan{display:flex;justify-content:center}
+.fan .cg{width:31%;margin:0 -2.5%;background:none;border:0;box-shadow:none;overflow:visible}
+.fan .cg .art{background:none;overflow:visible} .fan .cg .art img{filter:none!important;opacity:1!important}
+.fan .nm,.fan .rl,.fan .bal{display:none}
+.news{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.news .hlx{margin-left:auto;border:0;background:none;color:var(--text-2);width:40px;height:40px;border-radius:var(--r-s);cursor:pointer}
+.news .hlx:hover{background:var(--surface-2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px}
+.stats .k{font-size:13px;color:var(--text-2)}
+.stats .v{font-size:26px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.stats .v small{font-size:14px;font-weight:500;color:var(--text-2)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:center}
+.ins{display:flex;flex-direction:column}
+.ins button{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:14px 0;cursor:pointer;border-bottom:1px solid var(--border)}
+.ins button:last-child{border:0}
+.ins button:hover b{color:var(--accent-text)}
+.ins .ib{width:40px;height:40px;border-radius:var(--r-m);background:var(--surface-2);color:var(--accent-text);display:grid;place-items:center;flex:none}
+.ins .chev{margin-left:auto;color:var(--text-2);width:18px;height:18px}
 
-.viewin{animation:viewIn var(--dur) var(--ease) both}
-.stagger>*{animation:itemIn var(--dur) var(--ease) both;animation-delay:calc(var(--i,0) * 28ms)}
+/* ---------- builder ---------- */
+.btabs{display:none}
+.bgrid{display:grid;gap:20px;align-items:start;grid-template-columns:minmax(260px,1fr) minmax(320px,1.15fr) minmax(250px,.8fr)}
+.bcol{min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:20px}
+.bcol>h2,.bh h2{font-size:17px;font-weight:600}
+.b-pick{display:flex;flex-direction:column;height:calc(100vh - 130px);min-height:520px;padding-bottom:0}
+.b-pick .fbar{margin:12px 0}
+.b-pick #cards{overflow-y:auto;flex:1;margin:0 -8px;padding:4px 8px 20px;overscroll-behavior:contain}
+.b-pick .cgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.dnum{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums} .dnum small{font-size:14px;font-weight:500;color:var(--text-2)}
+.dfields{display:grid;gap:8px;margin-bottom:14px} .dfields>*{width:100%}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.slots .cg .nm{padding:7px 8px 8px;font-size:12px} .slots .rl{display:none}
+.slots.pics .st>*{visibility:hidden} /* ค่า/พลังอยู่บนภาพแล้ว */
+.slots .cinfo span{width:22px;height:22px;line-height:20px;font-size:12px}
+.slot{border:1.5px dashed var(--border-strong);border-radius:14px;aspect-ratio:.76;display:grid;place-items:center;color:var(--text-2);font-size:14px;background:var(--bg-2)}
+:root[data-theme="dark"] .slot{background:none}
+.dirty{color:var(--warn);font-weight:600}
 
-.card{transition:transform var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
-.card:hover{transform:translateY(-2px);border-color:var(--line2)}
-.btn,.pill,.card{transition:transform var(--dur-fast) var(--ease-spring),background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
-.btn:active,.pill:active,.card:active{transform:scale(.97)}
+/* ---------- assistant ---------- */
+.chat{max-width:860px;margin:0 auto}
+.msg{margin-bottom:20px}
+.msg .u{margin-left:auto;width:fit-content;max-width:85%;background:var(--accent-strong);color:var(--on-accent);border-radius:16px 16px 4px 16px;padding:10px 16px;overflow-wrap:anywhere}
+.msg .a{margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:4px 16px 16px 16px;padding:20px}
+.msg .a>h3.mt:first-child{margin-top:0}
+.ask{position:sticky;bottom:16px;display:flex;gap:8px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-l);padding:8px;box-shadow:var(--sh-2);margin-top:20px}
+.ask input[type=text]{flex:1;min-width:0;border-color:transparent;background:none}
 
-.skel{background:linear-gradient(90deg,var(--panel) 25%,var(--panel2) 37%,var(--panel) 63%);
-  background-size:200% 100%;animation:shimmer 1.4s linear infinite;border-radius:var(--r)}
-
-.hlbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;padding:10px 12px;
-  border:1px solid var(--line2);border-radius:var(--r);background:linear-gradient(90deg,var(--panel),var(--panel2))}
-.hlchip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;
-  border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font-size:.82rem;cursor:pointer}
-.hlchip:hover{border-color:var(--gold);color:var(--gold)}
-.hlic{animation:pulse 2.4s var(--ease) infinite}
-.hlx{margin-left:auto;background:none;border:0;color:var(--ink3);cursor:pointer;font-size:.9rem;padding:4px 6px}
-.hlx:hover{color:var(--red)}
-
-.vbadge{font:600 .78rem/1 var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--line)}
-.vbadge.vhot{color:var(--grn);border-color:var(--grn)}
-.vbadge.vgood{color:var(--gold);border-color:var(--gold)}
-.vbadge.vmeh{color:var(--ink3)}
-.rewards{list-style:none;margin:8px 0 0;padding:0}
-.rewards li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid var(--line);align-items:center}
+/* ---------- dialogs / toast ---------- */
+.ov{position:fixed;inset:0;z-index:90;background:var(--overlay);display:none;align-items:center;justify-content:center;padding:20px}
+.ov.on{display:flex;animation:fade var(--dur) var(--ease)}
+.md,.lbwrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);max-width:820px;width:100%;
+  max-height:88vh;max-height:88dvh;overflow-y:auto;padding:24px;box-shadow:var(--sh-3);position:relative;overscroll-behavior:contain}
+.ov.on .md,.ov.on .lbwrap{animation:pop var(--dur) var(--ease)}
+.lbwrap{max-width:640px}
+.mdh{display:flex;gap:20px;align-items:flex-start;margin-bottom:16px}
+.mdh-thumb{width:150px;flex:none}
+.mdh-thumb .cg .art img{filter:none;opacity:1}
+.x{position:sticky;top:0;float:right;z-index:3;background:var(--surface);border:1px solid var(--border);color:var(--text-2);
+  width:44px;height:44px;border-radius:var(--r-m);cursor:pointer;font-size:16px}
+.x:hover{background:var(--surface-2);color:var(--text)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);z-index:120;background:var(--text);color:var(--bg);
+  border-radius:var(--r-m);padding:11px 18px;font-size:14.5px;max-width:calc(100vw - 32px);opacity:0;pointer-events:none;box-shadow:var(--sh-3);
+  transition:opacity var(--dur),transform var(--dur)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.vbadge{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg-2);color:var(--text-2)}
+.vbadge.vhot{color:var(--ok);background:var(--ok-bg)} .vbadge.vgood{color:var(--accent-text);background:var(--surface-2)}
+.rewards{list-style:none;margin:8px 0 0}
+.rewards li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--border);align-items:center}
 .rwlabel{display:flex;align-items:center;gap:8px;min-width:0}
-.rwthumb{width:28px;height:28px;object-fit:cover;border-radius:6px;flex:none}
-.statnum{font-variant-numeric:tabular-nums}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#stars{display:none}}
+.rwthumb{width:32px;height:32px;object-fit:cover;border-radius:6px;flex:none}
+.skel{background:linear-gradient(90deg,var(--surface-2) 25%,var(--bg-2) 45%,var(--surface-2) 65%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;border-radius:var(--r)}
+@keyframes fade{from{opacity:0}} @keyframes pop{from{opacity:0;transform:translateY(8px)}} @keyframes viewIn{from{opacity:0}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.viewin{animation:viewIn var(--dur) var(--ease)}
+@media(hover:hover){
+  button.card:hover{border-color:var(--accent);box-shadow:var(--sh-2)}
+  button.cg:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--sh-2)}
+  button.cg.indeck:hover{border-color:var(--accent-strong)}
+}
+
+/* ---------- responsive ---------- */
+@media(max-width:1279px){
+  .bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  .b-pick{grid-row:1/3}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+}
+@media(max-width:980px){
+  .sb{position:fixed;left:0;top:0;width:min(300px,84vw);transform:translateX(-100%);visibility:hidden;transition:transform var(--dur) var(--ease),visibility var(--dur);padding-top:env(safe-area-inset-top)}
+  .sb.on{transform:none;visibility:visible;box-shadow:var(--sh-3)}
+  body.sbopen #sbscrim{display:block;position:fixed;inset:0;z-index:39;background:var(--overlay)}
+  .burger{display:inline-flex}
+  .nav button{min-height:44px}
+  .top{padding:10px 20px;padding-top:calc(10px + env(safe-area-inset-top))}
+  .view{padding:24px 20px 64px}
+  /* กัน iOS ซูมหน้าเองตอนโฟกัสช่องกรอก */
+  select,input[type=text],input[type=search],textarea{font-size:16px}
+}
+@media(max-width:767px){
+  :root{--bn:60px}
+  .top{padding-left:16px;padding-right:16px;gap:8px}
+  #ownpill,#syncstatus{display:none}
+  .gsearch{max-width:none}
+  .gsearch input[type=search]{padding-right:12px}
+  .gsearch kbd{display:none}
+  .view{padding:20px 16px calc(var(--bn) + 32px + env(safe-area-inset-bottom))}
+  h1.vt{font-size:24px} .vsub{font-size:14px;margin-bottom:18px}
+  h2.st,.sech{margin-top:28px} .sech h2,h2.st{font-size:18px}
+  .card{padding:16px}
+  .cgrid{grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px}
+  .cg .nm{padding:7px 8px 8px;font-size:12.5px}
+  .deck12{grid-template-columns:repeat(3,1fr);gap:10px}
+  .deckart{grid-template-columns:repeat(4,1fr)}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:34;background:var(--surface);
+    border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+  .bnav button{border:0;background:none;color:var(--text-2);height:var(--bn);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;font-size:12px;font-weight:500;cursor:pointer;min-width:0}
+  .bnav button[aria-current="page"]{color:var(--accent-text);font-weight:600}
+  .bnav button:focus-visible{outline-offset:-3px}
+  .fbar .ftog{display:inline-flex} .fbar .fpanel{display:none}
+  .fbar.open .fpanel{display:grid;grid-template-columns:1fr 1fr} .fbar .fpanel>*{width:100%}
+  .hero{grid-template-columns:1fr;padding:22px 20px;gap:20px} .hero h1{font-size:24px}
+  .fan{order:-1;max-width:300px;margin:0 auto}
+  .feat{grid-template-columns:1fr;gap:16px}
+  .stats{grid-template-columns:repeat(3,auto);gap:12px} .stats .v{font-size:22px}
+  .news{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px;scrollbar-width:none} .news .chip{flex:none;white-space:nowrap} .news .hlx{flex:none}
+  .btabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;position:sticky;top:calc(var(--head) + env(safe-area-inset-top));z-index:20;
+    background:var(--surface-2);border-radius:14px;padding:4px;margin:0 0 14px}
+  .btabs button{border:0;background:none;min-height:44px;border-radius:var(--r-m);font-size:14px;font-weight:500;color:var(--text-2);cursor:pointer}
+  .btabs button[aria-selected="true"]{background:var(--surface);color:var(--accent-text);font-weight:600;box-shadow:var(--sh-1)}
+  .bgrid{display:block}
+  .bcol{border:0;background:none;padding:0;border-radius:0}
+  .b-pick{height:auto;min-height:0} .b-pick>h2{display:none} .b-pick .fbar{margin-top:0}
+  .b-pick #cards{overflow:visible;margin:0;padding:0}
+  .bwrap[data-tab="pick"] :is(.b-deck,.b-stat,#bguide,#bsaved),
+  .bwrap[data-tab="deck"] :is(.b-pick,.b-stat,#bguide),
+  .bwrap[data-tab="stat"] :is(.b-pick,.b-deck,#bsaved){display:none}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .ask{bottom:calc(var(--bn) + 10px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(var(--bn) + 16px + env(safe-area-inset-bottom))}
+  #appupd{bottom:calc(var(--bn) + 12px + env(safe-area-inset-bottom))!important}
+  .ov{padding:12px} .md,.lbwrap{padding:18px}
+  .mdh{gap:14px} .mdh-thumb{width:104px}
+  .upimg{width:76px!important;height:76px!important}
+}
+@media(hover:none) and (pointer:coarse){.gsearch kbd{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
 <div class="app">
   <aside class="sb" id="sb">
-    <div class="brand"><b>MARVEL SNAP</b><span>DECK BUILDER AI</span></div>
+    <div class="brand"><b>MARVEL SNAP</b><span>Deck Builder Studio</span></div>
     <nav class="nav" id="nav" aria-label="เมนูหลัก"></nav>
     <div class="sbfoot">DATA <b id="fpatch">—</b><br>อัปเดต <span id="fdate">—</span></div>
   </aside>
   <div id="sbscrim" aria-hidden="true"></div>
   <div class="main">
     <header class="top">
-      <button class="burger" id="burger" aria-label="เปิดเมนู">☰</button>
-      <div class="gsearch">
-        <span class="ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg></span>
-        <input id="gs" type="search" placeholder="ค้นหาการ์ด, Location, เด็ค, Archetype…" aria-label="ค้นหา">
-        <kbd>/</kbd>
+      <button class="iconbtn burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="sb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <div class="gsearch" role="search">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <input id="gs" type="search" placeholder="ค้นหาการ์ด เลน หรือเด็ค" aria-label="ค้นหาการ์ด Location เด็ค และ Archetype">
+        <kbd aria-hidden="true">/</kbd>
       </div>
       <span class="pill" id="ownpill">มี <b>0</b>/0</span>
-      <button class="pill" id="syncstatus" data-synccol="1" title="ซิงค์คอลเลกชันจากไฟล์ CollectionState.json ที่เกมสร้างไว้ในเครื่องคุณเอง — อ่านในเบราว์เซอร์ล้วนๆ ไม่อัปโหลดไฟล์ไปไหนทั้งนั้น (เลือกไฟล์แค่ครั้งแรก ครั้งถัดไปกดแล้วซิงค์ได้เลย)">🔄 Sync your collection</button>
+      <button class="pill" id="syncstatus" data-synccol="1"></button>
+      <button class="iconbtn" id="themebtn" data-ui="theme" aria-label="สลับธีม"><svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg><svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.500z"/></svg></button>
       <input type="file" id="colsyncfile" accept="application/json,.json" style="display:none">
     </header>
     <main class="view" id="view" tabindex="-1"></main>
   </div>
 </div>
+<nav class="bnav" id="bnav" aria-label="เมนูลัด"></nav>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="md" id="md"></div></div>
 <div class="ov" id="lb" role="dialog" aria-modal="true" style="z-index:96"><div class="lbwrap" id="lbwrap"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -364,6 +466,7 @@ function rebuildIndices(){
   archById={}; ARCH.forEach(function(a){archById[a.id]=a;});
   locByName={}; LOCS.forEach(function(l){locByName[l.n]=l;});
   ALL_VARIANTS=null; ALL_ARTISTS=null;
+  syncColIndex();
 }
 
 /* ================== Patch Update System ==================
@@ -375,7 +478,7 @@ function rebuildIndices(){
    ระหว่างทาง ข้อมูลใหม่มีผลทันทีหลัง push */
 /* เวอร์ชันของตัวแอป (ไฟล์ HTML นี้) — ต้องตรงกับ app-version.json เสมอ (มี test เช็ก)
    เปลี่ยนทั้งสองที่ทุกครั้งที่แก้ HTML เพื่อให้แอปบนหน้าจอโฮมที่ค้างแคชรู้ว่ามีตัวใหม่ */
-var APP_BUILD='2026.12.21.3';
+var APP_BUILD='2026.12.22.1';
 var PATCH_REPO='bennett-workspace/marvelsnap-ai-assistant';
 var PATCH_BRANCH='main';
 var PATCH_BASE=(function(){
@@ -721,14 +824,35 @@ var K={col:'snapdb.collection.v1',decks:'snapdb.decks.v1',set:'snapdb.settings.v
 function load(k,dflt){try{var v=localStorage.getItem(k);return v?JSON.parse(v):dflt;}catch(e){return dflt;}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}
   catch(e){toast('บันทึกไม่สำเร็จ — พื้นที่จัดเก็บของเบราว์เซอร์เต็ม ลองลบเด็คที่ไม่ใช้');return false;}}
-var col = new Set(load(K.col,[]).filter(function(i){return byId[i];}));
+/* id ที่บันทึกไว้แต่ข้อมูลชุดที่โหลดอยู่ยังไม่รู้จัก (เช่นการ์ดใหม่กว่า baseline ก่อนโหลด patch หรือหลังย้อนกลับ)
+   เก็บพักไว้ใน colHold และเขียนกลับทุกครั้งที่บันทึก — เดิมถูกกรองทิ้ง แล้ว saveCol() ครั้งถัดไปลบการ์ดใหม่ของผู้ใช้ถาวร */
+var col = new Set(load(K.col,[])), colHold = new Set();
+function syncColIndex(){
+  if(!col||!colHold) return; /* ตอน boot rebuildIndices() รันก่อนประกาศ col */
+  Array.from(col).forEach(function(i){ if(!byId[i]){ col.delete(i); colHold.add(i); } });
+  Array.from(colHold).forEach(function(i){ if(byId[i]){ colHold.delete(i); col.add(i); } });
+}
+syncColIndex();
 var decks = load(K.decks,[]);
 var S = Object.assign({images:true,onlyOwned:false},load(K.set,{}));
 var lastSyncedAt = load(K.syncedAt,null);
 var lastCollectionLevel = load(K.collLevel,null);
-function saveCol(){save(K.col,Array.from(col));paintOwn();}
+function saveCol(){save(K.col,Array.from(col).concat(Array.from(colHold)));paintOwn();}
 function saveDecks(){save(K.decks,decks);}
 function saveSet(){save(K.set,S);}
+
+/* ---------------- ธีม (S.theme: 'light' | 'dark' | ไม่มี = ตามระบบ) ---------------- */
+var sysDark=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+function themeNow(){ return S.theme==='light'||S.theme==='dark'?S.theme:(sysDark&&sysDark.matches?'dark':'light'); }
+function applyTheme(){
+  var t=themeNow();
+  document.documentElement.dataset.theme=t;
+  document.querySelector('meta[name=theme-color]').content=t==='dark'?'#17141E':'#FFFFFF';
+  var b=document.getElementById('themebtn'); if(b) b.setAttribute('aria-label',t==='dark'?'เปลี่ยนเป็นธีมสว่าง':'เปลี่ยนเป็นธีมมืด');
+}
+function setTheme(v){ if(v==='system') delete S.theme; else S.theme=v; saveSet(); applyTheme(); }
+if(sysDark&&sysDark.addEventListener) sysDark.addEventListener('change',function(){ if(!S.theme) applyTheme(); });
+applyTheme();
 
 /* ---------------- utils ---------------- */
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){
@@ -779,16 +903,16 @@ function countUp(el,to){
    this cannot drift out of sync with what it describes. */
 function highlightChips(){
   var out=[];
-  if(P.season) out.push({icon:'🎬',text:'ซีซั่นใหม่ — '+P.season,go:'meta'});
+  if(P.season) out.push({icon:'meta',text:'ซีซั่น '+P.season.split(' (')[0],go:'meta'});
   var nCards=CARDS.filter(function(c){return c['new'];}).length;
-  if(nCards) out.push({icon:'🃏',text:'การ์ดใหม่ '+nCards+' ใบ',go:'database'});
+  if(nCards) out.push({icon:'collection',text:'การ์ดใหม่ '+nCards+' ใบ',go:'database'});
   var chg=CARDS.map(function(c){var h=c.hist&&c.hist[0];return (h&&!h[1])?h[0]:null;}).filter(Boolean);
   if(chg.length&&P.ota){
     var latest=chg.reduce(function(a,b){return b>a?b:a;});
     var nBal=chg.filter(function(d){return d===latest;}).length;
-    out.push({icon:'⚖️',text:P.ota+' — ปรับ '+nBal+' ใบ',go:'database'});
+    out.push({icon:'matchups',text:P.ota.replace('OTA Balance Update — ','OTA ')+' ปรับ '+nBal+' ใบ',go:'database'});
   }
-  if(P.upcoming&&P.upcoming.length) out.push({icon:'🔮',text:'กำลังจะมา '+P.upcoming.length+' ใบ',go:'upcoming'});
+  if(P.upcoming&&P.upcoming.length) out.push({icon:'upcoming',text:'กำลังจะมา '+P.upcoming.length+' ใบ',go:'upcoming'});
   return out;
 }
 var HL_KEY='snapdb.highlight.dismissed.';
@@ -796,10 +920,9 @@ function highlightBar(){
   var chips=highlightChips();
   if(!chips.length) return '';
   if(load(HL_KEY+(P.dataVersion||'0'),false)) return '';
-  return '<div class="hlbar stagger" id="hlbar">'+
+  return '<div class="news" id="hlbar">'+
     chips.map(function(c,i){
-      return '<button class="hlchip" data-go="'+esc(c.go)+'"'+staggerIdx(i)+'>'+
-        '<span class="hlic">'+c.icon+'</span>'+esc(c.text)+'</button>';
+      return '<button class="chip" style="gap:8px" data-go="'+esc(c.go)+'">'+icon(c.icon)+esc(c.text)+'</button>';
     }).join('')+
     '<button class="hlx" data-hldismiss="1" title="ซ่อนแถบนี้" aria-label="ซ่อนแถบอัปเดต">✕</button></div>';
 }
@@ -860,11 +983,11 @@ function variantsHTML(c){
         return '<div style="width:64px">'+
           '<button data-lbimg="'+esc(vart)+'" data-lbcap="'+esc(cap)+'" title="'+esc(artist||variantLabel(slug))+(released?'':' — ยังไม่เข้าเกม')+'" '+
           'style="width:64px;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--line);cursor:pointer;padding:0;'+
-          'position:relative;background:#150d38;display:block'+(released?'':';opacity:.55')+'">'+
+          'position:relative;background:var(--surface-2);display:block'+(released?'':';opacity:.55')+'">'+
           '<img loading="lazy" decoding="async" src="'+esc(vart)+'" alt="" style="width:100%;height:100%;'+
           'object-fit:cover;display:block" onerror="this.style.visibility=\'hidden\'">'+
           (released?'':'<span style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.8);'+
-            'color:var(--gold);font-size:7.5px;text-align:center;padding:1.5px 0;line-height:1.3">ยังไม่เข้าเกม</span>')+
+            'color:#fff;font-size:9px;text-align:center;padding:1.5px 0;line-height:1.3">ยังไม่เข้าเกม</span>')+
           '</button>'+(artist?'<p class="tiny" style="text-align:center;margin-top:3px;color:var(--ink3);'+
             'white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="'+esc(artist)+'">'+esc(artist)+'</p>':'')+
           '</div>';
@@ -923,17 +1046,19 @@ function balanceBadge(c){
 function cardTile(c,opts){
   opts=opts||{};
   var own=col.has(c.id);
-  return '<button class="cg'+(own?' own':(opts.miss?' miss':''))+'" data-card="'+esc(c.id)+'" '+
-    (opts.act?'data-act="'+opts.act+'"':'')+'>'+
+  var h='<button class="cg'+(own?' own':((col.size||opts.own)?' un':'')+(opts.miss?' miss':''))+(opts.pick&&inDeck(c.id)?' indeck':'')+'" data-card="'+esc(c.id)+'" '+
+    'title="'+esc(c.n)+'" '+(opts.act?'data-act="'+opts.act+'" ':'')+
+    (opts.own?'aria-pressed="'+own+'"':opts.pick?'aria-pressed="'+inDeck(c.id)+'"':'')+'>'+
     '<div class="art">'+art(c)+
       (opts.role?'<span class="rl">'+esc(opts.role)+'</span>'
-        :(c.new?'<span class="rl" style="color:var(--gold);border-color:var(--gold)">NEW</span>':''))+
+        :(c.new?'<span class="rl">ใหม่</span>':''))+
       balanceBadge(c)+
     '</div>'+
     '<div class="nm"><span class="t">'+esc(c.n)+'</span>'+
-      '<span class="st"><b class="cp">'+c.c+'</b><b class="pp">'+c.p+'</b>'+
-      (own?'<span class="ok">✓</span>':'')+'</span></div>'+
+      '<span class="st"><b class="cp" title="ค่าใช้จ่าย">'+c.c+'</b><b class="pp" title="พลัง">'+c.p+'</b>'+
+      '<span class="ok" title="มีแล้ว">✓</span></span></div>'+
     '</button>';
+  return opts.info?'<div class="cgw">'+h+'<button class="cinfo" data-ui="card" data-v="'+esc(c.id)+'" aria-label="รายละเอียด '+esc(c.n)+'"><span>i</span></button></div>':h;
 }
 function locArt(l){
   if(!S.images) return '<span class="fb">'+esc(l.n)+'</span>';
@@ -1141,7 +1266,7 @@ function guideHTML(deck,a){
           (t.left>0?' <span class="tiny">เหลือพลังงาน '+t.left+'</span>':'')
         : '<b class="muted">ไม่มีการ์ดที่ลงได้พอดี — เก็บพลังงานหรือลงใบที่ถูกที่สุด</b>')+
       '<p class="small muted" style="margin-top:4px">'+esc(t.idea)+'</p>'+
-      (t.subs.length?'<p class="tiny" style="color:var(--gold);margin-top:4px">'+
+      (t.subs.length?'<p class="tiny" style="color:var(--warn);margin-top:4px">'+
         t.subs.map(function(x){return x.use
           ? 'คุณยังไม่มี '+esc(x.miss)+' → ใช้ '+esc(x.use)+' แทน'
           : 'คุณยังไม่มี '+esc(x.miss)+' — ข้ามขั้นนี้ไปได้';}).join(' · ')+'</p>':'')+
@@ -1158,11 +1283,11 @@ function guideHTML(deck,a){
         '<span class="tiny" style="color:var(--red)">ขาด: '+esc(x.miss.join(', '))+'</span></li>';}).join('')+'</ul>':'')+
    '</div>'+
    '<div class="card"><h3 class="mt" style="margin-top:0">Mulligan จากเด็คของคุณ</h3>'+
-    '<p class="small"><b style="color:var(--grn)">🟢 เก็บไว้</b><br>'+
+    '<p class="small"><b style="color:var(--grn)">เก็บไว้</b><br>'+
       (g.keep.length?g.keep.map(esc).join(' · '):'—')+'</p>'+
-    '<p class="small" style="margin-top:8px"><b style="color:var(--red)">🔴 ไม่ควรเก็บตั้งแต่ต้น</b><br>'+
+    '<p class="small" style="margin-top:8px"><b style="color:var(--red)">ไม่ควรเก็บตั้งแต่ต้น</b><br>'+
       (g.throw.length?g.throw.map(esc).join(' · '):'—')+'</p>'+
-    '<p class="small" style="margin-top:8px"><b style="color:var(--gold)">🟡 แล้วแต่คู่ต่อสู้</b><br>'+
+    '<p class="small" style="margin-top:8px"><b style="color:var(--warn)">แล้วแต่คู่ต่อสู้</b><br>'+
       (g.situ.length?g.situ.map(esc).join(' · '):'—')+'</p>'+
     '<h3 class="mt">ระวังการ์ดสวนเหล่านี้</h3><div class="kv">'+
       a.watch.map(function(n){return '<span class="tag">'+esc(n)+'</span>';}).join('')+'</div>'+
@@ -1324,7 +1449,22 @@ function verdictLabel(v){
 function verdictColor(v){return v>0?'var(--grn)':v<0?'var(--red)':'var(--ink3)';}
 
 /* ---------------- current deck state ---------------- */
-var cur = {name:'เด็คใหม่', arch:ARCH[0].id, ids:[], ownOnly:true};
+var cur = {name:'เด็คใหม่', arch:ARCH[0].id, ids:[], ownOnly:true, saved:null};
+/* เด็คที่ไม่มีสาย (เช่นเด็คเมตาบางเด็ค) ให้เดาสายจากการ์ด — ไม่งั้นหน้าสร้าง/วิเคราะห์เด็คพัง */
+function normCur(){ if(!archById[cur.arch]) cur.arch=cur.ids.length?guessArch(curCards()):ARCH[0].id; }
+/* ติดตามว่ามีการแก้ที่ยังไม่บันทึกไหม (ในหน่วยความจำเท่านั้น ไม่มี storage key ใหม่) */
+var cleanSig='';
+function deckSig(){ return cur.name+'|'+cur.ids.join(','); }
+function markClean(){ cleanSig=deckSig(); }
+markClean();
+function deckDirty(){ return cur.ids.length>0&&deckSig()!==cleanSig; }
+function okToReplaceDeck(){ return !deckDirty()||confirm('เด็ค “'+cur.name+'” ยังไม่ได้บันทึก เปิดเด็คอื่นทับเลยไหม?'); }
+window.addEventListener('beforeunload',function(e){ if(deckDirty()){ e.preventDefault(); e.returnValue=''; } });
+function paintDirty(){
+  var el=document.getElementById('dstate'); if(!el) return;
+  var dirty=deckDirty(); el.classList.toggle('dirty',dirty);
+  el.textContent=dirty?'มีการแก้ไขที่ยังไม่บันทึก':cur.saved!=null&&decks[cur.saved]?'บันทึกแล้ว':cur.ids.length?'ยังไม่ได้บันทึกเป็นเด็คของคุณ':'แตะการ์ดในช่องเลือกการ์ดเพื่อเริ่มจัดเด็ค';
+}
 function curCards(){return cur.ids.map(function(i){return byId[i];}).filter(Boolean);}
 function inDeck(id){return cur.ids.indexOf(id)>=0;}
 function toggleDeck(id){
@@ -1336,22 +1476,50 @@ function toggleDeck(id){
 }
 
 /* ---------------- routing ---------------- */
-var NAV=[
- ['dashboard','🏠','แดชบอร์ด'],['collection','🃏','การ์ดของฉัน'],['builder','🧩','สร้างเด็ค'],
- ['recommend','⭐','เด็คแนะนำ'],['advisor','🤖','ผู้ช่วยแนะนำ'],['analyze','📊','วิเคราะห์เด็ค'],['locations','🌌','Locations'],
- ['matchups','🎯','แมตช์อัพ'],['meta','🔥','เมตาปัจจุบัน'],['upcoming','📅','การ์ดที่กำลังจะมา'],['decklib','🗃','คลังเด็ค'],['shop','🛒','ร้านค้า'],['database','📚','ฐานข้อมูลการ์ด'],
- ['series','🗂','Series'],['variants','🖼','Variants'],['artists','🎨','Variant Artists'],['settings','⚙','ตั้งค่า']
+var ICON={
+ dashboard:'<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>',
+ builder:'<rect x="4" y="7" width="10" height="13" rx="2"/><path d="M8 4h9a3 3 0 0 1 3 3v9M9 11v5M6.5 13.5h5"/>',
+ collection:'<rect x="8.5" y="4" width="11" height="15" rx="2"/><path d="m5.5 7-1.7.7a1.5 1.5 0 0 0-.8 2L6.8 19"/>',
+ meta:'<path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/>',
+ advisor:'<path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12z"/><path d="M9 12h.01M12.5 12h.01M16 12h.01"/>',
+ recommend:'<path d="m12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5L12 16.3 7 19l1.1-5.5L4 9.7 9.6 9z"/>',
+ decklib:'<path d="M4 6h16v4H4zM5.5 10v9h13v-9M10 14h4"/>',
+ analyze:'<circle cx="12" cy="12" r="8"/><path d="M12 4v8l5.7 5.6"/>',
+ matchups:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+ locations:'<path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.3 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>',
+ database:'<ellipse cx="12" cy="6.5" rx="7" ry="2.5"/><path d="M5 6.5v11C5 19 8 20 12 20s7-1 7-2.5v-11M5 12c0 1.5 3 2.5 7 2.5s7-1 7-2.5"/>',
+ upcoming:'<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+ shop:'<path d="M6 8h12l1 12H5zM9 10V7a3 3 0 0 1 6 0v3"/>',
+ series:'<path d="m12 4 8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/>',
+ variants:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="m4 16 4.5-4.5 4 4 2.5-2.5 5 4.5"/><circle cx="15" cy="9.5" r="1.2"/>',
+ artists:'<path d="m14 5 5 5-9.5 9.5-5.5.5.5-5.5z"/><path d="m12 7 5 5"/>',
+ settings:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>', sync:'<path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/>',
+ filter:'<path d="M4 6h16M7 12h10M10 18h4"/>'
+};
+function icon(n){ return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(ICON[n]||'')+'</svg>'; }
+/* กลุ่มเมนู: [ชื่อกลุ่ม, [[route, ป้าย], …]] — ทุก route เดิมยังอยู่ครบ */
+var NAV_GROUPS=[
+ ['',[['dashboard','แดชบอร์ด'],['builder','สร้างเด็ค'],['collection','การ์ดของฉัน'],['meta','เมตาปัจจุบัน'],['advisor','ผู้ช่วยแนะนำ']]],
+ ['เด็ค',[['recommend','เด็คแนะนำ'],['decklib','คลังเด็ค'],['analyze','วิเคราะห์เด็ค'],['matchups','แมตช์อัพ']]],
+ ['ข้อมูลเกม',[['database','ฐานข้อมูลการ์ด'],['upcoming','การ์ดที่กำลังจะมา'],['locations','Locations'],['shop','ร้านค้า'],['series','Series'],['variants','Variants'],['artists','Variant Artists']]],
+ ['ระบบ',[['settings','ตั้งค่า']]]
 ];
+var BNAV=[['dashboard','หน้าแรก'],['builder','สร้างเด็ค'],['collection','การ์ด'],['meta','เมตา'],['advisor','ผู้ช่วย']];
 var route='dashboard';
 var patchAvailable=0; /* จำนวน patch ใหม่ที่รอติดตั้ง เช็คตอน boot แบบเงียบๆ (auto-apply เฉพาะเปิดครั้งแรก ดู isFirstRunOnBaseline) */
 function paintNav(){
-  $('#nav').innerHTML=NAV.map(function(n){
+  function btn(n){
     var dot=(n[0]==='settings'&&patchAvailable>0)?'<span class="navdot" title="มี patch ใหม่ '+patchAvailable+' รายการ"></span>':'';
-    return '<button data-go="'+n[0]+'"'+(route===n[0]?' aria-current="page"':'')+'><i>'+n[1]+'</i>'+n[2]+dot+'</button>';
-  }).join('');
+    return '<button data-go="'+n[0]+'"'+(route===n[0]?' aria-current="page"':'')+'>'+icon(n[0])+'<span>'+n[1]+'</span>'+dot+'</button>';
+  }
+  var top=$('#nav').scrollTop;
+  $('#nav').innerHTML=NAV_GROUPS.map(function(g){ return (g[0]?'<p class="navg">'+g[0]+'</p>':'')+g[1].map(btn).join(''); }).join('');
+  $('#nav').scrollTop=top;
+  $('#bnav').innerHTML=BNAV.map(btn).join('');
 }
 /* เปิด/ปิดเมนูข้าง (มือถือ) — ซิงก์ชั้นมืด #sbscrim ผ่าน class sbopen บน body */
-function setSb(open){ $('#sb').classList.toggle('on',open); document.body.classList.toggle('sbopen',open); }
+function setSb(open){ $('#sb').classList.toggle('on',open); $('#burger').setAttribute('aria-expanded',open?'true':'false'); document.body.classList.toggle('sbopen',open); }
 function go(r){ route=r; paintNav(); render(); setSb(false);
   try{window.scrollTo(0,0);}catch(err){} $('#view').focus(); }
 function paintOwn(){
@@ -1363,11 +1531,11 @@ function paintOwn(){
   if(sb){
     if(lastSyncedAt){
       sb.classList.add('synced');
-      sb.innerHTML='✓ Synced <span class="syncx" data-unsync="1" title="ยกเลิกการซิงค์">✕</span>';
+      sb.innerHTML='ซิงค์แล้ว <span class="syncx" data-unsync="1" title="ยกเลิกการซิงค์">✕</span>';
       sb.title='ซิงค์ล่าสุด: '+fmtLocalDateTime(lastSyncedAt)+' — กดที่ตัวปุ่มเพื่อซิงค์ใหม่ กด ✕ เพื่อยกเลิกการซิงค์';
     } else {
       sb.classList.remove('synced');
-      sb.innerHTML='🔄 Sync your collection';
+      sb.innerHTML=icon('sync')+'ซิงค์คอลเลกชัน';
       sb.title='ซิงค์คอลเลกชันจากไฟล์ CollectionState.json ที่เกมสร้างไว้ในเครื่องคุณเอง — อ่านในเบราว์เซอร์ล้วนๆ ไม่อัปโหลดไฟล์ไปไหนทั้งนั้น (เลือกไฟล์แค่ครั้งแรก ครั้งถัดไปกดแล้วซิงค์ได้เลย)';
     }
   }
@@ -1376,41 +1544,59 @@ function paintOwn(){
 /* ---------------- views ---------------- */
 var V={};
 
+/* เด็คเมตาของสัปดาห์ล่าสุด: id ขึ้นต้น ff<N>- โดย N มากที่สุด (ชุดเก่าถูกเปลี่ยนเป็น arch-*) */
+function liveMeta(){
+  var mx=-1; META.forEach(function(d){var m=/^ff(\d+)-/.exec(d.id); if(m) mx=Math.max(mx,+m[1]);});
+  var live=META.filter(function(d){return d.id.indexOf('ff'+mx+'-')===0;});
+  return live.length?live:META;
+}
+function deckCards(names){ return names.map(function(n){return byName[n.toLowerCase()];}).filter(Boolean); }
+function ownedOf(names){ return deckCards(names).filter(function(c){return col.has(c.id);}).length; }
+/* ข้อสังเกตที่คำนวณจากข้อมูลจริงในแอป — ไม่ใช่ AI และไม่มีข้อมูลก็ไม่แสดง */
+function insights(sp){
+  var out=[], near=sp.incomplete[0], up=upcomingItems().filter(function(x){return x.date&&daysUntil(x.date)>=0;})[0];
+  var live=liveMeta().filter(function(d){return d.cards.length===12;}).map(function(d){return {d:d,n:ownedOf(d.cards)};}).sort(function(a,b){return b.n-a.n;})[0];
+  if(col.size&&live) out.push({i:'meta',t:'เด็คเมตาที่คุณใกล้ที่สุด: '+live.d.name,s:'มีการ์ดแล้ว '+live.n+'/12 ใบ',a:'data-loadmeta="'+esc(live.d.id)+'"'});
+  if(col.size&&near) out.push({i:'recommend',t:'อีก '+(12-near.deck.length)+' ใบจะได้สาย '+near.a.nameTh,s:near.miss.length?'ควรหาก่อน: '+near.miss.slice(0,2).map(function(c){return c.n;}).join(', '):'ดูการ์ดที่ขาด',a:'data-arch="'+esc(near.a.id)+'"'});
+  if(up) out.push({i:'upcoming',t:up.name,s:'การ์ดใหม่ '+(daysUntil(up.date)===0?'ปล่อยวันนี้':countdownText(daysUntil(up.date)))+' · '+((UP_SRC[up.src]||{}).label||'ไม่ทราบแหล่ง'),a:'data-go="upcoming"'});
+  return out;
+}
 V.dashboard=function(){
-  var sp=recommendSplit();
-  var top=sp.ready.slice(0,3);
-  return highlightBar()+'<h1 class="vt">แดชบอร์ด</h1>'+
-  '<p class="vsub">เครื่องมือจัดเด็ค Marvel SNAP ที่ทำงานจากการ์ดที่คุณมีจริง ข้อมูลการ์ด Location และเมตาดึงจากแหล่งสาธารณะ ณ '+esc(P.metaDate)+'</p>'+
-  notice()+'<div class="tiles stagger" style="margin-top:14px">'+
-    '<div class="tile"'+staggerIdx(0)+'><div class="k">การ์ดที่มี</div><div class="v"><span class="statnum" data-to="'+col.size+'">0</span> <small>/ '+CARDS.length+'</small></div></div>'+
-    '<div class="tile"'+staggerIdx(1)+'><div class="k">เด็คที่บันทึกไว้</div><div class="v"><span class="statnum" data-to="'+decks.length+'">0</span></div></div>'+
-    '<div class="tile"'+staggerIdx(2)+'><div class="k">Archetype ที่เล่นได้</div><div class="v">'+
-      '<span class="statnum" data-to="'+sp.ready.length+'">0</span> <small>/ '+ARCH.length+'</small></div></div>'+
-    '<div class="tile"'+staggerIdx(3)+'><div class="k">Locations</div><div class="v"><span class="statnum" data-to="'+LOCS.length+'">0</span></div></div>'+
+  var sp=recommendSplit(), top=sp.ready.slice(0,3), live=liveMeta(), f=live[0];
+  var fc=f?deckCards(f.cards):[], fan=fc.slice().sort(function(a,b){return b.c-a.c;}).slice(0,3);
+  var p=CARDS.length?Math.round(col.size/CARDS.length*100):0, ins=insights(sp), recent=decks.map(function(d,i){return {d:d,i:i};}).slice(-3).reverse();
+  return highlightBar()+
+  '<section class="hero"><div><h1>จัดเด็คจากการ์ดที่คุณมีจริง</h1>'+
+    '<p>'+(col.size?'มีสายที่จัดครบ 12 ใบได้ '+sp.ready.length+' จาก '+ARCH.length+' สาย':'เริ่มจากบอกว่าคุณมีการ์ดใบไหน แล้วระบบจะแนะนำเด็คที่เล่นได้ทันที')+'</p>'+
+    '<div class="btnrow">'+(col.size?'<button class="btn pri" data-go="builder">สร้างเด็ค</button><button class="btn" data-go="recommend">ดูเด็คแนะนำ</button>'
+      :'<button class="btn pri" data-go="collection">เลือกการ์ดที่มี</button><button class="btn" data-go="settings">นำเข้าคอลเลกชัน</button>')+'</div></div>'+
+    '<div class="fan">'+fan.map(function(c){return cardTile(c,{});}).join('')+'</div></section>'+
+  '<div class="grid g2">'+
+   '<section class="card"><div class="bh"><h2>คอลเลกชัน</h2><button class="link" data-go="collection">ดูทั้งหมด</button></div>'+
+    '<div class="stats"><div><div class="k">การ์ดที่มี</div><div class="v"><span class="statnum" data-to="'+col.size+'">0</span> <small>/ '+CARDS.length+'</small></div></div>'+
+     '<div><div class="k">ยังไม่มี</div><div class="v"><span class="statnum" data-to="'+(CARDS.length-col.size)+'">0</span></div></div>'+
+     '<div><div class="k">เด็คที่บันทึก</div><div class="v"><span class="statnum" data-to="'+decks.length+'">0</span></div></div></div>'+
+    '<div style="display:flex;align-items:center;gap:12px;margin-top:18px"><span class="bar" style="flex:1" role="img" aria-label="สะสมแล้ว '+p+'%"><i style="width:'+p+'%"></i></span><b class="small">'+p+'%</b></div>'+
+    '<div style="margin-top:22px">'+['Series 3','Series 4','Series 5'].map(function(x){var l=CARDS.filter(function(c){return c.s===x;}); if(!l.length) return '';
+      return bar(x,l.filter(function(c){return col.has(c.id);}).length/l.length*100);}).join('')+'</div></section>'+
+   (ins.length?'<section class="card"><div class="bh" style="margin-bottom:4px"><h2>น่าทำต่อ</h2><span class="tiny">คำนวณจากคอลเลกชันของคุณ</span></div><div class="ins">'+ins.map(function(x){
+     return '<button '+x.a+'><span class="ib">'+icon(x.i)+'</span><span style="min-width:0"><b class="small">'+esc(x.t)+'</b><br><span class="tiny">'+esc(x.s)+'</span></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true">'+ICON.chev+'</svg></button>';}).join('')+'</div></section>':'')+
   '</div>'+
-  '<div class="btnrow" style="margin-top:16px">'+
-    '<button class="btn pri" data-go="collection">เพิ่มการ์ดที่มี</button>'+
-    '<button class="btn" data-go="recommend">ดูเด็คแนะนำ</button>'+
-    '<button class="btn" data-go="builder">สร้างเด็คเอง</button>'+
-    '<button class="btn" data-go="meta">ดูเมตา</button>'+
-  '</div>'+
-  '<h2 class="st">เมตาสัปดาห์นี้</h2>'+
-  '<p class="tiny muted" style="margin-top:-6px">ข้อมูล Tier list นี้เป็นสแนปช็อต ณ '+esc(P.metaDate)+' อาจเก่ากว่า patch ค่าพลังการ์ดล่าสุด ('+esc(P.ota)+')</p>'+
-  '<div class="grid g3 stagger">'+
-    META.slice(0,3).map(metaMini).join('')+'</div>'+
-  (col.size===0?'<div class="card" style="margin-top:18px"><h3 class="mt">เริ่มตรงนี้</h3>'+
-    '<p class="small muted">ระบบยังไม่รู้ว่าคุณมีการ์ดใบไหน ไปที่ <b>การ์ดของฉัน</b> แล้วกดเลือกการ์ดที่ปลดล็อกแล้ว '+
-    'หรือกด “เลือกทั้งหมด” ถ้าอยากลองดูภาพรวมก่อน จากนั้นกลับมาที่ <b>เด็คแนะนำ</b></p></div>' :
-   top.length?'<h2 class="st">เด็คที่เหมาะกับคุณที่สุด</h2><div class="grid g3 stagger">'+
-    top.map(function(r,i){return recCard(r,true,i);}).join('')+'</div>'
-   :'<div class="card" style="margin-top:18px"><h3 class="mt">ยังไม่มีเด็คที่จัดครบ 12 ใบ</h3>'+
-    '<p class="small muted">คุณยังไม่มีการ์ดพอสำหรับสายไหนแบบครบ ๆ เลย ไปที่ <b>เด็คแนะนำ</b> เพื่อดูว่าใกล้จะได้สายไหนบ้าง และควรหาการ์ดอะไรเพิ่ม</p></div>')+
-  '<div class="card" style="margin-top:20px"><h3 class="mt">แหล่งข้อมูล</h3>'+
-   '<p class="small muted">Patch '+esc(P.version)+' · '+esc(P.ota)+' · ซีซั่น '+esc(P.season)+'</p>'+
+  (f?'<div class="sech"><h2>เด็คเด่นสัปดาห์นี้</h2><button class="link" data-go="meta">ดูเมตาทั้งหมด</button></div>'+
+   '<section class="card feat"><div><span class="badge">'+esc(f.tier)+'</span><h3 class="dlgt" style="margin:8px 0 2px">'+esc(f.name)+'</h3>'+
+    '<p class="tiny">'+esc(statLine(f))+' · คุณมี '+ownedOf(f.cards)+'/12 ใบ</p><p class="small muted" style="margin:10px 0 16px">'+esc(f.note)+'</p>'+
+    '<div class="btnrow"><button class="btn sm pri" data-loadmeta="'+esc(f.id)+'">เปิดในตัวสร้างเด็ค</button><button class="btn sm" data-exportmeta="'+esc(f.id)+'">โค้ดลงเกม</button></div></div>'+
+    '<div class="deckart">'+fc.map(function(c){return cardTile(c,{});}).join('')+'</div></section>'+
+   '<p class="tiny" style="margin-top:8px">อ้างอิง Tier list ณ '+esc(P.metaDate)+'</p>':'')+
+  (recent.length?'<div class="sech"><h2>เด็คที่บันทึกล่าสุด</h2><button class="link" data-go="builder">ไปหน้าสร้างเด็ค</button></div><div class="grid g3">'+recent.map(function(x){return savedDeckCard(x.d,x.i);}).join('')+'</div>':'')+
+  (top.length?'<div class="sech"><h2>เด็คที่เหมาะกับคุณที่สุด</h2><button class="link" data-go="recommend">ดูทั้งหมด</button></div><div class="grid g3">'+top.map(function(r){return recCard(r,true);}).join('')+'</div>'
+   :col.size?'<div class="empty" style="margin-top:28px"><b>ยังไม่มีเด็คที่จัดครบ 12 ใบ</b>ไปที่เด็คแนะนำเพื่อดูว่าใกล้จะได้สายไหน และควรหาการ์ดอะไรเพิ่ม</div>':'')+
+  '<div style="margin-top:32px">'+notice()+'</div>'+
+  '<details class="card" style="margin-top:12px"><summary><b>แหล่งข้อมูล</b></summary>'+
+   '<p class="small muted" style="margin-top:10px">Patch '+esc(P.version)+' · '+esc(P.ota)+' · ซีซั่น '+esc(P.season)+'</p>'+
    '<ul class="list small" style="margin-top:8px">'+P.sources.map(function(s){
-     return '<li><a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>';}).join('')+'</ul>'+
-   '<p class="tiny" style="margin-top:10px">โปรเจกต์แฟนเมด ไม่มีส่วนเกี่ยวข้องกับ Marvel, Second Dinner หรือ Nuverse · '+
-   'รูปภาพการ์ดโหลดจากเซิร์ฟเวอร์ต้นทาง ถ้าออฟไลน์จะแสดงชื่อการ์ดแทน</p></div>';
+     return '<li><a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>';}).join('')+'</ul></details>'+
+   '<p class="tiny" style="margin-top:20px">โปรเจกต์แฟนเมด ไม่มีส่วนเกี่ยวข้องกับ Marvel, Second Dinner หรือ Nuverse · รูปการ์ดโหลดจากเซิร์ฟเวอร์ต้นทาง ถ้าออฟไลน์จะแสดงชื่อการ์ดแทน</p>';
 };
 function statLine(d){var a=[];if(d.cube!=null)a.push(d.cube.toFixed(2)+' Cube');if(d.wr!=null)a.push(d.wr+'% WR');if(d.games!=null)a.push(d.games+' เกม');return a.length?a.join(' · '):'ยังไม่มีสถิติที่ยืนยันได้';}
 function metaMini(d,i){
@@ -1445,51 +1631,71 @@ function recCardMissing(r){
       m.map(function(c){return esc(c.n);}).join(' · ')+(r.miss.length>m.length?' …':'')+'</p>':'')+
     '</button>';
 }
-function notice(){return P.notice?'<div class="card" style="border-color:var(--gold);background:rgba(255,201,74,.07)">'+'<h3 class="mt" style="margin-top:0;color:var(--gold)">ซีซั่นใหม่: '+esc(P.season)+'</h3>'+'<p class="small">'+esc(P.notice)+'</p>'+(P.keyword?'<p class="small" style="margin-top:8px"><b>คีย์เวิร์ดใหม่ — </b>'+esc(P.keyword)+'</p>':'')+'</div>':'';}
+function notice(){return P.notice?'<details class="card soft"><summary><b>ซีซั่น '+esc(P.season)+'</b> <span class="tiny">— สรุปเมตาและคีย์เวิร์ดใหม่</span></summary>'+
+  '<p class="small" style="margin-top:10px">'+esc(P.notice)+'</p>'+(P.keyword?'<p class="small" style="margin-top:8px"><b>คีย์เวิร์ดใหม่ — </b>'+esc(P.keyword)+'</p>':'')+'</details>':'';}
 function bar(label,v){
   return '<div class="brow"><span class="lb">'+esc(label)+'</span>'+
     '<span class="bar"><i style="width:'+pct(v)+'%"></i></span><span class="vl">'+pct(v)+'%</span></div>';
 }
 
 /* ---------- collection ---------- */
-var colF={q:'',cost:'',series:'',arch:'',tag:'',own:'',sort:'cost'};
+var colF={q:'',cost:'',power:'',series:'',arch:'',tag:'',own:'',sort:'cost'};
+function colStatsHTML(){
+  var p=CARDS.length?Math.round(col.size/CARDS.length*100):0;
+  return '<div class="stats"><div><div class="k">มีแล้ว</div><div class="v">'+col.size+' <small>/ '+CARDS.length+'</small></div></div>'+
+   '<div><div class="k">ยังไม่มี</div><div class="v">'+(CARDS.length-col.size)+'</div></div>'+
+   '<div><div class="k">สะสมแล้ว</div><div class="v">'+p+'%</div></div></div>'+
+   '<span class="bar" style="margin-top:14px"><i style="width:'+p+'%"></i></span>';
+}
+function paintColStats(){ var b=document.getElementById('colstats'); if(b) b.innerHTML=colStatsHTML(); }
 V.collection=function(){
   return '<h1 class="vt">การ์ดของฉัน</h1>'+
-  '<p class="vsub">กดที่การ์ดเพื่อสลับสถานะ “มีแล้ว / ยังไม่มี” ระบบจะจำไว้ในเบราว์เซอร์นี้ และใช้คำนวณเด็คแนะนำให้คุณ</p>'+
+  '<p class="vsub">แตะการ์ดเพื่อสลับ “มีแล้ว / ยังไม่มี” แตะ i เพื่อดูรายละเอียด</p>'+
+  '<div class="card" id="colstats" style="margin-bottom:16px">'+colStatsHTML()+'</div>'+
   filterBar(true)+
-  '<div class="btnrow" style="margin:0 0 14px">'+
+  '<div class="btnrow" style="margin:0 0 16px">'+
     '<button class="btn sm" data-all="1">เลือกทั้งหมดที่เห็น</button>'+
     '<button class="btn sm" data-none="1">เอาออกทั้งหมดที่เห็น</button>'+
     '<button class="btn sm" data-go="settings">นำเข้า / ส่งออก</button>'+
   '</div>'+
   '<div id="cards"></div>';
 };
-function filterBar(withOwn){
+var fOpen=false;
+var POWER_R=[['0-2','พลัง 0–2'],['3-5','พลัง 3–5'],['6-9','พลัง 6–9'],['10-99','พลัง 10+']];
+function filterCount(){ return ['cost','power','series','arch','tag','own'].filter(function(k){return colF[k]!=='';}).length; }
+function filterBar(withOwn,compact){
   var series=['Starter Card','Series 1','Series 2','Series 3','Series 4','Series 5','Recruit Season','Collection Level 1-14','ไม่ระบุ'];
-  return '<div class="filters">'+
-   '<input type="search" id="fq" placeholder="ค้นหาชื่อการ์ดหรือความสามารถ…" value="'+esc(colF.q)+'" style="min-width:230px;flex:1;max-width:340px">'+
-   '<select id="fcost"><option value="">ทุกค่าใช้จ่าย</option>'+[0,1,2,3,4,5,6].map(function(c){
-     return '<option value="'+c+'"'+(colF.cost==c?' selected':'')+'>ค่า '+c+(c===6?'+':'')+'</option>';}).join('')+'</select>'+
-   '<select id="fseries"><option value="">ทุก Series</option>'+series.map(function(s){
-     return '<option value="'+esc(s)+'"'+(colF.series===s?' selected':'')+'>'+esc(s)+'</option>';}).join('')+'</select>'+
-   '<select id="farch"><option value="">ทุก Archetype</option>'+ARCH.map(function(a){
-     return '<option value="'+a.id+'"'+(colF.arch===a.id?' selected':'')+'>'+esc(a.nameTh)+'</option>';}).join('')+'</select>'+
-   '<select id="ftag"><option value="">ทุกกลไก</option>'+Object.keys(TAGTH).map(function(t){
-     return '<option value="'+t+'"'+(colF.tag===t?' selected':'')+'>'+esc(TAGTH[t])+'</option>';}).join('')+'</select>'+
-   (withOwn?'<select id="fown"><option value="">มี + ไม่มี</option>'+
-     '<option value="y"'+(colF.own==='y'?' selected':'')+'>เฉพาะที่มีแล้ว</option>'+
-     '<option value="n"'+(colF.own==='n'?' selected':'')+'>เฉพาะที่ยังไม่มี</option></select>':'')+
-   '<select id="fsort"><option value="cost"'+(colF.sort==='cost'?' selected':'')+'>เรียงตามค่าใช้จ่าย</option>'+
-     '<option value="power"'+(colF.sort==='power'?' selected':'')+'>เรียงตามพลัง</option>'+
-     '<option value="name"'+(colF.sort==='name'?' selected':'')+'>เรียงตามชื่อ</option>'+
-     '<option value="meta"'+(colF.sort==='meta'?' selected':'')+'>เรียงตามความนิยมในเมตา</option></select>'+
-  '</div>';
+  function sel(id,label,all,opts){
+    var v=String(colF[id.slice(1)]);
+    return '<select id="'+id+'" aria-label="'+label+'">'+(all?'<option value="">'+all+'</option>':'')+opts.map(function(o){
+      return '<option value="'+esc(o[0])+'"'+(v===String(o[0])?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>';
+  }
+  var n=filterCount();
+  return '<div class="fbar'+(compact?' compact':'')+(fOpen?' open':'')+'"><div class="frow">'+
+   '<input type="search" id="fq" aria-label="ค้นหาการ์ด" placeholder="'+(compact?'ค้นหาการ์ด':'ค้นหาชื่อหรือความสามารถ')+'" value="'+esc(colF.q)+'">'+
+   '<button class="btn ftog" data-ui="ftoggle" aria-expanded="'+fOpen+'">'+icon('filter')+'ตัวกรอง<span class="fcount" id="fcount"'+(n?'':' hidden')+'>'+n+'</span></button></div>'+
+   '<div class="fpanel">'+
+   sel('fcost','ค่าใช้จ่าย','ทุกค่าใช้จ่าย',[0,1,2,3,4,5,6].map(function(c){return [c,'ค่า '+c+(c===6?'+':'')];}))+
+   sel('fpower','พลัง','ทุกพลัง',POWER_R)+
+   sel('fseries','Series','ทุก Series',series.map(function(x){return [x,x];}))+
+   sel('farch','Archetype','ทุก Archetype',ARCH.map(function(a){return [a.id,a.nameTh];}))+
+   sel('ftag','กลไก','ทุกกลไก',Object.keys(TAGTH).map(function(t){return [t,TAGTH[t]];}))+
+   (withOwn?sel('fown','การครอบครอง','มี + ไม่มี',[['y','เฉพาะที่มีแล้ว'],['n','เฉพาะที่ยังไม่มี']]):'')+
+   sel('fsort','เรียงลำดับ','',[['cost','เรียงตามค่าใช้จ่าย'],['power','เรียงตามพลัง'],['name','เรียงตามชื่อ'],['meta','เรียงตามความนิยมในเมตา']])+
+   '<button class="btn" data-ui="fclear">ล้างตัวกรอง</button></div></div>';
+}
+/* ตัวเลือกของการ์ดในตาราง #cards ตามหน้าที่เปิดอยู่ */
+function cardOpts(){ return route==='builder'?{act:'deck',pick:1,info:1}:route==='collection'?{own:1,info:1}:{}; }
+function repaintCards(){
+  var n=filterCount(), b=document.getElementById('fcount'); if(b){ b.textContent=n; b.hidden=!n; }
+  renderCards(filtered(),cardOpts());
 }
 function filtered(){
   var q=colF.q.trim().toLowerCase();
   var out=CARDS.filter(function(c){
     if(q && c.n.toLowerCase().indexOf(q)<0 && (c.a||'').toLowerCase().indexOf(q)<0) return false;
     if(colF.cost!==''){ var cc=+colF.cost; if(cc===6? c.c<6 : c.c!==cc) return false; }
+    if(colF.power){ var pr=colF.power.split('-'); if(c.p<+pr[0]||c.p>+pr[1]) return false; }
     if(colF.series && c.s!==colF.series) return false;
     if(colF.arch && !(c.arch||[]).some(function(p){return p[0]===colF.arch;})) return false;
     if(colF.tag && (c.t||[]).indexOf(colF.tag)<0) return false;
@@ -1513,7 +1719,7 @@ function renderCards(list,opts){
   lazy.list=list; lazy.i=0; lazy.opts=opts||{};
   box.innerHTML='<p class="tiny mono" style="margin-bottom:10px">แสดง '+list.length+' ใบ</p>'+
     '<div class="cgrid" id="cgrid"></div><div id="sentinel" style="height:1px"></div>';
-  if(!list.length) box.innerHTML='<div class="empty"><b>ไม่พบการ์ดที่ตรงกับตัวกรอง</b>ลองล้างคำค้นหรือเปลี่ยนตัวกรองดู</div>';
+  if(!list.length) box.innerHTML='<div class="empty"><b>ไม่พบการ์ดที่ตรงกับตัวกรอง</b>ลองล้างคำค้นหรือเปลี่ยนตัวกรองดู<div class="btnrow" style="justify-content:center;margin-top:14px"><button class="btn" data-ui="fclear">ล้างตัวกรอง</button></div></div>';
   more();
   if(lazy.obs) lazy.obs.disconnect();
   var sen=document.getElementById('sentinel');
@@ -1530,51 +1736,81 @@ function more(){
 }
 
 /* ---------- builder ---------- */
+var bTab='pick'; /* แท็บบนมือถือ: pick | deck | stat */
+function builderTabsHTML(){
+  return [['pick','เลือกการ์ด'],['deck','เด็ค '+cur.ids.length+'/12'],['stat','วิเคราะห์']].map(function(t){
+    return '<button role="tab" data-ui="btab" data-v="'+t[0]+'" aria-selected="'+(bTab===t[0])+'">'+t[1]+'</button>';}).join('');
+}
+function builderDeckHTML(){
+  var cc=curCards(), a=archById[cur.arch], slots='', sv=cur.saved!=null&&decks[cur.saved];
+  for(var i=cc.length;i<12;i++) slots+='<div class="slot" aria-hidden="true">'+(i+1)+'</div>';
+  return '<div class="bh"><h2>เด็คปัจจุบัน</h2><span class="dnum">'+cc.length+' <small>/ 12 ใบ</small></span></div>'+
+  '<div class="dfields"><input type="text" id="dname" aria-label="ชื่อเด็ค" value="'+esc(cur.name)+'" placeholder="ชื่อเด็ค">'+
+   '<select id="darch" aria-label="แนวทางเด็ค"><option value="_auto">แนะนำอัตโนมัติจากการ์ดที่ฉันมี</option>'+ARCH.map(function(x){
+      return '<option value="'+x.id+'"'+(cur.arch===x.id?' selected':'')+'>'+esc(x.nameTh)+'</option>';}).join('')+'</select></div>'+
+  '<div class="slots'+(S.images?' pics':'')+'">'+cc.map(function(c){return cardTile(c,{role:roleOf(c,a),act:'deck',info:1});}).join('')+slots+'</div>'+
+  '<p class="tiny" id="dstate" role="status" style="margin-bottom:12px"></p>'+
+  '<div class="btnrow">'+
+   (sv?'<button class="btn pri" data-ui="updatedeck">บันทึกการแก้ไข</button><button class="btn" data-savedeck="1">บันทึกเป็นเด็คใหม่</button>'
+      :'<button class="btn pri" data-savedeck="1">บันทึกเด็ค</button>')+
+   '<button class="btn" data-export="1">โค้ดลงเกม</button>'+
+   '<button class="btn" data-copy="1">คัดลอกรายชื่อ</button>'+
+   '<button class="btn dgr" data-cleardeck="1">ล้างเด็ค</button></div>'+
+  '<div class="card soft" style="margin-top:16px;padding:14px 16px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">'+
+   '<label class="small" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:40px"><input type="checkbox" id="ownonly"'+(cur.ownOnly?' checked':'')+'>ใช้เฉพาะการ์ดที่มี</label>'+
+   '<button class="btn sm" data-auto="1">จัดให้อัตโนมัติ</button></div></div>';
+}
+function builderStatHTML(){
+  var cc=curCards();
+  if(!cc.length) return '<div class="bh"><h2>วิเคราะห์</h2></div><p class="small muted">เพิ่มการ์ดอย่างน้อย 1 ใบ แล้วเส้นโค้งพลังงานกับคะแนนจะขึ้นที่นี่</p>';
+  var a=archById[cur.arch], an=analyzeDeck(cc,cur.arch), tg={}, miss=cc.length-an.owned;
+  cc.forEach(function(c){(c.t||[]).forEach(function(t){tg[t]=(tg[t]||0)+1;});});
+  var tags=Object.keys(tg).sort(function(x,y){return tg[y]-tg[x];}).slice(0,6);
+  return '<div class="bh"><h2>วิเคราะห์</h2><span class="dnum">'+an.overall+' <small>/ 10</small></span></div>'+
+   '<div class="stats" style="grid-template-columns:1fr 1fr;gap:12px"><div><div class="k">ค่าเฉลี่ย</div><div class="v" style="font-size:20px">'+(cc.reduce(function(s,c){return s+c.c;},0)/cc.length).toFixed(1)+'</div></div>'+
+   '<div><div class="k">พลังรวม</div><div class="v" style="font-size:20px">'+cc.reduce(function(s,c){return s+c.p;},0)+'</div></div></div>'+
+   '<h3 class="mt">เส้นโค้งพลังงาน</h3>'+curveHTML(an.curve)+curveAdvice(an.curve)+
+   '<h3 class="mt">คะแนนประเมิน</h3>'+bar('พลังเด็ค',an.power)+bar('ความเสถียร',an.consistency)+bar('Synergy',an.synergy)+bar('ความยืดหยุ่น',an.flexibility)+bar('เมตา',an.meta)+
+   (tags.length?'<h3 class="mt">กลไกในเด็ค</h3><div class="tags" style="margin-top:0">'+tags.map(function(t){return '<span class="tag">'+esc(TAGTH[t]||t)+' '+tg[t]+'</span>';}).join('')+'</div>':'')+
+   '<h3 class="mt">จุดอ่อนของสาย '+esc(a.nameTh)+'</h3><p class="small muted">'+esc(a.weak)+'</p>'+
+   (miss?'<div class="note warn" style="margin-top:12px">ยังไม่มีการ์ดในเด็คนี้ '+miss+' ใบ <button class="link" style="padding:0" data-go="analyze">ดูตัวแทน</button></div>':'')+
+   '<p class="tiny" style="margin-top:14px">คะแนนเป็นค่าประเมินจากสูตรของแอป ไม่ใช่อัตราชนะจริง</p>';
+}
+function builderGuideHTML(){ var cc=curCards(); return cc.length?'<h2 class="st">วิธีเล่นเด็คนี้</h2>'+guideHTML(cc,archById[cur.arch]):''; }
 V.builder=function(){
-  var cc=curCards(), an=analyzeDeck(cc,cur.arch);
-  return '<h1 class="vt">สร้างเด็ค</h1>'+
-  '<p class="vsub">เด็คหนึ่งชุดมี 12 ใบ กดการ์ดด้านล่างเพื่อเพิ่มหรือเอาออก ระบบจะวิเคราะห์ให้ทันทีทุกครั้งที่คุณเปลี่ยน</p>'+
-  '<div class="card"><div class="filters" style="margin:0">'+
-    '<input type="text" id="dname" value="'+esc(cur.name)+'" placeholder="ชื่อเด็ค" style="min-width:180px">'+
-    '<select id="darch"><option value="_auto">✨ แนะนำอัตโนมัติจากการ์ดที่ฉันมี</option>'+ARCH.map(function(a){
-      return '<option value="'+a.id+'"'+(cur.arch===a.id?' selected':'')+'>'+esc(a.nameTh)+'</option>';}).join('')+'</select>'+
-    '<span class="pill">'+cc.length+' / 12 ใบ</span>'+
-    '<label class="chip" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">'+
-      '<input type="checkbox" id="ownonly"'+(cur.ownOnly?' checked':'')+' style="accent-color:var(--gold)">'+
-      'เฉพาะการ์ดที่มี</label>'+
-    '<button class="btn sm" data-auto="1">จัดให้อัตโนมัติ</button>'+
-    '<button class="btn sm pri" data-savedeck="1">บันทึกเด็ค</button>'+
-    '<button class="btn sm pri" data-export="1">📋 โค้ดลงเกม</button>'+
-    '<button class="btn sm" data-copy="1">คัดลอกรายชื่อ</button>'+
-    '<button class="btn sm dgr" data-cleardeck="1">ล้างเด็ค</button>'+
-  '</div></div>'+
-  '<h2 class="st">เด็คปัจจุบัน</h2>'+
-  (cc.length? '<div class="deck12">'+cc.map(function(c){
-      return cardTile(c,{role:roleOf(c,archById[cur.arch]),act:'deck'});}).join('')+'</div>'
-    :'<div class="empty"><b>ยังไม่มีการ์ดในเด็ค</b>กด “จัดให้อัตโนมัติ” เพื่อให้ระบบเลือกจากการ์ดที่คุณมี หรือเลือกเองจากด้านล่าง</div>')+
-  (cc.length?'<div class="grid g2" style="margin-top:16px">'+
-     '<div class="card"><h3 class="mt">คะแนนรวม '+an.overall+'/10</h3>'+
-       bar('พลังเด็ค',an.power)+bar('ความเสถียร',an.consistency)+bar('Synergy',an.synergy)+
-       bar('ความยืดหยุ่น',an.flexibility)+bar('เมตา',an.meta)+'</div>'+
-     '<div class="card"><h3 class="mt">เส้นโค้งพลังงาน</h3>'+curveHTML(an.curve)+'</div></div>'+
-   '<h2 class="st">วิธีเล่นเด็คนี้</h2>'+guideHTML(cc,archById[cur.arch]):'')+
-  savedDecksHTML()+
-  '<h2 class="st">เลือกการ์ด</h2>'+filterBar(true)+'<div id="cards"></div>';
+  return '<h1 class="vt">สร้างเด็ค</h1><p class="vsub">แตะการ์ดเพื่อเพิ่มหรือเอาออก แตะ i เพื่อดูรายละเอียด</p>'+
+  '<div class="bwrap" data-tab="'+bTab+'"><div class="btabs" id="btabs" role="tablist" aria-label="ส่วนของหน้าสร้างเด็ค">'+builderTabsHTML()+'</div>'+
+  '<div class="bgrid"><section class="bcol b-pick" aria-label="เลือกการ์ด"><h2>เลือกการ์ด</h2>'+filterBar(true,true)+'<div id="cards"></div></section>'+
+   '<section class="bcol b-deck" id="bdeck" tabindex="-1" aria-label="เด็คปัจจุบัน">'+builderDeckHTML()+'</section>'+
+   '<section class="bcol b-stat" id="bstat" aria-label="วิเคราะห์เด็ค">'+builderStatHTML()+'</section></div>'+
+  '<div id="bguide">'+builderGuideHTML()+'</div><div id="bsaved">'+savedDecksHTML()+'</div></div>';
 };
+/* อัปเดตเฉพาะส่วนเด็ค/วิเคราะห์ ไม่วาดทั้งหน้า — ตำแหน่งเลื่อนและตัวกรองในช่องเลือกการ์ดไม่หาย */
+function paintBuilder(){
+  if(route!=='builder'||!document.getElementById('bdeck')){ render(); return; }
+  normCur();
+  var box=$('#bdeck'), had=box.contains(document.activeElement);
+  box.innerHTML=builderDeckHTML(); $('#bstat').innerHTML=builderStatHTML(); $('#bguide').innerHTML=builderGuideHTML(); $('#btabs').innerHTML=builderTabsHTML();
+  Array.prototype.forEach.call(document.querySelectorAll('#cards [data-card]'),function(e){
+    var on=inDeck(e.dataset.card); e.classList.toggle('indeck',on); e.setAttribute('aria-pressed',on); });
+  bindDeckFields(); if(had) box.focus({preventScroll:true});
+}
 function curveHTML(c){
   var mx=Math.max.apply(null,c)||1;
   return '<div class="curve">'+c.map(function(v,i){
-    return '<div><b style="height:'+(v/mx*88+4)+'%"></b><span>'+(i===6?'6+':i)+'</span>'+
+    return '<div><b style="height:'+Math.round(v/mx*84+3)+'px"></b><span>'+(i===6?'6+':i)+'</span>'+
       '<span style="color:var(--ink2)">'+v+'</span></div>';}).join('')+'</div>';
 }
+function savedDeckCard(d,i){
+  return '<div class="card"><h3 class="mt" style="margin:0">'+esc(d.name)+'</h3>'+
+   '<p class="tiny" style="margin-bottom:12px">'+esc((archById[d.arch]||{}).nameTh||'ไม่ระบุสาย')+' · '+d.ids.length+' ใบ</p>'+
+   '<div class="deckart">'+d.ids.map(function(id){return byId[id]?cardTile(byId[id],{}):'';}).join('')+'</div>'+
+   '<div class="btnrow" style="margin-top:14px"><button class="btn sm" data-loaddeck="'+i+'">เปิดแก้ไข</button>'+
+    '<button class="btn sm dgr" data-deldeck="'+i+'" aria-label="ลบเด็ค '+esc(d.name)+'">ลบ</button></div></div>';
+}
 function savedDecksHTML(){
-  if(!decks.length) return '';
-  return '<h2 class="st">เด็คที่บันทึกไว้</h2><div class="grid g3">'+decks.map(function(d,i){
-    return '<div class="card"><h3 class="mt" style="margin-top:0">'+esc(d.name)+'</h3>'+
-     '<p class="tiny mono">'+esc((archById[d.arch]||{}).nameTh||d.arch)+' · '+d.ids.length+' ใบ</p>'+
-     '<div class="btnrow" style="margin-top:10px">'+
-      '<button class="btn sm" data-loaddeck="'+i+'">เปิดใช้</button>'+
-      '<button class="btn sm dgr" data-deldeck="'+i+'">ลบ</button></div></div>';}).join('')+'</div>';
+  return '<h2 class="st">เด็คที่บันทึกไว้</h2>'+(decks.length?'<div class="grid g3">'+decks.map(savedDeckCard).join('')+'</div>'
+    :'<div class="empty"><b>ยังไม่มีเด็คที่บันทึกไว้</b>จัดเด็คแล้วกด “บันทึกเด็ค” เด็คจะอยู่ในเบราว์เซอร์นี้</div>');
 }
 
 /* ---------- recommend ---------- */
@@ -1607,7 +1843,7 @@ function archView(a){
   '<p class="tiny mono">'+esc(a.name)+' · '+esc(a.tier)+' · ความยาก '+stars(a.diff)+
    (a.beginner?' · เหมาะกับผู้เล่นใหม่':'')+'</p>'+
   '<p class="vsub" style="margin-top:10px">'+esc(a.desc)+'</p>'+
-  (a.note?'<div class="card" style="border-color:var(--gold);background:rgba(255,201,74,.06);margin-bottom:16px">'+
+  (a.note?'<div class="card soft" style="margin-bottom:16px">'+
     '<p class="small">'+esc(a.note)+'</p></div>':'')+
   '<div class="grid g2">'+
     '<div class="card"><h3 class="mt">คะแนนเด็คจากการ์ดที่คุณมี — '+an.overall+'/10</h3>'+
@@ -1625,7 +1861,7 @@ function archView(a){
      return cardTile(c,{role:roleOf(c,a)});}).join('')+'</div>'+
    '<div class="btnrow" style="margin-top:12px">'+
     '<button class="btn pri sm" data-usearch="'+a.id+'">เปิดเด็คนี้ในตัวสร้างเด็ค</button>'+
-    '<button class="btn sm" data-exportarch="'+a.id+'">📋 คัดลอกโค้ดเด็คลงเกม</button></div>'
+    '<button class="btn sm" data-exportarch="'+a.id+'">คัดลอกโค้ดเด็คลงเกม</button></div>'
    :'<div class="empty"><b>ยังจัดเด็คนี้ไม่ได้</b>คุณยังไม่มีการ์ดของสายนี้มากพอ</div>')+
   (miss.length?'<h2 class="st">การ์ดที่คุณยังไม่มี — ควรหาใบไหนก่อน</h2>'+
     '<div class="grid g2">'+miss.map(function(c,i){
@@ -1774,7 +2010,7 @@ function answerAdvisor(q){
   }
   var strongestDecks=[];
   if(wantsStrongest){
-    strongestDecks=META.filter(function(d){return d.wr!=null;}).slice().sort(function(x,y){return y.wr-x.wr;}).slice(0,8);
+    strongestDecks=liveMeta().filter(function(d){return d.wr!=null;}).slice().sort(function(x,y){return y.wr-x.wr;}).slice(0,8);
   }
 
   var fullText={archs:[],decks:[]};
@@ -1842,11 +2078,29 @@ function advisorResultHTML(r){
   if(!h) h='<p class="small muted">ไม่พบข้อมูลที่เกี่ยวข้องกับคำถามนี้ ลองพิมพ์ชื่อการ์ด ชื่อสาย (archetype) หรือคำว่า "มือใหม่" / "แรงที่สุด" ดู</p>';
   return h;
 }
+/* ตอบด้วยการจับคำสำคัญในเครื่อง (answerAdvisor) — ไม่มีการเรียก AI หรือส่งข้อมูลออก */
+var advLog=[];
+var ADV_PROMPTS=['เด็คแรงที่สุดตอนนี้','แนะนำเด็คมือใหม่หน่อย','อยากได้เด็คต้าน Destroy','มีการ์ด Venus จะเล่นสายไหนดี'];
+function askAdvisor(q){
+  q=String(q||'').trim(); if(!q) return;
+  var h; try{ h=advisorResultHTML(answerAdvisor(q)); }
+  catch(e){ if(window.console) console.error(e); h='<p class="small" style="color:var(--err)">ค้นหาไม่สำเร็จ</p><button class="btn sm" style="margin-top:8px" data-ui="ask" data-v="'+esc(q)+'">ลองอีกครั้ง</button>'; }
+  advLog.push({q:q,h:h}); if(advLog.length>20) advLog.shift();
+  render();
+  var m=document.querySelectorAll('.msg'); if(m.length) m[m.length-1].scrollIntoView({block:'start'});
+  var i=$('#advq'); if(i&&window.matchMedia&&matchMedia('(hover:hover)').matches) i.focus({preventScroll:true});
+}
 V.advisor=function(){
-  return '<h1 class="vt">ผู้ช่วยแนะนำ</h1>'+
-  '<p class="vsub">พิมพ์คำถามเกี่ยวกับเด็ค/การ์ด/สาย — ระบบจับคำสำคัญค้นหาจากฐานข้อมูลที่มีในแอปให้ (ไม่ใช่ AI ที่เข้าใจภาษาจริงๆ แค่จับคู่คำตรงไปตรงมา)</p>'+
-  '<div class="filters"><input type="search" id="advq" placeholder="เช่น อยากได้เด็คต้าน Thanos Fractured Frontier, แนะนำเด็คมือใหม่หน่อย, เด็คแรงสุดตอนนี้…" style="min-width:280px;flex:1"></div>'+
-  '<div id="advisorResult" style="margin-top:14px">'+advisorResultHTML(null)+'</div>';
+  return '<div class="chat"><h1 class="vt">ผู้ช่วยแนะนำ</h1>'+
+  '<p class="vsub">ถามเรื่องเด็ค การ์ด หรือสายได้เลย ระบบจับคำสำคัญแล้วค้นจากข้อมูลในแอป ไม่ใช่ AI ที่เข้าใจภาษาจริง และไม่รับประกันผลแพ้ชนะ</p>'+
+  '<div id="advisorResult" aria-live="polite">'+(advLog.length?advLog.map(function(m){
+     return '<div class="msg"><p class="u">'+esc(m.q)+'</p><div class="a">'+m.h+'</div></div>';}).join('')
+    :'<div class="card"><h2 class="mt" style="font-size:16px;font-weight:600;margin-bottom:12px">ลองถามแบบนี้</h2><div class="kv">'+ADV_PROMPTS.map(function(q){
+       return '<button class="chip" data-ui="ask" data-v="'+esc(q)+'">'+esc(q)+'</button>';}).join('')+'</div></div>'+
+     '<div class="grid g2" style="margin-top:16px"><button class="card" style="text-align:left;cursor:pointer" data-go="analyze"><b>วิเคราะห์เด็คปัจจุบัน</b><p class="small muted">คะแนน จุดอ่อน และการ์ดที่ใช้แทนได้จากของที่คุณมี</p></button>'+
+     '<button class="card" style="text-align:left;cursor:pointer" data-go="recommend"><b>เด็คจากคอลเลกชันของฉัน</b><p class="small muted">สายที่จัดครบ 12 ใบได้ตอนนี้ และสายที่ใกล้จะได้</p></button></div>')+'</div>'+
+  '<form class="ask" id="advform"><input type="text" id="advq" aria-label="คำถาม" autocomplete="off" placeholder="พิมพ์คำถาม"><button class="btn pri" type="submit">ถาม</button></form>'+
+  (advLog.length?'<p style="text-align:center;margin-top:8px"><button class="link" data-ui="advclear">เริ่มใหม่</button></p>':'')+'</div>';
 };
 
 /* ---------- analyze ---------- */
@@ -1887,7 +2141,7 @@ V.analyze=function(){
    '<div style="margin-top:14px">'+guideHTML(cc,a)+'</div>'+
    '<div class="btnrow" style="margin-top:14px"><button class="btn sm" data-arch="'+a.id+'">ดูคู่มือสายนี้แบบเต็ม</button>'+
    '<button class="btn sm" data-go="locations">วิเคราะห์ Location กับเด็คนี้</button>'+
-   '<button class="btn pri sm" data-export="1">📋 คัดลอกโค้ดเด็คลงเกม</button></div>';
+   '<button class="btn pri sm" data-export="1">คัดลอกโค้ดเด็คลงเกม</button></div>';
 };
 function curveAdvice(c){
   var msgs=[];
@@ -1901,7 +2155,7 @@ function curveAdvice(c){
 }
 
 /* ---------- locations ---------- */
-var locF={q:'',sel:[]};
+var locF={q:'',sel:[],n:24};
 V.locations=function(){
   var q=locF.q.trim().toLowerCase();
   var list=LOCS.filter(function(l){
@@ -1919,7 +2173,7 @@ V.locations=function(){
    '<span class="pill">'+list.length+' เลน</span>'+
    (locF.sel.length?'<button class="btn sm dgr" data-clearloc="1">ล้างที่เลือก ('+locF.sel.length+')</button>':'')+
   '</div>'+
-  '<div class="grid g3">'+list.map(function(l){
+  '<div class="grid g3">'+list.slice(0,locF.n).map(function(l){
     var on=locF.sel.indexOf(l.id)>=0;
     return '<button class="card loctile" style="text-align:left;cursor:pointer;color:inherit;font:inherit;'+
       (on?'border-color:var(--cy);box-shadow:0 0 0 1px var(--cy)':'')+'" data-loc="'+esc(l.id)+'">'+
@@ -1928,7 +2182,7 @@ V.locations=function(){
       '<p class="small desc" style="margin-top:6px">'+esc(l.eTh)+'</p>'+
       '<p class="tiny mono descen" style="margin-top:6px;color:var(--ink3)">'+esc(l.e)+'</p>'+
       '<div class="fill">'+(l.note?'<p class="tiny" style="color:var(--gold)">'+esc(l.note)+'</p>':'')+'</div>'+
-      '<div class="tags">'+tagChips(l.t)+'</div></button>';}).join('')+'</div>';
+      '<div class="tags">'+tagChips(l.t)+'</div></button>';}).join('')+'</div>'+moreBtn('loc',list.length-locF.n);
 };
 function locAnalysisHTML(cc){
   if(!locF.sel.length) return '<p class="small muted">เลือกเลนจากรายการด้านล่างได้สูงสุด 3 เลน (กดที่การ์ดเลน) '+
@@ -1948,7 +2202,7 @@ function locAnalysisHTML(cc){
      verdictLabel(x.r.verdict)+'</span><br><span class="small">'+esc(x.l.eTh)+'</span>'+
      (x.r.why.length?'<ul class="list tiny" style="margin-top:6px">'+
        x.r.why.map(function(w){return '<li>'+esc(w)+'</li>';}).join('')+'</ul>':'')+'</div>';}).join('')+
-  '<div class="card" style="background:rgba(60,230,255,.07)"><h3 class="mt" style="margin-top:0">สรุปแผนการเล่น</h3>'+
+  '<div class="card soft"><h3 class="mt" style="margin-top:0">สรุปแผนการเล่น</h3>'+
    '<p class="small"><b>ความได้เปรียบรวม: <span class="mono" style="color:'+verdictColor(tot>0?1:tot<0?-1:0)+'">'+
    (tot>0?'+'+tot:tot)+'</span></b> — '+esc(tot>=2?'สถานการณ์นี้เข้าทางคุณ กล้า Snap ได้ถ้าจั่วดี'
      :tot<=-2?'สถานการณ์นี้เสียเปรียบ เล่นเก็บและพร้อมถอยถ้าเทิร์น 4 ยังตามอยู่'
@@ -1995,15 +2249,16 @@ function metaTierCard(d,i){
    '<p class="tiny mono">'+esc(statLine(d))+'</p></div>';
 }
 function metaTierSection(tier,list,color){
-  return '<h2 class="st"><span class="tierbadge" style="color:'+color+'">'+esc(tier)+'</span> ('+list.length+' เด็ค)</h2>'+
-   '<div class="grid g3 stagger">'+list.map(metaTierCard).join('')+'</div>';
+  return '<h2 class="st"><span class="tierbadge" style="color:'+color+'">'+esc(tier)+'</span> '+list.length+' เด็ค</h2>'+
+   '<div class="grid g2">'+list.map(deckLibCard).join('')+'</div>';
 }
 V.meta=function(){
   var tierColor={Trending:'var(--trend)','Tier 1':'var(--t1)','Tier 2':'var(--t2)','Tier 3':'var(--t3)','มือใหม่':'var(--grn)'};
   var tierOrder=['Trending','Tier 1','Tier 2','Tier 3','มือใหม่'];
   var UNTIERED='ยังไม่จัด Tier';
   var byTier={};
-  META.forEach(function(d){var key=d.tier||UNTIERED;(byTier[key]=byTier[key]||[]).push(d);});
+  var live=liveMeta();
+  live.forEach(function(d){var key=d.tier||UNTIERED;(byTier[key]=byTier[key]||[]).push(d);});
   var tiersPresent=tierOrder.filter(function(t){return byTier[t]&&byTier[t].length;});
   /* Guard against a tier value the fixed order above doesn't know about —
      append it rather than silently dropping those decks. */
@@ -2012,16 +2267,12 @@ V.meta=function(){
     return metaTierSection(t,byTier[t],tierColor[t]||'var(--ink3)');
   }).join('');
   return '<h1 class="vt">เมตาปัจจุบัน</h1>'+
-  '<p class="vsub">ข้อมูลจริงจาก Marvel Snap Zone Ranked Meta Tier List วันที่ '+esc(P.metaDate)+
-  ' — Cube Average และ Win Rate เป็นตัวเลขที่รายงานไว้จริง ไม่ได้สร้างขึ้นเอง '+
-  '(หมายเหตุ: อาจเก่ากว่าการปรับค่าพลังการ์ดล่าสุดจาก '+esc(P.ota)+' — ดูค่าพลังปัจจุบันจริงได้ที่หน้าฐานข้อมูลการ์ด)</p>'+
-  notice()+'<div class="card" style="margin-top:14px"><p class="small mono">Patch '+esc(P.version)+'<br>'+esc(P.ota)+'<br>ซีซั่น '+esc(P.season)+'</p></div>'+(P.upcoming&&P.upcoming.length?'<div class="card" style="margin-top:14px;text-align:center">'+
-   '<p class="small muted">การ์ดที่กำลังจะมา '+P.upcoming.length+' ใบ พร้อมวันปล่อยและวิธีได้การ์ด ย้ายไปอยู่หน้า <b>การ์ดที่กำลังจะมา</b> แล้ว</p>'+
-   '<button class="btn pri" style="margin-top:8px" data-go="upcoming">📅 ไปที่หน้าการ์ดที่กำลังจะมา</button></div>':'')+
-  '<h2 class="st">ตารางเมตา</h2>'+tierSections+
-  '<div class="card" style="margin-top:16px;text-align:center">'+
-   '<p class="small muted">ดูเด็คแบบเต็ม 12 ใบ พร้อมโค้ดลงเกมและตัวกรองค้นหาได้ที่หน้า <b>คลังเด็ค</b></p>'+
-   '<button class="btn pri" style="margin-top:8px" data-go="decklib">🗃 ไปที่คลังเด็ค</button></div>';
+  '<p class="vsub">Tier list วันที่ '+esc(P.metaDate)+' จาก Marvel Snap Zone ตัวเลข Cube และ Win Rate เป็นค่าที่แหล่งข้อมูลรายงาน</p>'+
+  notice()+tierSections+
+  '<div class="card soft" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">'+
+   '<p class="small">เด็คมือใหม่และเด็คเมตาสัปดาห์ก่อน ๆ อีก '+(META.length-live.length)+' เด็คอยู่ในคลังเด็ค</p>'+
+   '<button class="btn" data-go="decklib">ไปที่คลังเด็ค</button></div>'+
+  '<p class="tiny" style="margin-top:16px">Patch '+esc(P.version)+' · '+esc(P.ota)+' — ค่าพลังการ์ดล่าสุดดูได้ที่ฐานข้อมูลการ์ด</p>';
 };
 
 /* ---------- upcoming (การ์ดที่กำลังจะมา) ----------
@@ -2083,7 +2334,7 @@ function srcBadge(src){
 }
 function upcomingCardHTML(it,k){
   /* รูปการ์ด (v021+) — เคารพตั้งค่า "แสดงรูป" (S.images) และซ่อนเองถ้าโหลดไม่ได้ */
-  var img=(S.images&&it.art)?'<img loading="lazy" decoding="async" src="'+esc(it.art)+'" alt="" '+
+  var img=(S.images&&it.art)?'<img loading="lazy" decoding="async" src="'+esc(it.art)+'" alt="" class="upimg" '+
     'style="width:88px;height:88px;object-fit:contain;flex:none" onerror="this.style.display=\'none\'">':'';
   return '<div class="card" data-upc="'+esc(it.name)+'" data-src="'+esc(it.src||'')+'"'+staggerIdx(k)+'>'+
     '<div style="display:flex;gap:12px;align-items:flex-start">'+img+'<div style="flex:1;min-width:0">'+
@@ -2179,7 +2430,7 @@ V.shop=function(){
   var head='<h1 class="vt">ร้านค้า</h1>'+
     '<p class="vsub">ข้อมูล ณ '+esc(SHOP.snapshotAt)+' จาก '+esc(SHOP.source)+
     ' — สถานะคำนวณจากวันที่ของแต่ละ bundle เทียบกับวันนี้</p>';
-  if(r.stale) head+='<div class="card" style="border-color:var(--gold)"><p class="small" style="color:var(--gold)">'+
+  if(r.stale) head+='<div class="card warnbox"><p class="small" style="color:var(--warn)">'+
     '⚠️ ข้อมูลนี้เก่า '+r.daysOld+' วันแล้ว — bundle ที่ขึ้นว่า "ขายอยู่" อาจจบไปแล้ว '+
     'กดอัปเดต patch ที่หน้าตั้งค่าเพื่อดึงชุดใหม่</p></div>';
   function sec(title,list,emptyMsg){
@@ -2196,7 +2447,8 @@ V.shop=function(){
 };
 
 /* ---------- deck library (ref: marvelsnapzone.com/decks/) ---------- */
-var deckF={q:'',arch:'',tier:'',sort:'tier'};
+var deckF={q:'',arch:'',tier:'',sort:'tier',n:20};
+function moreBtn(k,left){ return left>0?'<div class="morerow"><button class="btn" data-ui="more" data-v="'+k+'">ดูเพิ่ม (เหลืออีก '+left+')</button></div>':''; }
 var TIER_RANK={Trending:0,'Tier 1':1,'Tier 2':2,'Tier 3':3};
 function filteredMeta(){
   var q=deckF.q.trim().toLowerCase();
@@ -2236,16 +2488,15 @@ function deckLibCard(d,i){
    '<h3 class="mt" style="margin:0">'+esc(d.name)+'</h3>'+
    '<span class="tierbadge" style="color:'+c+'">'+esc(d.tier)+'</span></div>'+
    '<p class="tiny mono" style="margin:6px 0 4px">'+esc(statLine(d))+'</p>'+
-   (a?'<p class="tiny" style="color:var(--ink3);margin-bottom:8px">'+esc(a.nameTh)+'</p>':'')+
-   '<div class="deck12" style="grid-template-columns:repeat(6,1fr);gap:6px">'+d.cards.map(function(n){
+   '<p class="tiny" style="margin-bottom:10px">'+(a?esc(a.nameTh)+' · ':'')+'มีการ์ดแล้ว '+
+     d.cards.filter(function(n){var cc=byName[n.toLowerCase()];return cc&&col.has(cc.id);}).length+'/12 ใบ</p>'+
+   '<div class="deckart">'+d.cards.map(function(n){
      var cc=byName[n.toLowerCase()]; return cc? cardTile(cc,{}) : '';}).join('')+'</div>'+
    '<p class="small muted" style="margin-top:10px">'+esc(d.note)+'</p>'+
    '<div class="btnrow" style="margin-top:10px">'+
     '<button class="btn sm" data-loadmeta="'+esc(d.id)+'">เปิดในตัวสร้างเด็ค</button>'+
-    '<button class="btn sm pri" data-exportmeta="'+esc(d.id)+'">📋 โค้ดลงเกม</button>'+
+    '<button class="btn sm pri" data-exportmeta="'+esc(d.id)+'">โค้ดลงเกม</button>'+
     (d.arch?'<button class="btn sm" data-arch="'+esc(d.arch)+'">คู่มือสายนี้</button>':'')+'</div>'+
-   '<p class="tiny" style="margin-top:8px">คุณมีการ์ดในเด็คนี้ '+
-     d.cards.filter(function(n){var cc=byName[n.toLowerCase()];return cc&&col.has(cc.id);}).length+'/12 ใบ</p>'+
    '</div>';
 }
 function renderDeckLib(animate){
@@ -2259,20 +2510,19 @@ function renderDeckLib(animate){
   var gridClass=animate?'grid g2 stagger':'grid g2';
   box.innerHTML=list.length?
     '<p class="tiny mono" style="margin-bottom:10px">แสดง '+list.length+' เด็ค</p><div class="'+gridClass+'">'+
-      list.map(function(d,i){return deckLibCard(d,i);}).join('')+'</div>'
+      list.slice(0,deckF.n).map(function(d,i){return deckLibCard(d,i);}).join('')+'</div>'+moreBtn('deck',list.length-deckF.n)
     :'<div class="empty"><b>ไม่พบเด็คที่ตรงกับตัวกรอง</b>ลองล้างคำค้นหรือเปลี่ยนตัวกรองดู</div>';
 }
 V.decklib=function(){
   return '<h1 class="vt">คลังเด็ค</h1>'+
-  '<p class="vsub">เด็คตัวอย่างที่คัดมาจากเมตาจริง พร้อมการ์ดครบ 12 ใบ กดโค้ดลงเกมได้ทันที — ปรับปรุงผ่านระบบ patch เดียวกับค่าพลังการ์ด</p>'+
+  '<p class="vsub">เด็คตัวอย่างจากเมตาจริงทั้งปัจจุบันและย้อนหลัง คัดลอกโค้ดไปวางในเกมได้ทันที</p>'+
   deckLibFilterBar()+'<div id="decklibgrid"></div>';
 };
 
 /* ---------- database ---------- */
 V.database=function(){
   return '<h1 class="vt">ฐานข้อมูลการ์ด</h1>'+
-  '<p class="vsub">การ์ดที่เก็บสะสมได้ '+CARDS.length+' ใบ กดที่การ์ดเพื่อดูรายละเอียด ซินเนอร์จี และเด็คที่ใช้การ์ดใบนั้น · '+
-  'ข้อความความสามารถแสดงเป็นภาษาอังกฤษตามที่ปรากฏในเกม (Marvel SNAP ไม่มีภาษาไทย) พร้อมแท็กกลไกภาษาไทยกำกับ</p>'+
+  '<p class="vsub">การ์ดที่เก็บสะสมได้ '+CARDS.length+' ใบ กดที่การ์ดเพื่อดูรายละเอียด การ์ดที่เข้าคู่ และเด็คที่ใช้การ์ดใบนั้น</p>'+
   filterBar(true)+'<div id="cards"></div>';
 };
 
@@ -2307,7 +2557,7 @@ V.series=function(){
       '<p class="small muted" style="margin-top:6px">'+esc(SERIES_DESC[s]||'')+'</p>'+
       '<div style="display:flex;gap:6px;margin-top:10px">'+sample.map(function(c){
         return '<div style="width:38px;height:38px;border-radius:8px;overflow:hidden;border:1px solid var(--line);flex:0 0 auto;'+
-          'background:radial-gradient(circle at 50% 35%,#241a42,#100a29)">'+
+          'background:var(--surface-2)">'+
           (S.images?'<img loading="lazy" decoding="async" src="'+esc(c.art)+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.visibility=\'hidden\'">':'')+
         '</div>';}).join('')+'</div>'+
       (col.size?'<p class="tiny" style="margin-top:8px;color:var(--ink3)">มีแล้ว '+owned+'/'+list.length+' ใบ</p>':'')+
@@ -2355,7 +2605,7 @@ V.variants=function(){
   '<p class="vsub">รวม art ทางเลือกของการ์ดทั้งหมด '+all.length+' แบบ จาก '+
    CARDS.filter(function(c){return c.vr&&c.vr.length;}).length+' การ์ด · ยังไม่เข้าเกม '+unreleased+' แบบ — '+
    'กดที่รูปเพื่อดูภาพขนาดใหญ่</p>'+
-  (varF.artist?'<div class="chip" style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;background:rgba(255,201,74,.12);border-color:var(--gold)">'+
+  (varF.artist?'<div class="chip" style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px">'+
     'กำลังดูผลงานของ: <b style="color:var(--gold)">'+esc(varF.artist)+'</b>'+
     '<button class="btn sm" data-clearartist="1" style="padding:3px 9px">✕ ล้าง</button></div>':'')+
   '<div class="filters">'+
@@ -2408,9 +2658,9 @@ function openLightbox(url,caption,cardId){
     '<img src="'+esc(url)+'" alt="" style="max-width:100%;max-height:78vh;object-fit:contain;display:block;margin:0 auto;border-radius:12px" onerror="this.style.display=\'none\'">'+
     '<p class="small" style="text-align:center;margin-top:14px;color:var(--ink2)">'+esc(caption)+'</p>'+
     (cardId?'<div class="btnrow" style="justify-content:center;margin-top:10px"><button class="btn sm pri" data-lbopencard="'+esc(cardId)+'">ดูรายละเอียดการ์ดนี้</button></div>':'');
-  $('#lb').classList.add('on');
+  showDlg('lb');
 }
-function closeLightbox(){$('#lb').classList.remove('on');}
+function closeLightbox(){hideDlg('lb');}
 
 /* ---------------- variant artists (ref: marvelsnapzone.com/artists) ---------------- */
 var ALL_ARTISTS=null;
@@ -2477,12 +2727,13 @@ V.settings=function(){
    '<div class="card"><h3 class="mt" style="margin-top:0">คอลเลกชัน</h3>'+
     '<p class="small muted">คุณมีการ์ด '+col.size+' จาก '+CARDS.length+' ใบ ข้อมูลถูกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p>'+
     '<div class="btnrow" style="margin-top:12px">'+
+     '<button class="btn sm pri" data-synccol="1">ซิงค์จากไฟล์เกม</button>'+
      '<button class="btn sm" data-exportcol="1">ส่งออกคอลเลกชัน</button>'+
      '<button class="btn sm" data-selectall="1">เลือกการ์ดทั้งหมด</button>'+
      '<button class="btn sm dgr" data-clearcol="1">ล้างคอลเลกชัน</button></div>'+
-    '<p class="tiny" style="margin-top:10px">อยากซิงค์คอลเลกชันอัตโนมัติ กดปุ่ม "🔄 Sync your collection" มุมขวาบนของหน้าเว็บได้เลย'+
+    '<p class="tiny" style="margin-top:10px">อยากซิงค์คอลเลกชันอัตโนมัติ กดปุ่ม "ซิงค์จากไฟล์เกม" ได้เลย'+
       (lastSyncedAt?' · ซิงค์ล่าสุด '+fmtLocalDateTime(lastSyncedAt):'')+'</p>'+
-    '<p class="tiny" style="margin-top:6px;color:var(--gold)">⚠️ ระบบซิงค์ (ทั้งเลือกไฟล์เองและ extension) ใช้ได้เฉพาะเครื่อง PC ที่เล่นผ่าน '+
+    '<p class="tiny" style="margin-top:6px;color:var(--warn)">⚠️ ระบบซิงค์ (ทั้งเลือกไฟล์เองและ extension) ใช้ได้เฉพาะเครื่อง PC ที่เล่นผ่าน '+
       '<b>Steam</b> เท่านั้น เพราะอ่านไฟล์แคชที่เกมเวอร์ชัน Steam เขียนไว้บนเครื่องโดยเฉพาะ — เล่นผ่านมือถือหรือแพลตฟอร์มอื่นให้ใช้วิธี "นำเข้าคอลเลกชัน" ด้านล่างแทน</p>'+
     '<h3 class="mt">นำเข้าคอลเลกชัน</h3>'+
     '<p class="tiny">วางชื่อการ์ดบรรทัดละใบ หรือวางข้อความที่ส่งออกไว้ก่อนหน้า</p>'+
@@ -2492,6 +2743,8 @@ V.settings=function(){
     '<p class="tiny">วางรายชื่อการ์ด 12 ใบ (บรรทัดละใบ) <b>หรือวางโค้ดเด็ค Base64 ที่คัดลอกมาจากเกมโดยตรง</b> ระบบอ่านได้ทั้งสองแบบ</p>'+
     '<textarea id="impdeck" placeholder="Deadpool&#10;Nova&#10;Carnage&#10;…"></textarea>'+
     '<div class="btnrow" style="margin-top:8px"><button class="btn sm pri" data-importdeck="1">นำเข้าเป็นเด็คปัจจุบัน</button></div>'+
+    '<h3 class="mt">ธีม</h3><div class="btnrow">'+[['system','ตามระบบ'],['light','สว่าง'],['dark','มืด']].map(function(o){
+      return '<button class="chip" data-ui="settheme" data-v="'+o[0]+'" aria-pressed="'+((S.theme||'system')===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>'+
     '<h3 class="mt">การแสดงผล</h3>'+
     '<div class="btnrow"><button class="chip" aria-pressed="'+(S.images?'true':'false')+'" data-toggleimg="1">'+
       'แสดงรูปการ์ด'+'</button></div>'+
@@ -2523,7 +2776,7 @@ function bytesFromB64url(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.leng
 async function pipeBytes(u8,stream){return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(stream)).arrayBuffer());}
 async function makeXferCode(){
   if(typeof CompressionStream==='undefined') throw new Error('เบราว์เซอร์นี้ยังไม่รองรับการสร้างโค้ด ลองอัปเดตเบราว์เซอร์');
-  var obj={v:1,at:new Date().toISOString(),col:Array.from(col),decks:decks,
+  var obj={v:1,at:new Date().toISOString(),col:Array.from(col).concat(Array.from(colHold)),decks:decks,
     set:{images:S.images,onlyOwned:S.onlyOwned},collLevel:lastCollectionLevel,syncedAt:lastSyncedAt};
   return XFER_PREFIX+b64urlFromBytes(await pipeBytes(new TextEncoder().encode(JSON.stringify(obj)),new CompressionStream('deflate-raw')));
 }
@@ -2544,8 +2797,8 @@ async function readXferCode(text){
 function applyXfer(mode){
   var x=xfer.preview; if(!x) return;
   if(mode==='replace'){
-    col.clear(); x.col.forEach(function(id){col.add(id);});
-    decks.length=0; x.decks.forEach(function(d){decks.push(d);});
+    col.clear(); colHold.clear(); x.col.forEach(function(id){col.add(id);});
+    cur.saved=null; decks.length=0; x.decks.forEach(function(d){decks.push(d);});
     if(x.set){ if('images' in x.set) S.images=!!x.set.images; if('onlyOwned' in x.set) S.onlyOwned=!!x.set.onlyOwned; saveSet(); }
     lastCollectionLevel=x.collLevel; save(K.collLevel,x.collLevel);
     lastSyncedAt=x.syncedAt; save(K.syncedAt,x.syncedAt);
@@ -2655,7 +2908,7 @@ function openCard(id){
   $('#md').innerHTML='<button class="x" data-close="1" aria-label="ปิด">✕</button>'+
    '<div class="mdh"><div class="mdh-thumb"><div class="cg" style="cursor:default">'+
      '<div class="art">'+art(c)+'</div></div></div>'+
-    '<div style="flex:1;min-width:0"><h2 style="font-family:var(--disp);font-size:26px;letter-spacing:.04em">'+esc(c.n)+'</h2>'+
+    '<div style="flex:1;min-width:0"><h2 class="dlgt">'+esc(c.n)+'</h2>'+
     '<p class="tiny mono" style="margin:4px 0 10px">'+
       '<b style="color:var(--cy)">ค่า '+c.c+'</b> · <b style="color:var(--gold)">พลัง '+c.p+'</b> · '+esc(c.s)+'</p>'+
     '<p class="small">'+esc(c.aTh||c.a||'—')+'</p>'+
@@ -2685,17 +2938,18 @@ function openCard(id){
    (badL.length?'<h3 class="mt">Location ที่ไม่เหมาะ</h3><ul class="list small">'+badL.map(function(l){
      return '<li><b>'+esc(l.n)+'</b> — '+esc(l.eTh)+'</li>';}).join('')+'</ul>':'')+
    variantsHTML(c)+historyHTML(c);
-  $('#ov').classList.add('on');
+  showDlg('ov');
 }
 function openLoc(id){
   var l=LOCS.filter(function(x){return x.id===id;})[0]; if(!l) return;
   var good=ARCH.filter(function(a){return a.goodLoc.indexOf(l.n)>=0;});
   var bad=ARCH.filter(function(a){return a.badLoc.indexOf(l.n)>=0;});
+  normCur();
   var cc=curCards();
   var an=cc.length?analyzeLocation(l,cc,cur.arch):null;
   $('#md').innerHTML='<button class="x" data-close="1" aria-label="ปิด">✕</button>'+
    '<div class="locart"><div class="hexin">'+locArt(l)+'</div></div>'+
-   '<h2 style="font-family:var(--disp);font-size:26px;letter-spacing:.04em;text-align:center">'+esc(l.n)+'</h2>'+
+   '<h2 class="dlgt" style="text-align:center">'+esc(l.n)+'</h2>'+
    '<p class="small" style="margin:10px 0">'+esc(l.eTh)+'</p>'+
    (l.note?'<p class="tiny" style="color:var(--gold)">'+esc(l.note)+'</p>':'')+
    '<p class="tiny mono" style="color:var(--ink3)">'+esc(l.e)+'</p>'+
@@ -2710,7 +2964,7 @@ function openLoc(id){
      return '<button class="chip" data-arch="'+a.id+'">'+esc(a.nameTh)+'</button>';}).join('')+'</div>':'')+
    '<div class="btnrow" style="margin-top:14px"><button class="btn sm" data-selloc="'+esc(l.id)+'">'+
      (locF.sel.indexOf(l.id)>=0?'เอาออกจากการวิเคราะห์':'เลือกไว้วิเคราะห์')+'</button></div>';
-  $('#ov').classList.add('on');
+  showDlg('ov');
 }
 function openExport(cards,name){
   if(!cards.length){toast('ยังไม่มีการ์ดในเด็ค');return;}
@@ -2718,7 +2972,7 @@ function openExport(cards,name){
   var list=cards.slice().sort(function(x,y){return x.c-y.c||x.n.localeCompare(y.n);})
     .map(function(c){return '# ('+c.c+') '+c.n;}).join('\n');
   $('#md').innerHTML='<button class="x" data-close="1" aria-label="ปิด">✕</button>'+
-   '<h2 style="font-family:var(--disp);font-size:24px;letter-spacing:.04em">โค้ดเด็คสำหรับวางในเกม</h2>'+
+   '<h2 class="dlgt">โค้ดเด็คสำหรับวางในเกม</h2>'+
    '<p class="small muted" style="margin:8px 0 4px">'+esc(name)+' · '+cards.length+' ใบ'+
    (cards.length!==12?' <span style="color:var(--gold)">(เกมรับเฉพาะเด็ค 12 ใบ)</span>':'')+'</p>'+
    '<ol class="list small" style="margin:10px 0"><li>'+
@@ -2732,15 +2986,39 @@ function openExport(cards,name){
    '(<span class="mono">{"Name":…,"Cards":[{"CardDefId":…}]}</span>) '+
    'การ์ดที่คุณยังไม่ปลดล็อกในเกมจริงจะถูกข้ามตอนวาง</p>'+
    '<textarea id="plaintxt" style="display:none">'+esc(list)+'</textarea>';
-  $('#ov').classList.add('on');
+  showDlg('ov');
   window.__code=code; window.__plain=list;
 }
-function closeModal(){$('#ov').classList.remove('on');}
+/* dialog: จำปุ่มที่เปิด คืนโฟกัสตอนปิด และกัน Tab หลุดออกนอกกล่อง */
+var dlgFrom={};
+function showDlg(id){
+  var el=$('#'+id), was=el.classList.contains('on');
+  if(!was) dlgFrom[id]=document.activeElement;
+  el.classList.add('on'); document.body.classList.add('dlgopen');
+  var h=el.querySelector('h2'); el.setAttribute('aria-label',h?h.textContent:'ภาพการ์ดขนาดใหญ่');
+  if(!was) el.firstElementChild.scrollTop=0;
+  var x=el.querySelector('.x'); if(x) x.focus({preventScroll:true});
+}
+function hideDlg(id){
+  var el=$('#'+id); if(!el.classList.contains('on')) return;
+  el.classList.remove('on');
+  if(!document.querySelector('.ov.on')) document.body.classList.remove('dlgopen');
+  var f=dlgFrom[id]; if(f&&f.isConnected&&f.focus) f.focus({preventScroll:true});
+}
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Tab') return; var el=$('#lb').classList.contains('on')?$('#lb'):$('#ov').classList.contains('on')?$('#ov'):null; if(!el) return;
+  var f=Array.prototype.filter.call(el.querySelectorAll('button,a[href],input,textarea,summary'),function(x){return x.offsetParent;});
+  if(!f.length) return; var a=f[0], z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); }
+  else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); }
+});
+function closeModal(){hideDlg('ov');}
 
 /* ---------------- render ---------------- */
 var pendingArch=null, pendingSearch=null;
 function render(){
   var v=$('#view'), html;
+  normCur();
   try{
     if(pendingSearch){html=searchView(pendingSearch);}
     else if(route==='arch'&&pendingArch){html=archView(pendingArch);}
@@ -2755,7 +3033,7 @@ function render(){
   v.classList.remove('viewin');
   void v.offsetWidth;   /* restart the animation on every route change */
   v.classList.add('viewin');
-  if(document.getElementById('cards')) renderCards(filtered(),{});
+  if(document.getElementById('cards')) renderCards(filtered(),cardOpts());
   Array.prototype.forEach.call(v.querySelectorAll('.statnum'),function(el){
     countUp(el,Number(el.getAttribute('data-to')||0));
   });
@@ -2769,42 +3047,39 @@ function bindLocal(){
   if(q){
     var t;
     q.addEventListener('input',function(){clearTimeout(t);var val=q.value;
-      t=setTimeout(function(){colF.q=val;renderCards(filtered(),{});},220);});
+      t=setTimeout(function(){colF.q=val;repaintCards();},220);});
   }
-  ['fcost','fseries','farch','ftag','fown','fsort'].forEach(function(id){
+  ['fcost','fpower','fseries','farch','ftag','fown','fsort'].forEach(function(id){
     var el=document.getElementById(id); if(!el) return;
-    el.addEventListener('change',function(){colF[id.slice(1)]=el.value;renderCards(filtered(),{});});
+    el.addEventListener('change',function(){colF[id.slice(1)]=el.value;repaintCards();});
   });
   var dfq=$('#dfq');
   if(dfq){
     var t3;
     dfq.addEventListener('input',function(){clearTimeout(t3);var val=dfq.value;
-      t3=setTimeout(function(){deckF.q=val;renderDeckLib();},220);});
+      t3=setTimeout(function(){deckF.q=val;deckF.n=20;renderDeckLib();},220);});
   }
-  var advq=$('#advq');
-  if(advq){
-    var tAdv;
-    advq.addEventListener('input',function(){clearTimeout(tAdv);var val=advq.value;
-      tAdv=setTimeout(function(){
-        var box=document.getElementById('advisorResult');
-        if(box) box.innerHTML=advisorResultHTML(answerAdvisor(val));
-      },250);});
-  }
+  var af=$('#advform'); if(af) af.addEventListener('submit',function(e){ e.preventDefault(); askAdvisor($('#advq').value); });
   ['dfarch','dftier','dfsort'].forEach(function(id){
     var el=document.getElementById(id); if(!el) return;
-    el.addEventListener('change',function(){deckF[id.slice(2)]=el.value;renderDeckLib();});
+    el.addEventListener('change',function(){deckF[id.slice(2)]=el.value;deckF.n=20;renderDeckLib();});
   });
   var lq=$('#lq');
   if(lq){var t2;lq.addEventListener('input',function(){clearTimeout(t2);var val=lq.value;
-    t2=setTimeout(function(){locF.q=val;render();var e=$('#lq');if(e){e.focus();
+    t2=setTimeout(function(){locF.q=val;locF.n=24;render();var e=$('#lq');if(e){e.focus();
       e.setSelectionRange(e.value.length,e.value.length);}},280);});}
-  var dn=$('#dname'); if(dn) dn.addEventListener('input',function(){cur.name=dn.value||'เด็คใหม่';});
+  bindDeckFields(); bindLocal2();
+}
+function bindDeckFields(){
+  paintDirty();
+  var dn=$('#dname'); if(dn) dn.addEventListener('input',function(){cur.name=dn.value||'เด็คใหม่';paintDirty();});
   var da=$('#darch'); if(da) da.addEventListener('change',function(){
     if(da.value==='_auto'){
+      if(!okToReplaceDeck()){ da.value=cur.arch; return; }
       var pick=bestDeckFromCollection();
       if(pick){
         cur.arch=pick.a.id; cur.ownOnly=true;
-        cur.ids=pick.deck.slice(0,12).map(function(c){return c.id;});
+        cur.ids=pick.deck.slice(0,12).map(function(c){return c.id;}); markClean();
         toast(pick.deck.length<12?'จัดได้ '+pick.deck.length+'/12 ใบจากคอลเลกชันทั้งหมด ใกล้เคียงสาย: '+pick.a.nameTh
           :pick.usedFullCollection?'จัดครบ 12 ใบจากทั้งคอลเลกชัน แกนหลักคือสาย: '+pick.a.nameTh
           :'เลือกสายที่เล่นได้ดีที่สุดจากการ์ดที่คุณมี: '+pick.a.nameTh);
@@ -2815,6 +3090,8 @@ function bindLocal(){
     render();
   });
   var oo=$('#ownonly'); if(oo) oo.addEventListener('change',function(){cur.ownOnly=oo.checked;});
+}
+function bindLocal2(){
   var vq=$('#vq');
   if(vq){var t3;vq.addEventListener('input',function(){clearTimeout(t3);var val=vq.value;
     t3=setTimeout(function(){varF.q=val;renderVariants(filteredVariants());},220);});}
@@ -2855,7 +3132,7 @@ document.addEventListener('click',function(e){
   }
   if(d.clearartist!==undefined){ varF.artist=''; render(); return; }
   if(d.series!==undefined){
-    colF.series=d.series; colF.q=''; colF.cost=''; colF.arch=''; colF.tag=''; colF.own='';
+    colF.series=d.series; colF.q=''; colF.cost=''; colF.power=''; colF.arch=''; colF.tag=''; colF.own='';
     go('database'); return;
   }
   if(d.go){pendingSearch=null;$('#gs').value='';go(d.go);return;}
@@ -2866,9 +3143,9 @@ document.addEventListener('click',function(e){
   if(d.card!==undefined){
     if(route==='collection'){
       if(col.has(d.card)) col.delete(d.card); else col.add(d.card);
-      saveCol(); t.classList.toggle('own'); return;
+      var nowOwn=col.has(d.card); saveCol(); t.classList.toggle('own',nowOwn); t.classList.toggle('un',!nowOwn); t.setAttribute('aria-pressed',nowOwn); paintColStats(); return;
     }
-    if(d.act==='deck'){ toggleDeck(d.card); render(); return; }
+    if(d.act==='deck'){ if(toggleDeck(d.card)) paintBuilder(); return; }
     openCard(d.card); return;
   }
   if(d.own){ if(col.has(d.own)) col.delete(d.own); else col.add(d.own); saveCol(); openCard(d.own); render(); return; }
@@ -2877,13 +3154,15 @@ document.addEventListener('click',function(e){
 
   if(d.all){ lazy.list.forEach(function(c){col.add(c.id);}); saveCol();
     toast('เพิ่ม '+lazy.list.length+' ใบเข้าคอลเลกชันแล้ว'); render(); return; }
-  if(d.none){ lazy.list.forEach(function(c){col.delete(c.id);}); saveCol();
+  if(d.none){ if(!confirm('เอาการ์ดที่แสดงอยู่ '+lazy.list.length+' ใบออกจากคอลเลกชัน?')) return;
+    lazy.list.forEach(function(c){col.delete(c.id);}); saveCol();
     toast('เอาออก '+lazy.list.length+' ใบแล้ว'); render(); return; }
 
   if(d.auto){
+    if(!okToReplaceDeck()) return;
     var a=archById[cur.arch];
     var deck=cur.ownOnly? buildDeck(a) : buildDeck(a,function(){return true;});
-    cur.ids=deck.slice(0,12).map(function(c){return c.id;});
+    cur.ids=deck.slice(0,12).map(function(c){return c.id;}); markClean();
     if(!cur.ownOnly) toast('จัดเด็คตัวอย่าง 12 ใบ (รวมการ์ดที่คุณยังไม่มี — ปิด “เฉพาะการ์ดที่มี” อยู่)');
     else toast(deck.length===12?'จัดเด็คให้แล้ว 12 ใบ'
       :'จัดได้ '+deck.length+'/12 ใบจากการ์ดที่คุณมี — ยังขาดการ์ดของสายนี้อีก '+(12-deck.length)+' ใบ');
@@ -2892,6 +3171,7 @@ document.addEventListener('click',function(e){
   if(d.savedeck){
     if(!cur.ids.length){toast('ยังไม่มีการ์ดในเด็ค');return;}
     decks.push({name:cur.name,arch:cur.arch,ids:cur.ids.slice()});
+    cur.saved=decks.length-1; markClean();
     saveDecks(); toast('บันทึกเด็ค “'+cur.name+'” แล้ว'); render(); return;
   }
   if(d.copy){ copyList(curCards().map(function(c){return c.n;}),cur.name); return; }
@@ -2901,27 +3181,29 @@ document.addEventListener('click',function(e){
     if(em) openExport(em.cards.map(function(n){return byName[n.toLowerCase()];}).filter(Boolean),em.name); return; }
   if(d.copycode){ copyText(window.__code||'','โค้ดเด็ค'); return; }
   if(d.copyplain){ copyText(window.__plain||'','รายชื่อการ์ด'); return; }
-  if(d.cleardeck){ cur.ids=[]; toast('ล้างเด็คแล้ว'); render(); return; }
-  if(d.loaddeck!==undefined){ var dk=decks[+d.loaddeck]; if(dk){cur={name:dk.name,arch:dk.arch,ids:dk.ids.slice()};
+  if(d.cleardeck){ if(cur.ids.length&&!confirm('เอาการ์ดออกจากเด็คที่กำลังจัดทั้งหมด? (เด็คที่บันทึกไว้ไม่ถูกลบ)')) return; cur.ids=[]; cur.saved=null; markClean(); toast('ล้างเด็คแล้ว'); render(); return; }
+  if(d.loaddeck!==undefined){ var dk=decks[+d.loaddeck]; if(dk&&okToReplaceDeck()){cur={name:dk.name,arch:dk.arch,ids:dk.ids.slice(),ownOnly:cur.ownOnly,saved:+d.loaddeck}; markClean(); bTab='deck'; if(route!=='builder') go('builder');
     toast('เปิดเด็ค “'+dk.name+'” แล้ว'); render();} return; }
-  if(d.deldeck!==undefined){ decks.splice(+d.deldeck,1); saveDecks(); toast('ลบเด็คแล้ว'); render(); return; }
-  if(d.usearch){ var aa=archById[d.usearch]; var dd=buildDeck(aa);
-    cur={name:aa.nameTh,arch:aa.id,ids:dd.map(function(c){return c.id;})};
+  if(d.deldeck!==undefined){ var di=+d.deldeck; if(!decks[di]||!confirm('ลบเด็ค “'+decks[di].name+'”? ย้อนกลับไม่ได้')) return;
+    decks.splice(di,1); if(cur.saved===di) cur.saved=null; else if(cur.saved>di) cur.saved--; saveDecks(); toast('ลบเด็คแล้ว'); render(); return; }
+  if(d.usearch){ if(!okToReplaceDeck()) return; var aa=archById[d.usearch]; var dd=buildDeck(aa);
+    cur={name:aa.nameTh,arch:aa.id,ids:dd.map(function(c){return c.id;}),ownOnly:cur.ownOnly}; markClean(); bTab='deck';
     go('builder'); toast('เปิดเด็คในตัวสร้างเด็คแล้ว'); return; }
   if(d.loadmeta){ var m=META.filter(function(x){return x.id===d.loadmeta;})[0];
-    if(m){cur={name:m.name,arch:m.arch,ids:m.cards.map(function(n){var c=byName[n.toLowerCase()];return c&&c.id;}).filter(Boolean)};
+    if(m&&okToReplaceDeck()){cur={ownOnly:cur.ownOnly,name:m.name,arch:m.arch,ids:m.cards.map(function(n){var c=byName[n.toLowerCase()];return c&&c.id;}).filter(Boolean)}; markClean(); bTab='deck';
       go('builder'); toast('เปิด “'+m.name+'” ในตัวสร้างเด็คแล้ว');} return; }
   if(d.copymeta){ var m2=META.filter(function(x){return x.id===d.copymeta;})[0];
     if(m2) copyList(m2.cards,m2.name); return; }
   if(d.clearloc){ locF.sel=[]; render(); return; }
 
   if(d.exportcol){ copyList(Array.from(col).map(function(i){return byId[i].n;}).sort(),'คอลเลกชัน'); return; }
-  if(d.selectall){ CARDS.forEach(function(c){col.add(c.id);}); saveCol(); toast('เลือกการ์ดทั้งหมดแล้ว'); render(); return; }
-  if(d.clearcol){ if(confirm('ล้างคอลเลกชันทั้งหมด? การกระทำนี้ย้อนกลับไม่ได้')){col.clear();saveCol();toast('ล้างคอลเลกชันแล้ว');render();} return; }
-  if(d.cleardecks){ if(confirm('ลบเด็คที่บันทึกไว้ทั้งหมด?')){decks=[];saveDecks();toast('ลบเด็คทั้งหมดแล้ว');render();} return; }
+  if(d.selectall){ if(!confirm('ทำเครื่องหมายว่ามีการ์ดครบทั้ง '+CARDS.length+' ใบ? คอลเลกชันที่เลือกไว้เดิมจะถูกรวมไปด้วย')) return;
+    CARDS.forEach(function(c){col.add(c.id);}); saveCol(); toast('เลือกการ์ดทั้งหมดแล้ว'); render(); return; }
+  if(d.clearcol){ if(confirm('ล้างคอลเลกชันทั้งหมด? การกระทำนี้ย้อนกลับไม่ได้')){col.clear();colHold.clear();saveCol();toast('ล้างคอลเลกชันแล้ว');render();} return; }
+  if(d.cleardecks){ if(confirm('ลบเด็คที่บันทึกไว้ทั้งหมด?')){decks=[];cur.saved=null;saveDecks();toast('ลบเด็คทั้งหมดแล้ว');render();} return; }
   if(d.toggleimg){ S.images=!S.images; saveSet(); render(); return; }
   if(d.importcol){ importNames($('#impcol').value,'col'); return; }
-  if(d.importdeck){ importNames($('#impdeck').value,'deck'); return; }
+  if(d.importdeck){ if(!okToReplaceDeck()) return; bTab='deck'; importNames($('#impdeck').value,'deck'); return; }
 });
 function selLoc(id){
   var i=locF.sel.indexOf(id);
@@ -3062,8 +3344,9 @@ function applyCollectionSyncText(text,opts){
   if(changed){
     col.clear();
     newSet.forEach(function(id){ col.add(id); });
-    saveCol();
   }
+  colHold.clear(); idList.forEach(function(id){ if(!byId[id]) colHold.add(id); });
+  saveCol();
   /* Collection Level: เอกสารทางการของเกม (marvelsnap.helpshift.com) เรียกค่านี้ว่า
      "Collection Level (or Collection Score)" ใช้แทนกันได้ — เลยเอาค่า Amount ตรงๆ มาโชว์
      เป็น Level ได้เลย ไม่ใช่การเดา */
@@ -3136,6 +3419,25 @@ function guessArch(cards){
   return best;
 }
 
+/* ปุ่มของ UI ใหม่ทั้งหมดใช้ data-ui="<action>" data-v="<ค่า>" */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-ui]'); if(!t) return;
+  var a=t.dataset.ui, v=t.dataset.v;
+  if(a==='theme'){ setTheme(themeNow()==='dark'?'light':'dark'); if(route==='settings'&&!pendingSearch) render(); }
+  else if(a==='settheme'){ setTheme(v); render(); }
+  else if(a==='card') openCard(v);
+  else if(a==='ftoggle'){ fOpen=!fOpen; t.closest('.fbar').classList.toggle('open',fOpen); t.setAttribute('aria-expanded',fOpen); }
+  else if(a==='fclear'){ ['q','cost','power','series','arch','tag','own'].forEach(function(k){colF[k]='';}); render(); }
+  else if(a==='btab'){ bTab=v; $('.bwrap').dataset.tab=v; $('#btabs').innerHTML=builderTabsHTML(); try{window.scrollTo(0,0);}catch(err){} $('#btabs [aria-selected="true"]').focus({preventScroll:true}); }
+  else if(a==='more'){ if(v==='deck'){ deckF.n+=20; renderDeckLib(); } else { var y=window.scrollY; locF.n+=24; render(); window.scrollTo(0,y); } }
+  else if(a==='ask') askAdvisor(v);
+  else if(a==='advclear'){ advLog=[]; render(); }
+  else if(a==='updatedeck'&&decks[cur.saved]){
+    if(!cur.ids.length){ toast('ยังไม่มีการ์ดในเด็ค'); return; }
+    decks[cur.saved]={name:cur.name,arch:cur.arch,ids:cur.ids.slice()}; saveDecks(); markClean(); toast('บันทึกการแก้ไข “'+cur.name+'” แล้ว'); render();
+  }
+});
+
 /* search + keyboard */
 var gsT;
 $('#gs').addEventListener('input',function(){
@@ -3147,7 +3449,7 @@ $('#gs').addEventListener('input',function(){
 });
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){ if($('#lb').classList.contains('on')) closeLightbox(); else if($('#ov').classList.contains('on')) closeModal(); else setSb(false); }
-  if(e.key==='/' && document.activeElement.tagName!=='INPUT' && document.activeElement.tagName!=='TEXTAREA'){
+  if(e.key==='/' && document.activeElement.tagName!=='INPUT' && document.activeElement.tagName!=='TEXTAREA' && !document.body.classList.contains('dlgopen')){
     e.preventDefault(); $('#gs').focus();
   }
 });
@@ -3165,31 +3467,6 @@ $('#sbscrim').addEventListener('click',function(){setSb(false);});
     el.addEventListener('touchstart',start,{passive:true}); el.addEventListener('touchend',end,{passive:true}); });
 })();
 $('#ov').addEventListener('click',function(e){if(e.target===this) closeModal();});
-
-/* starfield */
-(function(){
-  var cv=document.getElementById('stars');
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){cv.style.display='none';return;}
-  var ctx=null; try{ ctx=cv.getContext&&cv.getContext('2d'); }catch(err){ ctx=null; }
-  if(!ctx){ cv.style.display='none'; return; }
-  var st=[],w,h,raf=null;
-  function size(){w=cv.width=window.innerWidth;h=cv.height=window.innerHeight;
-    st=[];var n=Math.min(160,Math.round(w*h/12000));
-    for(var i=0;i<n;i++) st.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+.3,
-      s:Math.random()*.16+.03,a:Math.random()*.65+.2});}
-  function tick(){ctx.clearRect(0,0,w,h);
-    for(var i=0;i<st.length;i++){var p=st[i];p.y+=p.s;if(p.y>h){p.y=-2;p.x=Math.random()*w;}
-      ctx.globalAlpha=p.a;ctx.fillStyle=i%7===0?'#c93b3b':(i%3===0?'#d8a94e':'#fff');
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();}
-    ctx.globalAlpha=1;raf=requestAnimationFrame(tick);}
-  function start(){ if(raf==null) tick(); }
-  function stop(){ if(raf!=null){ cancelAnimationFrame(raf); raf=null; } }
-  size();start();
-  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,180);});
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden) stop(); else start();
-  });
-})();
 
 /* boot */
 paintNav(); paintOwn();
@@ -3226,7 +3503,7 @@ function checkAppVersion(){
     bar.setAttribute('role','status');
     bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;'+
       'display:flex;gap:10px;align-items:center;max-width:calc(100% - 24px);padding:10px 12px 10px 16px;border-radius:14px;'+
-      'background:var(--panel2);border:1px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.5);color:var(--ink);font-size:14px';
+      'background:var(--panel2);border:1px solid var(--gold);box-shadow:var(--sh-3);color:var(--text);font-size:14.5px';
     bar.innerHTML='<span>✨ มีแอปเวอร์ชันใหม่</span><button class="btn sm pri" type="button">แตะเพื่อโหลด</button>';
     bar.querySelector('button').onclick=function(){
       try{ sessionStorage.setItem('appReloadTried',j.build); }catch(e){}
