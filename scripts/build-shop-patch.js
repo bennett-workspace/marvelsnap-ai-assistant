@@ -7,8 +7,9 @@
  * worse than no shop: the user cannot tell absence of data from absence of
  * bundles.
  *
- * Usage: node scripts/build-shop-patch.js [saved-bundles.html saved-all.html]
- *   With no arguments it fetches both pages live. The patch version is the
+ * Usage: node scripts/build-shop-patch.js [saved-bundles.html saved-all.html [saved-page-2.html …]]
+ *   With no arguments it fetches every list page and the full index live.
+ *   The list is paged; missing any page aborts the run. The patch version is the
  *   manifest's latestVersion + 1; an existing patch file is never overwritten.
  *   Add the printed sha256 to manifest.json per docs/PATCH_UPDATE_PLAYBOOK.md.
  */
@@ -16,7 +17,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const https = require('https');
-const { parsePrice, parsePct, parseDateRange, classifyItem, slugify, parseAllStartDates, reconcileYears, nextPatchVersion } = require('./lib/shop-parse.js');
+const { parsePrice, parsePct, parseDateRange, classifyItem, slugify, parseAllStartDates, reconcileYears, nextPatchVersion, uniqueIds, pageCount } = require('./lib/shop-parse.js');
 const { loadCurrent } = require('./patch-tools/current-state.js');
 
 const REPO = path.resolve(__dirname, '..');
@@ -153,8 +154,19 @@ if (require.main === module) (async function main() {
   const html = process.argv[2] ? fs.readFileSync(process.argv[2], 'utf8') : await fetchText(SOURCE_URL);
   const allHtml = process.argv[3] ? fs.readFileSync(process.argv[3], 'utf8') : await fetchText(ALL_URL);
   const skipped = [];
-  const parsed = parseBundles(toLines(html), snapshotAt, skipped);
-  const { kept: bundles, dropped } = reconcileYears(parsed, parseAllStartDates(toLines(allHtml)), snapshotAt);
+  const first = toLines(html), pages = pageCount(first), listings = [first];
+  for (let n = 2; n <= pages; n++) {
+    const saved = process.argv[n + 2];
+    if (process.argv[2] && !saved) throw new Error('page ' + n + ' of ' + pages + ' was not given — refusing to ship a partial shop');
+    listings.push(toLines(saved ? fs.readFileSync(saved, 'utf8') : await fetchText(SOURCE_URL + 'page/' + n + '/')));
+  }
+  const parsed = listings.flatMap(lines => parseBundles(lines, snapshotAt, skipped));
+  const total = first.map(l => /(\d+) bundles/.exec(l)).find(Boolean);
+  if (total && parsed.length + skipped.length !== Number(total[1])) {
+    throw new Error('page says ' + total[1] + ' bundles but ' + (parsed.length + skipped.length) + ' were read');
+  }
+  const { kept, dropped } = reconcileYears(parsed, parseAllStartDates(toLines(allHtml)), snapshotAt);
+  const bundles = uniqueIds(kept);
   if (dropped.length) console.warn('dropped (not a real scheduled bundle): ' + dropped.map(d => d.name + ' — ' + d.reason).join('; '));
 
   if (!bundles.length) throw new Error('no bundles parsed — page layout probably changed; refusing to emit an empty shop');

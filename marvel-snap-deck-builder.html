@@ -307,6 +307,11 @@ th{font-size:12.5px;font-weight:600;color:var(--text-2);white-space:nowrap}
 :root[data-theme="dark"] .slot{background:none}
 .dirty{color:var(--warn);font-weight:600}
 
+.star{border:0;background:none;color:var(--text-2);width:44px;height:44px;margin:-9px -10px -8px 0;flex:none;display:grid;place-items:center;border-radius:var(--r-m);cursor:pointer}
+.star:hover{background:var(--surface-2)} .star[aria-pressed="true"]{color:var(--accent-text)} .star[aria-pressed="true"] .ico{fill:currentColor}
+.wishin{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 4px} .wishin label{flex:1 1 130px} .wishin input{width:100%;margin-top:4px}
+.wok{color:var(--ok)} .wno{color:var(--err)} #wishplan .rewards li>span:last-child{text-align:right;flex:none;max-width:50%}
+
 /* ---------- assistant ---------- */
 .chat{max-width:860px;margin:0 auto}
 .msg{margin-bottom:20px}
@@ -478,7 +483,7 @@ function rebuildIndices(){
    ระหว่างทาง ข้อมูลใหม่มีผลทันทีหลัง push */
 /* เวอร์ชันของตัวแอป (ไฟล์ HTML นี้) — ต้องตรงกับ app-version.json เสมอ (มี test เช็ก)
    เปลี่ยนทั้งสองที่ทุกครั้งที่แก้ HTML เพื่อให้แอปบนหน้าจอโฮมที่ค้างแคชรู้ว่ามีตัวใหม่ */
-var APP_BUILD='2026.12.22.1';
+var APP_BUILD='2026.12.22.2';
 var PATCH_REPO='bennett-workspace/marvelsnap-ai-assistant';
 var PATCH_BRANCH='main';
 var PATCH_BASE=(function(){
@@ -820,7 +825,7 @@ function patchSectionHTML(){
 }
 
 /* ---------------- storage ---------------- */
-var K={col:'snapdb.collection.v1',decks:'snapdb.decks.v1',set:'snapdb.settings.v1',syncedAt:'snapdb.collection.syncedAt.v1',collLevel:'snapdb.collection.level.v1'};
+var K={col:'snapdb.collection.v1',decks:'snapdb.decks.v1',set:'snapdb.settings.v1',syncedAt:'snapdb.collection.syncedAt.v1',collLevel:'snapdb.collection.level.v1',wish:'snapdb.wish.v1'};
 function load(k,dflt){try{var v=localStorage.getItem(k);return v?JSON.parse(v):dflt;}catch(e){return dflt;}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}
   catch(e){toast('บันทึกไม่สำเร็จ — พื้นที่จัดเก็บของเบราว์เซอร์เต็ม ลองลบเด็คที่ไม่ใช้');return false;}}
@@ -2310,16 +2315,48 @@ function upcomingItems(){
     return a.date<b.date?-1:1;
   });
 }
-/* จำนวนวันจากวันนี้ (ตามวันที่ของเครื่อง) ถึงวันปล่อย — 0 = วันนี้, ติดลบ = เลยกำหนดแล้ว */
+/* การ์ดปล่อยตอนเกมรีเซ็ต 19:00 UTC ของวันที่ในข้อมูล (marvelsnapzone /schedule/ และ /packs/) = ตี 2 วันถัดไปเวลาไทย */
+function releaseAt(iso){ var p=iso.split('-'); return new Date(Date.UTC(+p[0],+p[1]-1,+p[2],19)); }
+/* จำนวนวันถึงวันปล่อย ตามปฏิทินของเครื่อง — 0 = วันนี้ (ยังไม่ถึงเวลา), ติดลบ = ถึงเวลาแล้ว */
 function daysUntil(iso){
-  var n=new Date(), p=iso.split('-');
-  return Math.round((Date.UTC(+p[0],+p[1]-1,+p[2])-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+  var n=new Date(), r=releaseAt(iso);
+  if(n>=r) return -1;
+  return Math.round((Date.UTC(r.getFullYear(),r.getMonth(),r.getDate())-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
 }
 function countdownText(d){ return d===0?'วันนี้':d>0?'อีก '+d+' วัน':'ถึงกำหนดแล้ว — รอยืนยัน'; }
+function thDateShort(iso){ var d=releaseAt(iso); return d.getDate()+' '+TH_MON[d.getMonth()]; }
 function thDateLong(iso){
-  var p=iso.split('-'), dt=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
-  return TH_DOW[dt.getUTCDay()]+' '+(+p[2])+' '+TH_MON[+p[1]-1]+' '+p[0];
+  var d=releaseAt(iso);
+  return TH_DOW[d.getDay()]+' '+d.getDate()+' '+TH_MON[d.getMonth()]+' '+d.getFullYear();
 }
+function releaseTime(iso){ var d=releaseAt(iso); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' น.'; }
+/* ---- แผนเก็บของ: การ์ดที่อยากได้ + ของที่มี (K.wish = {cards:[ชื่อ], tokens, gold}) ---- */
+var wish=Object.assign({cards:[],tokens:0,gold:0},load(K.wish,{}));
+function saveWish(){ save(K.wish,wish); }
+/* ราคาอ่านจากข้อความ P.acquire ที่มากับ patch (ราคาแรก = ช่วงการ์ดใหม่) จึงอัปเดตตามข้อมูล */
+function srcCost(src){
+  var a=acquireInfo(src), m=a&&/([\d,]+)\s*(Tokens|Gold)/.exec(a.how);
+  return m?{n:+m[1].replace(/,/g,''),unit:m[2].toLowerCase()}:null;
+}
+function wishPlanHTML(){
+  var list=upcomingItems().filter(function(x){return wish.cards.indexOf(x.name)>=0;});
+  if(!list.length) return '<b>แผนเก็บของ</b><p class="small muted">กดดาวที่การ์ดที่อยากได้ แล้วหน้านี้จะรวมให้ว่าต้องเก็บ Tokens และ Gold เท่าไร ก่อนวันไหน</p>';
+  var need={tokens:0,gold:0}, left={tokens:wish.tokens,gold:wish.gold};
+  var rows=list.map(function(x){
+    var c=srcCost(x.src), st='ยังไม่ทราบราคา', cls='muted';
+    if(c){ need[c.unit]+=c.n; left[c.unit]-=c.n; var ok=left[c.unit]>=0;
+      st=c.n.toLocaleString()+' '+(c.unit==='tokens'?'Tokens':'Gold')+' · '+(ok?'พอแล้ว':'ขาดอีก '+Math.min(c.n,-left[c.unit]).toLocaleString()); cls=ok?'wok':'wno'; }
+    else if(x.src==='event') st='ได้จากการเล่นอีเวนต์';
+    return '<li><span><b class="small">'+esc(x.name)+'</b><br><span class="tiny">'+(x.date?thDateShort(x.date)+' · '+countdownText(daysUntil(x.date)):'ยังไม่ประกาศวัน')+'</span></span><span class="small '+cls+'">'+st+'</span></li>';
+  }).join('');
+  function f(id,label,v){ return '<label class="small">'+label+'<input type="text" inputmode="numeric" id="'+id+'" value="'+(v||'')+'" placeholder="0"></label>'; }
+  return '<b>แผนเก็บของ</b><div class="stats" style="margin-top:12px"><div><div class="k">Tokens ที่ต้องใช้</div><div class="v">'+need.tokens.toLocaleString()+'</div></div>'+
+    '<div><div class="k">Gold ที่ต้องใช้</div><div class="v">'+need.gold.toLocaleString()+'</div></div></div>'+
+    '<div class="wishin">'+f('wtokens','Tokens ที่มี',wish.tokens)+f('wgold','Gold ที่มี',wish.gold)+'</div>'+
+    '<ul class="rewards">'+rows+'</ul><p class="tiny" style="margin-top:8px">คิดราคาช่วงการ์ดใหม่ ตามลำดับวันปล่อย ถ้ารอให้หลุดช่องการ์ดใหม่จะถูกลง</p>';
+}
+function paintWish(){ var b=document.getElementById('wishplan'); if(!b) return; b.innerHTML=wishPlanHTML();
+  [['wtokens','tokens'],['wgold','gold']].forEach(function(x){ var e=document.getElementById(x[0]); if(e) e.addEventListener('change',function(){ wish[x[1]]=Math.max(0,parseInt(e.value.replace(/[^\d]/g,''),10)||0); saveWish(); paintWish(); }); }); }
 function acquireInfo(src){ return (P.acquire&&P.acquire[src])||ACQ_FALLBACK[src]||null; }
 /* บรรทัด "วิธีได้" สั้นๆ บนการ์ดแต่ละใบ = ส่วนแรกของคำอธิบายก่อน " — " */
 function acquireShort(src){
@@ -2338,7 +2375,8 @@ function upcomingCardHTML(it,k){
     'style="width:88px;height:88px;object-fit:contain;flex:none" onerror="this.style.display=\'none\'">':'';
   return '<div class="card" data-upc="'+esc(it.name)+'" data-src="'+esc(it.src||'')+'"'+staggerIdx(k)+'>'+
     '<div style="display:flex;gap:12px;align-items:flex-start">'+img+'<div style="flex:1;min-width:0">'+
-    '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b>'+esc(it.name)+'</b>'+srcBadge(it.src)+'</div>'+
+    '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b>'+esc(it.name)+'</b>'+
+      '<button class="star" data-ui="wish" data-v="'+esc(it.name)+'" aria-pressed="'+(wish.cards.indexOf(it.name)>=0)+'" aria-label="อยากได้ '+esc(it.name)+'">'+icon('recommend')+'</button></div><div style="margin-bottom:6px">'+srcBadge(it.src)+'</div>'+
     (it.cp?'<p class="tiny mono" style="margin:4px 0 8px">ค่า '+esc(it.cp.split('/')[0])+' · พลัง '+esc(it.cp.split('/')[1])+'</p>':'')+
     '<p class="small muted">'+esc(it.text)+'</p>'+
     '<p class="small" style="margin-top:8px">🎟 วิธีได้: '+esc(acquireShort(it.src))+'</p>'+
@@ -2348,7 +2386,7 @@ function upcomingCardHTML(it,k){
 V.upcoming=function(){
   var items=upcomingItems(), names=(P.upcomingNames||[]);
   var head='<h1 class="vt">การ์ดที่กำลังจะมา</h1>'+
-    '<p class="vsub">เรียงตามวันปล่อย (ปล่อยหลังรีเซ็ตเซิร์ฟเวอร์ 00:00 UTC = 7 โมงเช้าเวลาไทย) — ค่าพลังและความสามารถอาจถูกปรับก่อนปล่อยได้</p>';
+    '<p class="vsub">วันและเวลาแสดงตามเครื่องของคุณ เกมรีเซ็ต 19:00 UTC (ตี 2 เวลาไทย) ค่าพลังและความสามารถอาจถูกปรับก่อนปล่อย</p>';
   if(!items.length&&!names.length)
     return head+'<div class="card"><p class="small muted">ยังไม่มีข้อมูลการ์ดที่กำลังจะมา — ลองกด ⚡ อัปเดต Patch ในหน้าตั้งค่า</p></div>';
   var srcs=['s5','s4','season','event'];
@@ -2359,16 +2397,16 @@ V.upcoming=function(){
   items.forEach(function(it){var k=it.date||'';if(!byKey[k]){byKey[k]={date:it.date,items:[]};groups.push(byKey[k]);}byKey[k].items.push(it);});
   var k=0;
   var body=groups.map(function(g){
-    var title=g.date?thDateLong(g.date):'ยังไม่ประกาศวัน';
+    var title=g.date?thDateLong(g.date):'ยังไม่ประกาศวัน', time=g.date?releaseTime(g.date):'';
     var cd=g.date?countdownText(daysUntil(g.date)):'รอประกาศ';
     return '<div data-upgroup="'+esc(g.date||'none')+'">'+
-      '<h2 class="st">'+esc(title)+' <span class="tiny mono" data-countdown style="color:var(--gold);margin-left:8px">'+esc(cd)+'</span></h2>'+
+      '<h2 class="st">'+esc(title)+(time?' <span class="tiny">'+time+'</span>':'')+' <span class="tiny mono" data-countdown style="color:var(--gold);margin-left:8px">'+esc(cd)+'</span></h2>'+
       '<div class="grid g2 stagger">'+g.items.map(function(it){return upcomingCardHTML(it,k++);}).join('')+'</div></div>';
   }).join('');
   var namesBlock=names.length?'<h2 class="st">รายชื่อที่พบในข้อมูลเกม</h2>'+
     '<div class="card"><p class="small muted">การ์ด '+names.length+' ใบนี้มีแค่ชื่อ ยังไม่มีค่าพลัง ความสามารถ หรือวันปล่อย (ข้อมูลระดับ datamine ยังไม่ประกาศอย่างเป็นทางการ)</p>'+
     '<div class="tags">'+names.map(function(n){return '<span class="tiny mono" data-upname="'+esc(n[0])+'" style="border:1px solid var(--line2);border-radius:999px;padding:2px 9px">'+esc(n[0])+' · '+esc((UP_SRC[n[1]]||{label:'?'}).label)+'</span>';}).join('')+'</div></div>':'';
-  return head+box+body+namesBlock;
+  return head+'<section class="card" id="wishplan" aria-live="polite"></section>'+box+body+namesBlock;
 };
 
 /* ---------- shop ---------- */
@@ -2412,6 +2450,8 @@ function bundleCard(b,i){
       '<h3 class="mt" style="margin:0">'+esc(b.name)+'</h3>'+
       (showBadge?'<span class="vbadge '+vc+'">'+b.valuePct+'%</span>':'')+
     '</div>'+
+    /* ร้านใช้ชื่อซ้ำกันหลายชุด ("Signature Bundle") — โชว์ของข้างในให้แยกออก */
+    (b.items&&b.items.length?'<p class="small muted bpeek">'+esc(b.items.slice(0,3).map(function(x){return x.kind==='variant'?'สกิน '+x.card:x.label||x.qty.toLocaleString()+' '+x.kind;}).join(' · '))+'</p>':'')+
     '<p class="tiny mono" style="margin:6px 0">'+esc(b.from)+' → '+esc(b.to)+' · '+esc(fmtPrice(b.price))+
       (b.goldValue!=null?' · มูลค่า ~'+b.goldValue.toLocaleString()+' gold':'')+'</p>'+
     (b.items&&b.items.length?'<details><summary class="tiny">ดูของที่ได้ ('+b.items.length+(incomplete?' — ไม่ครบ':'')+')</summary>'+
@@ -2777,7 +2817,7 @@ async function pipeBytes(u8,stream){return new Uint8Array(await new Response(new
 async function makeXferCode(){
   if(typeof CompressionStream==='undefined') throw new Error('เบราว์เซอร์นี้ยังไม่รองรับการสร้างโค้ด ลองอัปเดตเบราว์เซอร์');
   var obj={v:1,at:new Date().toISOString(),col:Array.from(col).concat(Array.from(colHold)),decks:decks,
-    set:{images:S.images,onlyOwned:S.onlyOwned},collLevel:lastCollectionLevel,syncedAt:lastSyncedAt};
+    set:{images:S.images,onlyOwned:S.onlyOwned},collLevel:lastCollectionLevel,syncedAt:lastSyncedAt,wish:wish};
   return XFER_PREFIX+b64urlFromBytes(await pipeBytes(new TextEncoder().encode(JSON.stringify(obj)),new CompressionStream('deflate-raw')));
 }
 async function readXferCode(text){
@@ -2792,7 +2832,7 @@ async function readXferCode(text){
   var cleanDecks=(Array.isArray(d.decks)?d.decks:[]).filter(function(x){return x&&Array.isArray(x.ids);})
     .map(function(x){return {name:String(x.name||'เด็ค'),arch:x.arch||'',ids:x.ids.filter(keep)};});
   return {at:d.at||null,col:cleanCol,decks:cleanDecks,set:d.set||null,collLevel:d.collLevel==null?null:d.collLevel,
-    syncedAt:d.syncedAt||null,skipped:Object.keys(unknown).length};
+    syncedAt:d.syncedAt||null,wish:d.wish&&Array.isArray(d.wish.cards)?{cards:d.wish.cards.map(String),tokens:+d.wish.tokens||0,gold:+d.wish.gold||0}:null,skipped:Object.keys(unknown).length};
 }
 function applyXfer(mode){
   var x=xfer.preview; if(!x) return;
@@ -2802,6 +2842,7 @@ function applyXfer(mode){
     if(x.set){ if('images' in x.set) S.images=!!x.set.images; if('onlyOwned' in x.set) S.onlyOwned=!!x.set.onlyOwned; saveSet(); }
     lastCollectionLevel=x.collLevel; save(K.collLevel,x.collLevel);
     lastSyncedAt=x.syncedAt; save(K.syncedAt,x.syncedAt);
+    if(x.wish){ wish=x.wish; saveWish(); }
   } else {
     x.col.forEach(function(id){col.add(id);});
     var have={}; decks.forEach(function(d){have[d.name+'|'+d.ids.join(',')]=1;});
@@ -3071,6 +3112,7 @@ function bindLocal(){
   bindDeckFields(); bindLocal2();
 }
 function bindDeckFields(){
+  paintWish();
   paintDirty();
   var dn=$('#dname'); if(dn) dn.addEventListener('input',function(){cur.name=dn.value||'เด็คใหม่';paintDirty();});
   var da=$('#darch'); if(da) da.addEventListener('change',function(){
@@ -3430,6 +3472,8 @@ document.addEventListener('click',function(e){
   else if(a==='fclear'){ ['q','cost','power','series','arch','tag','own'].forEach(function(k){colF[k]='';}); render(); }
   else if(a==='btab'){ bTab=v; $('.bwrap').dataset.tab=v; $('#btabs').innerHTML=builderTabsHTML(); try{window.scrollTo(0,0);}catch(err){} $('#btabs [aria-selected="true"]').focus({preventScroll:true}); }
   else if(a==='more'){ if(v==='deck'){ deckF.n+=20; renderDeckLib(); } else { var y=window.scrollY; locF.n+=24; render(); window.scrollTo(0,y); } }
+  else if(a==='wish'){ var wi=wish.cards.indexOf(v); if(wi>=0) wish.cards.splice(wi,1); else wish.cards.push(v);
+    saveWish(); t.setAttribute('aria-pressed',wi<0); paintWish(); toast(wi<0?'เพิ่มในแผนเก็บของแล้ว':'เอาออกจากแผนแล้ว'); }
   else if(a==='ask') askAdvisor(v);
   else if(a==='advclear'){ advLog=[]; render(); }
   else if(a==='updatedeck'&&decks[cur.saved]){

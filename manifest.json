@@ -1,5 +1,5 @@
 {
-  "latestVersion": "2026.08.16.021",
+  "latestVersion": "2026.08.16.022",
   "schemaVersion": 1,
   "patches": [
     {
@@ -190,6 +190,15 @@
       "releasedAt": "2026-12-20T22:02:44Z",
       "source": "static.marvelsnap.pro (community CDN) — art ids from marvelsnapzone.com card pages, each URL checked 200 on 2026-12-20",
       "summary": "เพิ่มรูปการ์ดให้การ์ดที่กำลังจะมาทั้ง 23 ใบ (Loki Mech of Asgard ใช้รูป variant เพราะ CDN ยังไม่มีภาพหลัก) — การ์ดที่มีแค่ชื่อยังไม่ใส่รูป เพราะภาพยังแสดงค่า 0/0 ชั่วคราว"
+    },
+    {
+      "version": "2026.08.16.022",
+      "fromVersion": "2026.08.16.021",
+      "url": "patches/2026.08.16.022.json",
+      "sha256": "6bdf3ab20dec75fe1d57b9abb43b90a16572c894de3d168aa379a4435a636688",
+      "releasedAt": "2026-12-22T06:01:03Z",
+      "source": "snap.fan/bundles snapshot 2026-12-22",
+      "summary": "อัปเดตร้านค้า — bundle ที่ขายอยู่และที่กำลังจะเข้า 43 รายการ (ข้อมูล ณ 2026-12-22) พร้อมราคา ช่วงวันที่ ความคุ้ม และของที่ได้"
     }
   ]
 }

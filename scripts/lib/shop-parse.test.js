@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { parsePrice, parsePct, parseDateRange, classifyItem, slugify, parseAllStartDates, reconcileYears, nextPatchVersion } = require('./shop-parse.js');
+const { parsePrice, parsePct, parseDateRange, classifyItem, slugify, parseAllStartDates, reconcileYears, nextPatchVersion, uniqueIds, pageCount } = require('./shop-parse.js');
 
 test('parsePrice reads USD', () => {
   assert.deepStrictEqual(parsePrice('$4.99'), { kind: 'usd', amount: 4.99 });
@@ -118,4 +118,15 @@ test('nextPatchVersion increments the latest version, keeping its prefix', () =>
   assert.deepStrictEqual(nextPatchVersion({ latestVersion: '2026.08.16.017' }),
     { version: '2026.08.16.018', fromVersion: '2026.08.16.017' });
   assert.throws(() => nextPatchVersion({}), /latestVersion/);
+});
+
+test('uniqueIds: same-named bundles get stable distinct ids, unique names keep theirs', () => {
+  const b = (id, from, amount) => ({ id, from, price: { kind: 'usd', amount } });
+  const out = uniqueIds([b('doom', '2026-12-18', 1), b('sig', '2026-12-22', 9), b('sig', '2026-12-23', 9), b('deal', '2026-12-20', 5), b('deal', '2026-12-20', 5)]);
+  assert.deepStrictEqual(out.map(x => x.id), ['doom', 'sig-2026-12-22', 'sig-2026-12-23', 'deal-2026-12-20', 'deal-2026-12-20-2']);
+});
+
+test('pageCount: reads "Page 1 of N", defaults to 1', () => {
+  assert.strictEqual(pageCount(['Bundles', 'Page 1 of 2 · 45 bundles']), 2);
+  assert.strictEqual(pageCount(['Bundles']), 1);
 });

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Browser checks for the app (user journeys, data safety, themes, layout).
  *
- *   node scripts/e2e/ui-check.js [group …]     groups: journeys data themes layout
+ *   node scripts/e2e/ui-check.js [group …]     groups: journeys data themes layout upcoming
  *
  * Needs Playwright with Chromium. Not named *.test.js on purpose, so plain
  * `node --test` keeps working on machines without a browser.
@@ -122,6 +122,7 @@ function serve() {
       await p.go('decklib'); await p.click('[data-exportmeta]'); const code = await p.$eval('#dcode', e => e.textContent);
       ok(g, 'export gives a 12-card in-game code', JSON.parse(Buffer.from(code, 'base64').toString()).Cards.length === 12); await p.keyboard.press('Escape');
       await p.go('settings'); await p.fill('#impdeck', code); await p.click('[data-importdeck]'); ok(g, 'import deck code opens it in the builder', (await p.$$('#bdeck [data-card]')).length === 12);
+      await p.go('shop'); const cards = await p.$$eval('#view .card', a => a.map(e => e.innerText)); ok(g, 'shop: same-named bundles can be told apart', cards.length > 0 && new Set(cards).size === cards.length && !cards.some(t => /undefined|NaN/.test(t)));
       // F
       const m = await open(PHONE);
       await m.tap('#bnav [data-go="builder"]'); await m.tap('#cards [data-card]');
@@ -202,6 +203,28 @@ function serve() {
           await p.go('locations'); ok(g, 'locations load 24 at a time', (await p.$$('#view [data-loc]')).length === 24); }
       }));
       const k = await open(); await k.keyboard.press('Tab'); ok(g, 'keyboard focus is visible', await k.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'));
+    },
+    async upcoming() {
+      const g = 'upcoming', it = D.PATCH.upcoming.find(u => u[3] && u[3].date && u[3].src === 's5'), iso = it[3].date;
+      const at = async (when, tz) => { const p = await open({ timezoneId: tz }); await p.clock.setFixedTime(new Date(when)); await p.go('upcoming');
+        return p.evaluate(n => document.querySelector(`[data-upc="${CSS.escape(n)}"]`).closest('[data-upgroup]').querySelector('h2').innerText, it[0]); };
+      const day = new Date(iso + 'T00:00:00Z'), next = new Date(+day + 864e5).getUTCDate();
+      /* the game resets at 19:00 UTC, so a Thai player gets the card at 02:00 the next day */
+      const [a, b, c, d] = await Promise.all([at(iso + 'T06:00:00Z', 'Asia/Bangkok'), at(iso + 'T18:00:00Z', 'Asia/Bangkok'), at(iso + 'T19:01:00Z', 'Asia/Bangkok'), at(iso + 'T06:00:00Z', 'UTC')]);
+      ok(g, 'Thai time: shown on the next calendar day at 02:00, tomorrow while still the release date', a.includes(` ${next} `) && a.includes('02:00') && a.includes('อีก 1 วัน'), a);
+      ok(g, 'Thai time after midnight: today', b.includes('วันนี้'), b);
+      ok(g, 'after 19:00 UTC: due', c.includes('ถึงกำหนดแล้ว'), c);
+      ok(g, 'UTC device: same day 19:00', d.includes('19:00') && d.includes('วันนี้'), d);
+      const p = await open(PHONE); await p.go('upcoming');
+      const s5 = D.PATCH.upcoming.filter(u => u[3] && u[3].src === 's5').slice(0, 2).map(u => u[0]), season = D.PATCH.upcoming.find(u => u[3] && u[3].src === 'season')[0];
+      for (const n of [...s5, season]) await p.evaluate(n => document.querySelector(`[data-ui="wish"][data-v="${CSS.escape(n)}"]`).click(), n);
+      const plan = () => p.$eval('#wishplan', e => e.innerText);
+      ok(g, 'plan adds up tokens and gold', /10,000/.test(await plan()) && /900/.test(await plan()), await plan());
+      await p.fill('#wtokens', '6000'); await p.press('#wtokens', 'Enter'); await p.waitForTimeout(100);
+      ok(g, 'plan shows the shortfall for the second card only', /พอแล้ว/.test(await plan()) && /ขาดอีก 4,000/.test(await plan()), await plan());
+      await p.reload(); await ready(p); await p.evaluate(() => document.querySelector('#nav [data-go="upcoming"]').click());
+      ok(g, 'plan survives reload', /10,000/.test(await plan()) && (await p.inputValue('#wtokens')) === '6000');
+      await p.evaluate(n => document.querySelector(`[data-ui="wish"][data-v="${CSS.escape(n)}"]`).click(), s5[0]); ok(g, 'tapping the star again removes the card', /5,000/.test(await plan()) && !/10,000/.test(await plan()));
     },
   };
   const pick = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(groups);

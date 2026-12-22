@@ -61,7 +61,7 @@ MATCH=D.MATCH, P=D.PATCH, SHOP=D.SHOP`. The same assignment is repeated
 after a patch, a snapshot load and a rollback.
 
 - **The baseline is stale.** The blob sits on one line of about 1.38 MB
-  (line 449 today). It holds only the data as of `2026.08.16.000`. The
+  (line 454 today). It holds only the data as of `2026.08.16.000`. The
   current truth is the baseline plus every file in `patches/`: use
   `loadCurrent()` from `scripts/patch-tools/current-state.js`. Never
   re-derive card facts from the HTML blob.
@@ -178,6 +178,8 @@ other skills need to know.
   `%LocalAppData%Low/Second Dinner/SNAP/Standalone/States/nvprod/CollectionState.json`.
   - It starts with a UTF-8 BOM, which must be stripped before `JSON.parse`.
   - It reflects **whichever account is logged in** on the PC.
+- **Wish list:** `wish` (`K.wish`) holds `{cards:[names], tokens, gold}` for the
+  plan on the upcoming page. `srcCost()` reads prices from `P.acquire`.
 - **Moving to another device:** Settings → 📲 ย้ายข้อมูลไปเครื่องอื่น.
   - `makeXferCode()` builds `SNAPXFER1:` + base64url(deflate-raw(JSON)).
     The JSON holds `{v:1, at, col, decks, set, collLevel, syncedAt}`; about
@@ -258,7 +260,7 @@ skills are in `docs/skills/CONVENTIONS.md`, and the skill plan is in
 - **Account switches.** The game file follows the logged-in account. A drop
   in owned count or collection score means a different account, not lost
   cards.
-- **Huge line.** Line 449 is about 1.38 MB. Never read it whole; grep and
+- **Huge line.** Line 454 is about 1.38 MB. Never read it whole; grep and
   read with offsets.
 - **Stale baseline.** `BUILD` counts and the baseline blob are stale. Use
   `loadCurrent()`.
@@ -330,7 +332,8 @@ the block wholesale when the check reports a STALE fact.
     "decks": "snapdb.decks.v1",
     "set": "snapdb.settings.v1",
     "syncedAt": "snapdb.collection.syncedAt.v1",
-    "collLevel": "snapdb.collection.level.v1"
+    "collLevel": "snapdb.collection.level.v1",
+    "wish": "snapdb.wish.v1"
   },
   "scripts": [
     "scripts/build-shop-patch.js",
@@ -338,6 +341,7 @@ the block wholesale when the check reports a STALE fact.
     "scripts/deck-tools/export-inputs.js",
     "scripts/deck-tools/render-report.js",
     "scripts/deck-tools/validate-decks.js",
+    "scripts/e2e/ui-check.js",
     "scripts/game-data/diff.js",
     "scripts/game-data/diff.test.js",
     "scripts/game-data/freshness.js",

@@ -1,0 +1,1555 @@
+{
+  "version": "2026.08.16.022",
+  "fromVersion": "2026.08.16.021",
+  "schemaVersion": 1,
+  "releasedAt": "2026-12-22T06:01:03Z",
+  "source": "snap.fan/bundles snapshot 2026-12-22",
+  "summary": "อัปเดตร้านค้า — bundle ที่ขายอยู่และที่กำลังจะเข้า 43 รายการ (ข้อมูล ณ 2026-12-22) พร้อมราคา ช่วงวันที่ ความคุ้ม และของที่ได้",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/SHOP",
+      "value": {
+        "snapshotAt": "2026-12-22",
+        "source": "snap.fan/bundles",
+        "bundles": [
+          {
+            "id": "season-pass-premium",
+            "name": "Season Pass Premium",
+            "from": "2026-12-01",
+            "to": "2027-01-05",
+            "price": {
+              "kind": "usd",
+              "amount": 9.99
+            },
+            "valuePct": 0,
+            "currencyPct": 0,
+            "goldValue": null,
+            "breakdownComplete": false,
+            "items": [
+              {
+                "kind": "other",
+                "label": "PremiumBattlePass",
+                "goldValue": null
+              }
+            ]
+          },
+          {
+            "id": "season-pass-super-premium",
+            "name": "Season Pass Super Premium",
+            "from": "2026-12-01",
+            "to": "2027-01-05",
+            "price": {
+              "kind": "usd",
+              "amount": 19.99
+            },
+            "valuePct": 0,
+            "currencyPct": 0,
+            "goldValue": null,
+            "breakdownComplete": false,
+            "items": [
+              {
+                "kind": "other",
+                "label": "MysteryBorder",
+                "goldValue": null
+              },
+              {
+                "kind": "other",
+                "label": "PremiumBattlePass",
+                "goldValue": null
+              }
+            ]
+          },
+          {
+            "id": "signature-bundle-2026-12-01",
+            "name": "Signature Bundle",
+            "from": "2026-12-01",
+            "to": "2026-12-22",
+            "price": {
+              "kind": "usd",
+              "amount": 24.99
+            },
+            "valuePct": 229,
+            "currencyPct": 150,
+            "goldValue": 4588,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Beach Verse",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "Fire",
+                "goldValue": 600
+              },
+              {
+                "kind": "gold",
+                "qty": 3000,
+                "label": "3000 Gold",
+                "goldValue": 3000
+              },
+              {
+                "kind": "other",
+                "label": "155 Thor Boosters",
+                "goldValue": 38
+              }
+            ]
+          },
+          {
+            "id": "signature-bundle-2026-12-15",
+            "name": "Signature Bundle",
+            "from": "2026-12-15",
+            "to": "2026-12-22",
+            "price": {
+              "kind": "usd",
+              "amount": 29.99
+            },
+            "valuePct": 191,
+            "currencyPct": 150,
+            "goldValue": 4588,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Grafit Studio",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "credits",
+                "qty": 4500,
+                "label": "4500 Credits",
+                "goldValue": 3600
+              },
+              {
+                "kind": "other",
+                "label": "155 Viv Vision Boosters",
+                "goldValue": 38
+              }
+            ]
+          },
+          {
+            "id": "signature-bundle-2026-12-16",
+            "name": "Signature Bundle",
+            "from": "2026-12-16",
+            "to": "2026-12-23",
+            "price": {
+              "kind": "usd",
+              "amount": 49.99
+            },
+            "valuePct": 382,
+            "currencyPct": 169,
+            "goldValue": 15277,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Divebound Studio",
+                "goldValue": 8200
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "tokens",
+                "qty": 3000,
+                "label": "3000 Collector's Tokens",
+                "goldValue": 3750
+              },
+              {
+                "kind": "gold",
+                "qty": 3000,
+                "label": "3000 Gold",
+                "goldValue": 3000
+              },
+              {
+                "kind": "other",
+                "label": "310 Aunt May Boosters",
+                "goldValue": 77
+              }
+            ]
+          },
+          {
+            "id": "draft-dailies-2026-12-17",
+            "name": "Draft Dailies",
+            "from": "2026-12-17",
+            "to": "2027-01-01",
+            "price": {
+              "kind": "usd",
+              "amount": 4.99
+            },
+            "valuePct": 0,
+            "currencyPct": 0,
+            "goldValue": null,
+            "breakdownComplete": false,
+            "items": [
+              {
+                "kind": "other",
+                "label": "0 Event Tickets",
+                "goldValue": null
+              },
+              {
+                "kind": "other",
+                "label": "DraftExtraLives",
+                "goldValue": null
+              }
+            ]
+          },
+          {
+            "id": "draft-dailies-2026-12-17-2",
+            "name": "Draft Dailies",
+            "from": "2026-12-17",
+            "to": "2027-01-01",
+            "price": {
+              "kind": "usd",
+              "amount": 19.99
+            },
+            "valuePct": 0,
+            "currencyPct": 0,
+            "goldValue": null,
+            "breakdownComplete": false,
+            "items": [
+              {
+                "kind": "other",
+                "label": "0 Event Tickets",
+                "goldValue": null
+              },
+              {
+                "kind": "other",
+                "label": "DraftExtraLives",
+                "goldValue": null
+              }
+            ]
+          },
+          {
+            "id": "doom-rules-all",
+            "name": "Doom Rules All",
+            "from": "2026-12-18",
+            "to": "2026-12-25",
+            "price": {
+              "kind": "usd",
+              "amount": 19.99
+            },
+            "valuePct": 723,
+            "currencyPct": 192,
+            "goldValue": 11563,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Nikola Čižmešija",
+                "goldValue": 8200
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "tokens",
+                "qty": 1500,
+                "label": "1500 Collector's Tokens",
+                "goldValue": 1875
+              },
+              {
+                "kind": "credits",
+                "qty": 1500,
+                "label": "1500 Credits",
+                "goldValue": 1200
+              },
+              {
+                "kind": "other",
+                "label": "155 Doctor Doom 2099 Boosters",
+                "goldValue": 38
+              }
+            ]
+          },
+          {
+            "id": "bargain-deal-2026-12-20",
+            "name": "Bargain Deal",
+            "from": "2026-12-20",
+            "to": "2026-12-22",
+            "price": {
+              "kind": "usd",
+              "amount": 9.99
+            },
+            "valuePct": 153,
+            "currencyPct": 150,
+            "goldValue": 1219,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "credits",
+                "qty": 1500,
+                "label": "1500 Credits",
+                "goldValue": 1200
+              },
+              {
+                "kind": "boosters",
+                "qty": 155,
+                "label": "155 Random Boosters",
+                "goldValue": 19
+              }
+            ]
+          },
+          {
+            "id": "bargain-deal-2026-12-20-2",
+            "name": "Bargain Deal",
+            "from": "2026-12-20",
+            "to": "2026-12-22",
+            "price": {
+              "kind": "usd",
+              "amount": 9.99
+            },
+            "valuePct": 153,
+            "currencyPct": 150,
+            "goldValue": 1219,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "gold",
+                "qty": 1200,
+                "label": "1200 Gold",
+                "goldValue": 1200
+              },
+              {
+                "kind": "boosters",
+                "qty": 155,
+                "label": "155 Random Boosters",
+                "goldValue": 19
+              }
+            ]
+          },
+          {
+            "id": "bargain-deal-2026-12-20-3",
+            "name": "Bargain Deal",
+            "from": "2026-12-20",
+            "to": "2026-12-22",
+            "price": {
+              "kind": "usd",
+              "amount": 9.99
+            },
+            "valuePct": 315,
+            "currencyPct": 0,
+            "goldValue": 2519,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Series 4",
+                "goldValue": 2500
+              },
+              {
+                "kind": "boosters",
+                "qty": 155,
+                "label": "155 Random Boosters",
+                "goldValue": 19
+              }
+            ]
+          },
+          {
+            "id": "bargain-deal-2026-12-21",
+            "name": "Bargain Deal",
+            "from": "2026-12-21",
+            "to": "2026-12-22",
+            "price": {
+              "kind": "usd",
+              "amount": 49.99
+            },
+            "valuePct": 157,
+            "currencyPct": 0,
+            "goldValue": 6269,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Seasonal Series 5",
+                "goldValue": 6250
+              },
+              {
+                "kind": "boosters",
+                "qty": 155,
+                "label": "155 Random Boosters",
+                "goldValue": 19
+              }
+            ]
+          },
+          {
+            "id": "monday-credit-crush-plus-2026-12-21",
+            "name": "Monday Credit Crush Plus",
+            "from": "2026-12-21",
+            "to": "2026-12-22",
+            "price": {
+              "kind": "gold",
+              "amount": 600
+            },
+            "valuePct": 137,
+            "currencyPct": 133,
+            "goldValue": 819,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "credits",
+                "qty": 1000,
+                "label": "1000 Credits",
+                "goldValue": 800
+              },
+              {
+                "kind": "boosters",
+                "qty": 155,
+                "label": "155 Random Boosters",
+                "goldValue": 19
+              }
+            ]
+          },
+          {
+            "id": "signature-bundle-2026-12-22",
+            "name": "Signature Bundle",
+            "from": "2026-12-22",
+            "to": "2026-12-29",
+            "price": {
+              "kind": "usd",
+              "amount": 99.99
+            },
+            "valuePct": 217,
+            "currencyPct": 185,
+            "goldValue": 17377,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Stained Glass",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "Stained Glass",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "AntiqueGold",
+                "goldValue": 600
+              },
+              {
+                "kind": "credits",
+                "qty": 6000,
+                "label": "6000 Credits",
+                "goldValue": 4800
+              },
+              {
+                "kind": "gold",
+                "qty": 10000,
+                "label": "10000 Gold",
+                "goldValue": 10000
+              },
+              {
+                "kind": "other",
+                "label": "310 Merlin Boosters",
+                "goldValue": 77
+              }
+            ]
+          },
+          {
+            "id": "signature-bundle-2026-12-22-2",
+            "name": "Signature Bundle",
+            "from": "2026-12-22",
+            "to": "2027-01-05",
+            "price": {
+              "kind": "usd",
+              "amount": 24.99
+            },
+            "valuePct": 229,
+            "currencyPct": 150,
+            "goldValue": 4588,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Beach Verse",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "Fire",
+                "goldValue": 600
+              },
+              {
+                "kind": "gold",
+                "qty": 3000,
+                "label": "3000 Gold",
+                "goldValue": 3000
+              },
+              {
+                "kind": "other",
+                "label": "155 Wolverine Boosters",
+                "goldValue": 38
+              }
+            ]
+          },
+          {
+            "id": "signature-bundle-2026-12-23",
+            "name": "Signature Bundle",
+            "from": "2026-12-23",
+            "to": "2026-12-30",
+            "price": {
+              "kind": "usd",
+              "amount": 49.99
+            },
+            "valuePct": 197,
+            "currencyPct": 156,
+            "goldValue": 7877,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Winter Holiday",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "CandyCane",
+                "goldValue": 600
+              },
+              {
+                "kind": "tokens",
+                "qty": 5000,
+                "label": "5000 Collector's Tokens",
+                "goldValue": 6250
+              },
+              {
+                "kind": "other",
+                "label": "310 Squirrel Girl Boosters",
+                "goldValue": 77
+              }
+            ]
+          },
+          {
+            "id": "wednesday-variant-vault-2026-12-23",
+            "name": "Wednesday Variant Vault",
+            "from": "2026-12-23",
+            "to": "2026-12-24",
+            "price": {
+              "kind": "gold",
+              "amount": 1500
+            },
+            "valuePct": 99,
+            "currencyPct": 64,
+            "goldValue": 1485,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Premium Mystery Variant",
+                "goldValue": 525
+              },
+              {
+                "kind": "credits",
+                "qty": 1200,
+                "label": "1200 Credits",
+                "goldValue": 960
+              }
+            ]
+          },
+          {
+            "id": "thursday-snap-stash-series-4-2026-12-24",
+            "name": "Thursday SNAP Stash: Series 4",
+            "from": "2026-12-24",
+            "to": "2026-12-25",
+            "price": {
+              "kind": "gold",
+              "amount": 2000
+            },
+            "valuePct": 151,
+            "currencyPct": 0,
+            "goldValue": 3025,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Series 4",
+                "goldValue": 2500
+              },
+              {
+                "kind": "other",
+                "label": "Premium Mystery Variant",
+                "goldValue": 525
+              }
+            ]
+          },
+          {
+            "id": "thursday-snap-stash-series-5-2026-12-24",
+            "name": "Thursday SNAP Stash: Series 5",
+            "from": "2026-12-24",
+            "to": "2026-12-25",
+            "price": {
+              "kind": "gold",
+              "amount": 4000
+            },
+            "valuePct": 138,
+            "currencyPct": 0,
+            "goldValue": 5525,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Series 5",
+                "goldValue": 5000
+              },
+              {
+                "kind": "other",
+                "label": "Premium Mystery Variant",
+                "goldValue": 525
+              }
+            ]
+          },
+          {
+            "id": "signature-bundle-2026-12-24",
+            "name": "Signature Bundle",
+            "from": "2026-12-24",
+            "to": "2026-12-31",
+            "price": {
+              "kind": "usd",
+              "amount": 19.99
+            },
+            "valuePct": 249,
+            "currencyPct": 150,
+            "goldValue": 3988,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Winter-verse",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "IceBlue",
+                "goldValue": 600
+              },
+              {
+                "kind": "credits",
+                "qty": 3000,
+                "label": "3000 Credits",
+                "goldValue": 2400
+              },
+              {
+                "kind": "other",
+                "label": "155 Rogue Boosters",
+                "goldValue": 38
+              }
+            ]
+          },
+          {
+            "id": "signature-bundle-2026-12-25",
+            "name": "Signature Bundle",
+            "from": "2026-12-25",
+            "to": "2027-01-01",
+            "price": {
+              "kind": "usd",
+              "amount": 49.99
+            },
+            "valuePct": 219,
+            "currencyPct": 178,
+            "goldValue": 8752,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Winter-verse",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "IceBlue",
+                "goldValue": 600
+              },
+              {
+                "kind": "tokens",
+                "qty": 2500,
+                "label": "2500 Collector's Tokens",
+                "goldValue": 3125
+              },
+              {
+                "kind": "credits",
+                "qty": 5000,
+                "label": "5000 Credits",
+                "goldValue": 4000
+              },
+              {
+                "kind": "other",
+                "label": "310 Black Cat Boosters",
+                "goldValue": 77
+              }
+            ]
+          },
+          {
+            "id": "signature-bundle-2026-12-25-2",
+            "name": "Signature Bundle",
+            "from": "2026-12-25",
+            "to": "2027-01-01",
+            "price": {
+              "kind": "gold",
+              "amount": 3000
+            },
+            "valuePct": 304,
+            "currencyPct": 125,
+            "goldValue": 9127,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Winter-verse",
+                "goldValue": 4450
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "IceBlue",
+                "goldValue": 600
+              },
+              {
+                "kind": "tokens",
+                "qty": 3000,
+                "label": "3000 Collector's Tokens",
+                "goldValue": 3750
+              },
+              {
+                "kind": "other",
+                "label": "310 She-Hulk Boosters",
+                "goldValue": 77
+              }
+            ]
+          },
+          {
+            "id": "happy-holidays",
+            "name": "Happy Holidays!",
+            "from": "2026-12-25",
+            "to": "2027-01-01",
+            "price": {
+              "kind": "usd",
+              "amount": 9.99
+            },
+            "valuePct": 583,
+            "currencyPct": 235,
+            "goldValue": 4663,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Anzka Nguyen",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "WrappingPaper",
+                "goldValue": 1800
+              },
+              {
+                "kind": "tokens",
+                "qty": 1500,
+                "label": "1500 Collector's Tokens",
+                "goldValue": 1875
+              },
+              {
+                "kind": "other",
+                "label": "155 Spider-Man Boosters",
+                "goldValue": 38
+              }
+            ]
+          },
+          {
+            "id": "signature-bundle-2026-12-25-3",
+            "name": "Signature Bundle",
+            "from": "2026-12-25",
+            "to": "2027-01-01",
+            "price": {
+              "kind": "usd",
+              "amount": 24.99
+            },
+            "valuePct": 229,
+            "currencyPct": 150,
+            "goldValue": 4588,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Winter-verse",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "IceBlue",
+                "goldValue": 600
+              },
+              {
+                "kind": "gold",
+                "qty": 3000,
+                "label": "3000 Gold",
+                "goldValue": 3000
+              },
+              {
+                "kind": "other",
+                "label": "155 Black Panther Boosters",
+                "goldValue": 38
+              }
+            ]
+          },
+          {
+            "id": "vault-outbreak-star-paws",
+            "name": "Vault Outbreak: Star Paws",
+            "from": "2026-12-26",
+            "to": "2026-12-29",
+            "price": {
+              "kind": "usd",
+              "amount": 19.99
+            },
+            "valuePct": 249,
+            "currencyPct": 150,
+            "goldValue": 3988,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Creees",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "CandyCane",
+                "goldValue": 600
+              },
+              {
+                "kind": "credits",
+                "qty": 500,
+                "label": "500 Credits",
+                "goldValue": 400
+              },
+              {
+                "kind": "gold",
+                "qty": 2000,
+                "label": "2000 Gold",
+                "goldValue": 2000
+              },
+              {
+                "kind": "other",
+                "label": "155 Cosmo Boosters",
+                "goldValue": 38
+              }
+            ]
+          },
+          {
+            "id": "vault-outbreak-naughty-or-nice",
+            "name": "Vault Outbreak: Naughty or Nice?",
+            "from": "2026-12-26",
+            "to": "2026-12-29",
+            "price": {
+              "kind": "usd",
+              "amount": 9.99
+            },
+            "valuePct": 330,
+            "currencyPct": 175,
+            "goldValue": 2638,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Winter Vacation",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "credits",
+                "qty": 500,
+                "label": "500 Credits",
+                "goldValue": 400
+              },
+              {
+                "kind": "gold",
+                "qty": 1000,
+                "label": "1000 Gold",
+                "goldValue": 1000
+              },
+              {
+                "kind": "other",
+                "label": "155 Korg Boosters",
+                "goldValue": 38
+              }
+            ]
+          },
+          {
+            "id": "vault-outbreak-snow-daze",
+            "name": "Vault Outbreak: Snow Daze",
+            "from": "2026-12-26",
+            "to": "2026-12-29",
+            "price": {
+              "kind": "usd",
+              "amount": 14.99
+            },
+            "valuePct": 219,
+            "currencyPct": 133,
+            "goldValue": 2627,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Winter Vacation",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "credits",
+                "qty": 500,
+                "label": "500 Credits",
+                "goldValue": 400
+              },
+              {
+                "kind": "gold",
+                "qty": 1200,
+                "label": "1200 Gold",
+                "goldValue": 1200
+              },
+              {
+                "kind": "other",
+                "label": "310 Nebula Boosters",
+                "goldValue": 77
+              }
+            ]
+          },
+          {
+            "id": "vault-outbreak-explosive-snow-day",
+            "name": "Vault Outbreak: Explosive Snow Day",
+            "from": "2026-12-26",
+            "to": "2026-12-29",
+            "price": {
+              "kind": "usd",
+              "amount": 24.99
+            },
+            "valuePct": 680,
+            "currencyPct": 225,
+            "goldValue": 13588,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Winter Vacation",
+                "goldValue": 8200
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "SnowflakesRed",
+                "goldValue": 600
+              },
+              {
+                "kind": "credits",
+                "qty": 2500,
+                "label": "2500 Credits",
+                "goldValue": 2000
+              },
+              {
+                "kind": "gold",
+                "qty": 2500,
+                "label": "2500 Gold",
+                "goldValue": 2500
+              },
+              {
+                "kind": "other",
+                "label": "155 Negasonic Teenage Warhead Boosters",
+                "goldValue": 38
+              }
+            ]
+          },
+          {
+            "id": "vault-outbreak-winter-wonderland",
+            "name": "Vault Outbreak: Winter Wonderland",
+            "from": "2026-12-26",
+            "to": "2026-12-29",
+            "price": {
+              "kind": "gold",
+              "amount": 6000
+            },
+            "valuePct": 170,
+            "currencyPct": 148,
+            "goldValue": 10225,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Winter Vacation",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "Tacos After This?",
+                "goldValue": 350
+              },
+              {
+                "kind": "tokens",
+                "qty": 2000,
+                "label": "2000 Collector's Tokens",
+                "goldValue": 2500
+              },
+              {
+                "kind": "credits",
+                "qty": 8000,
+                "label": "8000 Credits",
+                "goldValue": 6400
+              },
+              {
+                "kind": "other",
+                "label": "100 Sunspot Boosters",
+                "goldValue": 25
+              }
+            ]
+          },
+          {
+            "id": "bargain-deal-2026-12-27",
+            "name": "Bargain Deal",
+            "from": "2026-12-27",
+            "to": "2026-12-29",
+            "price": {
+              "kind": "usd",
+              "amount": 9.99
+            },
+            "valuePct": 153,
+            "currencyPct": 150,
+            "goldValue": 1219,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "credits",
+                "qty": 1500,
+                "label": "1500 Credits",
+                "goldValue": 1200
+              },
+              {
+                "kind": "boosters",
+                "qty": 155,
+                "label": "155 Random Boosters",
+                "goldValue": 19
+              }
+            ]
+          },
+          {
+            "id": "bargain-deal-2026-12-27-2",
+            "name": "Bargain Deal",
+            "from": "2026-12-27",
+            "to": "2026-12-29",
+            "price": {
+              "kind": "usd",
+              "amount": 9.99
+            },
+            "valuePct": 153,
+            "currencyPct": 150,
+            "goldValue": 1219,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "gold",
+                "qty": 1200,
+                "label": "1200 Gold",
+                "goldValue": 1200
+              },
+              {
+                "kind": "boosters",
+                "qty": 155,
+                "label": "155 Random Boosters",
+                "goldValue": 19
+              }
+            ]
+          },
+          {
+            "id": "bargain-deal-2026-12-27-3",
+            "name": "Bargain Deal",
+            "from": "2026-12-27",
+            "to": "2026-12-29",
+            "price": {
+              "kind": "usd",
+              "amount": 9.99
+            },
+            "valuePct": 315,
+            "currencyPct": 0,
+            "goldValue": 2519,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Series 4",
+                "goldValue": 2500
+              },
+              {
+                "kind": "boosters",
+                "qty": 155,
+                "label": "155 Random Boosters",
+                "goldValue": 19
+              }
+            ]
+          },
+          {
+            "id": "bargain-deal-2026-12-28",
+            "name": "Bargain Deal",
+            "from": "2026-12-28",
+            "to": "2026-12-29",
+            "price": {
+              "kind": "usd",
+              "amount": 49.99
+            },
+            "valuePct": 157,
+            "currencyPct": 0,
+            "goldValue": 6269,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Seasonal Series 5",
+                "goldValue": 6250
+              },
+              {
+                "kind": "boosters",
+                "qty": 155,
+                "label": "155 Random Boosters",
+                "goldValue": 19
+              }
+            ]
+          },
+          {
+            "id": "monday-credit-crush-plus-2026-12-28",
+            "name": "Monday Credit Crush Plus",
+            "from": "2026-12-28",
+            "to": "2026-12-29",
+            "price": {
+              "kind": "gold",
+              "amount": 600
+            },
+            "valuePct": 137,
+            "currencyPct": 133,
+            "goldValue": 819,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "credits",
+                "qty": 1000,
+                "label": "1000 Credits",
+                "goldValue": 800
+              },
+              {
+                "kind": "boosters",
+                "qty": 155,
+                "label": "155 Random Boosters",
+                "goldValue": 19
+              }
+            ]
+          },
+          {
+            "id": "signature-bundle-2026-12-29",
+            "name": "Signature Bundle",
+            "from": "2026-12-29",
+            "to": "2027-01-05",
+            "price": {
+              "kind": "usd",
+              "amount": 49.99
+            },
+            "valuePct": 378,
+            "currencyPct": 165,
+            "goldValue": 15127,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Greg Baldwin",
+                "goldValue": 8200
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "tokens",
+                "qty": 4000,
+                "label": "4000 Collector's Tokens",
+                "goldValue": 5000
+              },
+              {
+                "kind": "credits",
+                "qty": 2000,
+                "label": "2000 Credits",
+                "goldValue": 1600
+              },
+              {
+                "kind": "other",
+                "label": "310 Red Hulk Fractured Frontier Boosters",
+                "goldValue": 77
+              }
+            ]
+          },
+          {
+            "id": "draft-starter",
+            "name": "Draft Starter",
+            "from": "2026-12-30",
+            "to": "2027-01-01",
+            "price": {
+              "kind": "usd",
+              "amount": 9.99
+            },
+            "valuePct": 63,
+            "currencyPct": 63,
+            "goldValue": 500,
+            "breakdownComplete": false,
+            "items": [
+              {
+                "kind": "other",
+                "label": "0 Event Tickets",
+                "goldValue": null
+              },
+              {
+                "kind": "gold",
+                "qty": 500,
+                "label": "500 Gold",
+                "goldValue": 500
+              },
+              {
+                "kind": "other",
+                "label": "DraftExtraLives",
+                "goldValue": null
+              }
+            ]
+          },
+          {
+            "id": "signature-bundle-2026-12-30",
+            "name": "Signature Bundle",
+            "from": "2026-12-30",
+            "to": "2027-01-03",
+            "price": {
+              "kind": "usd",
+              "amount": 49.99
+            },
+            "valuePct": 386,
+            "currencyPct": 169,
+            "goldValue": 15427,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Grafit Studio",
+                "goldValue": 8200
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 400
+              },
+              {
+                "kind": "tokens",
+                "qty": 3000,
+                "label": "3000 Collector's Tokens",
+                "goldValue": 3750
+              },
+              {
+                "kind": "gold",
+                "qty": 3000,
+                "label": "3000 Gold",
+                "goldValue": 3000
+              },
+              {
+                "kind": "other",
+                "label": "310 Surge Boosters",
+                "goldValue": 77
+              }
+            ]
+          },
+          {
+            "id": "wednesday-variant-vault-2026-12-30",
+            "name": "Wednesday Variant Vault",
+            "from": "2026-12-30",
+            "to": "2026-12-31",
+            "price": {
+              "kind": "gold",
+              "amount": 1500
+            },
+            "valuePct": 99,
+            "currencyPct": 64,
+            "goldValue": 1485,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Premium Mystery Variant",
+                "goldValue": 525
+              },
+              {
+                "kind": "credits",
+                "qty": 1200,
+                "label": "1200 Credits",
+                "goldValue": 960
+              }
+            ]
+          },
+          {
+            "id": "thursday-snap-stash-series-4-2026-12-31",
+            "name": "Thursday SNAP Stash: Series 4",
+            "from": "2026-12-31",
+            "to": "2027-01-01",
+            "price": {
+              "kind": "gold",
+              "amount": 2000
+            },
+            "valuePct": 151,
+            "currencyPct": 0,
+            "goldValue": 3025,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Series 4",
+                "goldValue": 2500
+              },
+              {
+                "kind": "other",
+                "label": "Premium Mystery Variant",
+                "goldValue": 525
+              }
+            ]
+          },
+          {
+            "id": "thursday-snap-stash-series-5-2026-12-31",
+            "name": "Thursday SNAP Stash: Series 5",
+            "from": "2026-12-31",
+            "to": "2027-01-01",
+            "price": {
+              "kind": "gold",
+              "amount": 4000
+            },
+            "valuePct": 138,
+            "currencyPct": 0,
+            "goldValue": 5525,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Series 5",
+                "goldValue": 5000
+              },
+              {
+                "kind": "other",
+                "label": "Premium Mystery Variant",
+                "goldValue": 525
+              }
+            ]
+          },
+          {
+            "id": "signature-bundle-2026-12-31",
+            "name": "Signature Bundle",
+            "from": "2026-12-31",
+            "to": "2027-01-07",
+            "price": {
+              "kind": "usd",
+              "amount": 19.99
+            },
+            "valuePct": 274,
+            "currencyPct": 175,
+            "goldValue": 4388,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Mooncolony",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "IceBlue",
+                "goldValue": 600
+              },
+              {
+                "kind": "credits",
+                "qty": 3500,
+                "label": "3500 Credits",
+                "goldValue": 2800
+              },
+              {
+                "kind": "other",
+                "label": "155 Hulk Boosters",
+                "goldValue": 38
+              }
+            ]
+          },
+          {
+            "id": "happy-new-year",
+            "name": "Happy New Year!",
+            "from": "2027-01-01",
+            "to": "2027-01-08",
+            "price": {
+              "kind": "usd",
+              "amount": 49.99
+            },
+            "valuePct": 322,
+            "currencyPct": 94,
+            "goldValue": 12877,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Winter-verse",
+                "goldValue": 8200
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "other",
+                "label": "IceBlue",
+                "goldValue": 600
+              },
+              {
+                "kind": "tokens",
+                "qty": 3000,
+                "label": "3000 Collector's Tokens",
+                "goldValue": 3750
+              },
+              {
+                "kind": "other",
+                "label": "310 Silk Boosters",
+                "goldValue": 77
+              }
+            ]
+          },
+          {
+            "id": "webshop-conversion-01",
+            "name": "Webshop Conversion 01",
+            "from": "2026-10-18",
+            "to": "2026-12-31",
+            "price": {
+              "kind": "usd",
+              "amount": 2.99
+            },
+            "valuePct": 915,
+            "currencyPct": 502,
+            "goldValue": 2188,
+            "breakdownComplete": true,
+            "items": [
+              {
+                "kind": "other",
+                "label": "Kael Ngu",
+                "goldValue": 700
+              },
+              {
+                "kind": "other",
+                "label": "New Avatar!",
+                "goldValue": 250
+              },
+              {
+                "kind": "credits",
+                "qty": 1500,
+                "label": "1500 Credits",
+                "goldValue": 1200
+              },
+              {
+                "kind": "other",
+                "label": "155 Iron Man Boosters",
+                "goldValue": 38
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/PATCH/dataVersion",
+      "value": "2026.08.16.022"
+    }
+  ]
+}
